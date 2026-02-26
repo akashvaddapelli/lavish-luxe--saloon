@@ -6,7 +6,7 @@ import { supabase } from '@/integrations/supabase/client';
 
 const navLinks = [
   { label: 'Services', href: '/services' },
-  { label: 'Spa', href: '/services?category=spa' },
+  { label: 'Spa', href: '/spa' },
   { label: 'Gallery', href: '/gallery' },
   { label: 'Membership', href: '/membership' },
   { label: 'Blog', href: '/blog' },
