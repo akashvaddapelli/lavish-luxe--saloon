@@ -206,10 +206,6 @@ body::before {
 }
 
 /* ═══ CUSTOM CURSOR (Desktop only) ═══ */
-@media (hover: hover) and (pointer: fine) {
-  body { cursor: none !important; }
-  a, button, [role="button"], input, select, textarea, label { cursor: none !important; }
-}
 @media (hover: none), (pointer: coarse) {
   .cursor-dot, .cursor-ring { display: none !important; }
 }
