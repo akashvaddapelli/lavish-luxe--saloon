@@ -38,7 +38,7 @@ function AnimatedCounter({ value, suffix, duration = 2000 }: { value: number; su
   }, [value, duration]);
 
   return (
-    <span ref={ref} className="font-display font-semibold text-[36px] md:text-[48px]" style={{ color: 'var(--gold)' }}>
+    <span ref={ref} className="font-display font-light text-[36px] md:text-[48px]" style={{ color: 'var(--text-primary)' }}>
       {count.toLocaleString('en-IN')}{suffix}
     </span>
   );
@@ -46,12 +46,12 @@ function AnimatedCounter({ value, suffix, duration = 2000 }: { value: number; su
 
 export default function StatsSection() {
   return (
-    <section className="py-10 md:py-16 px-4 border-y" style={{ borderColor: 'var(--gold-border)', backgroundColor: 'var(--bg-card)' }}>
-      <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+    <section className="py-10 md:py-16 px-4 border-y" style={{ borderColor: 'var(--border-default)' }}>
+      <div className="max-w-[1200px] mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
         {stats.map((stat, i) => (
-          <FadeUp key={stat.label} delay={i * 0.08} className="text-center">
+          <FadeUp key={stat.label} delay={i * 0.06} className="text-center">
             <AnimatedCounter value={stat.value} suffix={stat.suffix} />
-            <span className="font-caption text-[11px] md:text-[12px] uppercase tracking-[2px] block mt-1" style={{ color: 'var(--text-muted)' }}>
+            <span className="font-body text-[12px] tracking-[1px] block mt-1" style={{ color: 'var(--text-muted)' }}>
               {stat.label}
             </span>
           </FadeUp>

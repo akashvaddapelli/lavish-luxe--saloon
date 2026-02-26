@@ -26,8 +26,8 @@ export default function BottomNav() {
     <nav
       className="fixed bottom-0 left-0 right-0 md:hidden z-[1035] safe-bottom border-t"
       style={{
-        backgroundColor: 'var(--bg-secondary)',
-        borderColor: 'var(--gold-border)',
+        backgroundColor: 'var(--bg-surface)',
+        borderColor: 'var(--border-default)',
       }}
     >
       <div className="flex items-stretch justify-around h-14">
@@ -40,13 +40,13 @@ export default function BottomNav() {
               key={tab.href}
               to={href}
               className="flex flex-col items-center justify-center gap-0.5 flex-1 min-w-[44px] min-h-[44px] transition-colors duration-200"
-              style={{ color: isActive ? 'var(--gold)' : 'var(--text-muted)' }}
+              style={{ color: isActive ? 'var(--text-primary)' : 'var(--text-muted)' }}
             >
               <div className={`${isBook ? 'w-10 h-10 -mt-3 rounded-full flex items-center justify-center' : ''}`}
-                style={isBook ? { backgroundColor: 'var(--gold)', color: 'var(--bg-primary)' } : {}}>
+                style={isBook ? { backgroundColor: 'var(--text-primary)', color: 'var(--bg-primary)' } : {}}>
                 <tab.icon size={isBook ? 18 : 20} strokeWidth={isActive ? 2 : 1.5} />
               </div>
-              <span className="font-caption text-[10px] tracking-[1px] uppercase">
+              <span className="font-body text-[10px] tracking-[0.5px]">
                 {tab.label}
               </span>
             </Link>

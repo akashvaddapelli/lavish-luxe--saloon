@@ -15,15 +15,16 @@ export default function BackToTop() {
     <AnimatePresence>
       {show && (
         <motion.button
-          initial={{ opacity: 0, scale: 0.8 }}
+          initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.8 }}
+          exit={{ opacity: 0, scale: 0.9 }}
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="fixed bottom-20 md:bottom-6 right-4 w-11 h-11 md:w-[52px] md:h-[52px] rounded-full flex items-center justify-center z-[1030] transition-colors"
+          className="fixed bottom-20 md:bottom-6 right-4 w-11 h-11 rounded-full flex items-center justify-center z-[1030] transition-colors"
           style={{
-            backgroundColor: 'var(--gold)',
-            color: 'var(--bg-primary)',
-            boxShadow: 'var(--shadow-gold)',
+            backgroundColor: 'var(--bg-surface)',
+            color: 'var(--text-primary)',
+            boxShadow: 'var(--shadow-card)',
+            border: '1px solid var(--border-default)',
           }}
           aria-label="Back to top"
         >

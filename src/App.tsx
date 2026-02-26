@@ -1,12 +1,9 @@
-import { useState, useCallback } from 'react';
 import { Toaster as HotToaster } from 'react-hot-toast';
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { lazy, Suspense } from 'react';
 import BackToTop from '@/components/ui/BackToTop';
-import CustomCursor from '@/components/ui/CustomCursor';
-import SplashScreen from '@/components/ui/SplashScreen';
 
 const Index = lazy(() => import("./pages/Index"));
 const Services = lazy(() => import("./pages/Services"));
@@ -27,24 +24,14 @@ const queryClient = new QueryClient();
 function LoadingFallback() {
   return (
     <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: 'var(--bg-primary)' }}>
-      <span className="font-logo text-[20px] font-semibold tracking-[4px] animate-pulse" style={{ color: 'var(--gold)' }}>
-        ✦ LUXE
+      <span className="font-logo text-[18px] tracking-[4px]" style={{ color: 'var(--text-primary)' }}>
+        LUXE
       </span>
     </div>
   );
 }
 
 const App = () => {
-  const [splashDone, setSplashDone] = useState(() => {
-    const seen = sessionStorage.getItem('luxe_splash_seen');
-    return !!seen;
-  });
-
-  const handleSplashComplete = useCallback(() => {
-    setSplashDone(true);
-    sessionStorage.setItem('luxe_splash_seen', '1');
-  }, []);
-
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
@@ -52,17 +39,17 @@ const App = () => {
           position="bottom-center"
           toastOptions={{
             style: {
-              backgroundColor: 'var(--bg-card)',
+              backgroundColor: 'var(--bg-surface)',
               color: 'var(--text-primary)',
               fontFamily: '"DM Sans", sans-serif',
               fontSize: '14px',
-              border: '1px solid var(--gold-border)',
+              border: '1px solid var(--border-default)',
+              borderRadius: '9999px',
+              boxShadow: 'var(--shadow-card)',
             },
           }}
         />
-        {!splashDone && <SplashScreen onComplete={handleSplashComplete} />}
         <BrowserRouter>
-          <CustomCursor />
           <Suspense fallback={<LoadingFallback />}>
             <Routes>
               <Route path="/" element={<Index />} />

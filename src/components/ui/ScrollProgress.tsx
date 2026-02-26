@@ -13,7 +13,5 @@ export default function ScrollProgress() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  return (
-    <div className="scroll-progress" style={{ width: `${progress}%` }} />
-  );
+  return <div className="scroll-progress" style={{ width: `${progress}%` }} />;
 }
