@@ -446,6 +446,7 @@ export type Database = {
           notification_push: boolean | null
           notification_sms: boolean | null
           phone: string | null
+          push_subscription: Json | null
           referral_code: string | null
           referred_by: string | null
           total_spent: number | null
@@ -466,6 +467,7 @@ export type Database = {
           notification_push?: boolean | null
           notification_sms?: boolean | null
           phone?: string | null
+          push_subscription?: Json | null
           referral_code?: string | null
           referred_by?: string | null
           total_spent?: number | null
@@ -486,6 +488,7 @@ export type Database = {
           notification_push?: boolean | null
           notification_sms?: boolean | null
           phone?: string | null
+          push_subscription?: Json | null
           referral_code?: string | null
           referred_by?: string | null
           total_spent?: number | null
