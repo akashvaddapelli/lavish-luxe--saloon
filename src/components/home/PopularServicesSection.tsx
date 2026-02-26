@@ -20,16 +20,11 @@ export default function PopularServicesSection() {
   });
 
   return (
-    <section className="py-12 md:py-20 px-4 md:px-10" style={{ backgroundColor: 'var(--bg-secondary)' }}>
-      <SectionHeading
-        label="Most Loved"
-        title="Popular Services"
-        subtitle="Our clients' favorites — tried, tested, and absolutely loved."
-      />
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6 max-w-7xl mx-auto">
+    <section className="py-14 md:py-20 px-4 md:px-8">
+      <SectionHeading label="Most Loved" title="Popular Services" subtitle="Our clients' favorites — tried, tested, and absolutely loved." />
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-5 max-w-[1200px] mx-auto">
         {services?.map((service, i) => (
-          <FadeUp key={service.id} delay={i * 0.06}>
+          <FadeUp key={service.id} delay={i * 0.05}>
             <ServiceCard
               name={service.name}
               price={Number(service.price)}

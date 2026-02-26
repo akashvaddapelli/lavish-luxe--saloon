@@ -13,40 +13,34 @@ const galleryImages = [
 
 export default function GalleryPreview() {
   return (
-    <section className="py-12 md:py-20 px-4 md:px-10" style={{ backgroundColor: 'var(--bg-secondary)' }}>
-      <SectionHeading
-        label="Our Work"
-        title="The Gallery"
-        subtitle="A glimpse of the transformations we create every day."
-      />
-
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4 max-w-5xl mx-auto">
+    <section className="py-14 md:py-20 px-4 md:px-8">
+      <SectionHeading label="Our Work" title="The Gallery" subtitle="A glimpse of the transformations we create every day." />
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4 max-w-[1000px] mx-auto">
         {galleryImages.map((img, i) => (
-          <FadeUp key={i} delay={i * 0.06}>
-            <div className="relative rounded-xl overflow-hidden group aspect-[4/5]">
+          <FadeUp key={i} delay={i * 0.05}>
+            <div className="relative rounded-[24px] overflow-hidden group aspect-[4/5]">
               <img
                 src={img.url}
                 alt={img.title}
                 loading="lazy"
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 group-active:scale-105"
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.015]"
               />
               <div
-                className="absolute inset-0 flex flex-col justify-end p-4 opacity-0 group-hover:opacity-100 group-active:opacity-100 transition-opacity duration-300"
-                style={{ background: 'linear-gradient(to top, rgba(12,10,8,0.85) 0%, transparent 60%)' }}
+                className="absolute inset-0 flex flex-col justify-end p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 60%)' }}
               >
-                <span className="font-display text-[18px]" style={{ color: 'var(--text-primary)' }}>{img.title}</span>
-                <span className="font-caption text-[10px] uppercase tracking-[1.5px]" style={{ color: 'var(--gold)' }}>{img.cat}</span>
+                <span className="font-display text-[18px] text-white">{img.title}</span>
+                <span className="font-body text-[11px] text-white/70">{img.cat}</span>
               </div>
             </div>
           </FadeUp>
         ))}
       </div>
-
       <FadeUp className="text-center mt-8">
         <Link
           to="/gallery"
-          className="font-logo text-[11px] uppercase tracking-[2px] px-6 py-3 rounded-full border inline-flex items-center gap-2 min-h-[44px] transition-colors"
-          style={{ borderColor: 'var(--gold-border-strong)', color: 'var(--gold)' }}
+          className="font-body text-[13px] px-6 py-3 rounded-full border inline-flex items-center gap-2 min-h-[44px] transition-all duration-200 hover:scale-[1.015]"
+          style={{ borderColor: 'var(--border-default)', color: 'var(--text-primary)' }}
         >
           View Full Gallery →
         </Link>
