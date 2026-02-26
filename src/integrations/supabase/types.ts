@@ -313,6 +313,59 @@ export type Database = {
           },
         ]
       }
+      gift_vouchers: {
+        Row: {
+          amount: number
+          balance: number
+          code: string
+          created_at: string | null
+          expires_at: string | null
+          id: string
+          is_delivered: boolean | null
+          personal_message: string | null
+          purchaser_id: string | null
+          razorpay_payment_id: string | null
+          recipient_email: string
+          recipient_name: string
+        }
+        Insert: {
+          amount: number
+          balance: number
+          code?: string
+          created_at?: string | null
+          expires_at?: string | null
+          id?: string
+          is_delivered?: boolean | null
+          personal_message?: string | null
+          purchaser_id?: string | null
+          razorpay_payment_id?: string | null
+          recipient_email: string
+          recipient_name: string
+        }
+        Update: {
+          amount?: number
+          balance?: number
+          code?: string
+          created_at?: string | null
+          expires_at?: string | null
+          id?: string
+          is_delivered?: boolean | null
+          personal_message?: string | null
+          purchaser_id?: string | null
+          razorpay_payment_id?: string | null
+          recipient_email?: string
+          recipient_name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gift_vouchers_purchaser_id_fkey"
+            columns: ["purchaser_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       loyalty_transactions: {
         Row: {
           booking_id: string | null
@@ -578,6 +631,45 @@ export type Database = {
           },
         ]
       }
+      saved_looks: {
+        Row: {
+          gallery_id: string
+          id: string
+          mood_board: string | null
+          saved_at: string | null
+          user_id: string
+        }
+        Insert: {
+          gallery_id: string
+          id?: string
+          mood_board?: string | null
+          saved_at?: string | null
+          user_id: string
+        }
+        Update: {
+          gallery_id?: string
+          id?: string
+          mood_board?: string | null
+          saved_at?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "saved_looks_gallery_id_fkey"
+            columns: ["gallery_id"]
+            isOneToOne: false
+            referencedRelation: "gallery"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "saved_looks_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       service_categories: {
         Row: {
           color_hex: string | null
@@ -613,6 +705,47 @@ export type Database = {
           sort_order?: number | null
         }
         Relationships: []
+      }
+      service_packages: {
+        Row: {
+          created_at: string | null
+          discount_pct: number | null
+          id: string
+          is_saved: boolean | null
+          name: string
+          service_ids: string[]
+          total_price: number
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          discount_pct?: number | null
+          id?: string
+          is_saved?: boolean | null
+          name: string
+          service_ids: string[]
+          total_price: number
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          discount_pct?: number | null
+          id?: string
+          is_saved?: boolean | null
+          name?: string
+          service_ids?: string[]
+          total_price?: number
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "service_packages_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       services: {
         Row: {
@@ -839,6 +972,64 @@ export type Database = {
           },
           {
             foreignKeyName: "user_memberships_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      waitlist: {
+        Row: {
+          created_at: string | null
+          desired_date: string
+          desired_time: string | null
+          id: string
+          is_notified: boolean | null
+          position: number | null
+          service_id: string
+          stylist_id: string | null
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          desired_date: string
+          desired_time?: string | null
+          id?: string
+          is_notified?: boolean | null
+          position?: number | null
+          service_id: string
+          stylist_id?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          desired_date?: string
+          desired_time?: string | null
+          id?: string
+          is_notified?: boolean | null
+          position?: number | null
+          service_id?: string
+          stylist_id?: string | null
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "waitlist_service_id_fkey"
+            columns: ["service_id"]
+            isOneToOne: false
+            referencedRelation: "services"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "waitlist_stylist_id_fkey"
+            columns: ["stylist_id"]
+            isOneToOne: false
+            referencedRelation: "stylists"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "waitlist_user_id_fkey"
             columns: ["user_id"]
             isOneToOne: false
             referencedRelation: "profiles"
