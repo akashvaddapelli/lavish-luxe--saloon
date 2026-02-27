@@ -13,8 +13,8 @@ interface Props {
 }
 
 export default function ServiceStep({
-  categories, services, selectedCategoryId, selectedServiceIds,
-  onCategorySelect, onToggleService, totalDuration, totalPrice,
+  categories, services, selectedCategoryId, selectedServiceIds = [],
+  onCategorySelect, onToggleService, totalDuration = 0, totalPrice = 0,
 }: Props) {
   return (
     <motion.div
