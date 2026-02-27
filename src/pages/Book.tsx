@@ -78,7 +78,7 @@ export default function BookPage() {
             <SectionHeading title="Book Appointment" />
             <div className="flex items-center gap-2 mb-8 max-w-md mx-auto">
               {Array.from({ length: totalSteps }, (_, i) => (
-                <div key={i} className="flex-1 h-1 rounded-full transition-all" style={{ backgroundColor: i + 1 <= step ? 'var(--sage)' : 'var(--border-default)' }} />
+                <div key={i} className="flex-1 h-[2px] rounded-full transition-all" style={{ backgroundColor: i + 1 <= step ? 'var(--sage)' : 'var(--sage-border)' }} />
               ))}
             </div>
           </>
@@ -91,7 +91,7 @@ export default function BookPage() {
         {step === 6 && <ConfirmationStep bookingRef={bookingRef} selectedService={selectedService} selectedStylist={selectedStylist} selectedDate={selectedDate} selectedTime={selectedTime} customerName={customerName} finalAmount={Math.max(0, Number(selectedService?.price || 0) - discount)} />}
         {step > 1 && step < 6 && (
           <button onClick={() => setStep(step - 1)} className="flex items-center gap-2 mt-6 min-h-[44px]" style={{ color: 'var(--text-secondary)' }}>
-            <ChevronLeft size={16} /><span className="font-body text-[14px]">Back</span>
+            <ChevronLeft size={16} /><span className="font-body text-[14px]" style={{ fontWeight: 300 }}>Back</span>
           </button>
         )}
       </div>

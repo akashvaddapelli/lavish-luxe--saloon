@@ -21,23 +21,25 @@ export default function NewsletterSection() {
   return (
     <section className="py-14 md:py-20 px-4">
       <FadeUp className="max-w-xl mx-auto text-center">
-        <h3 className="font-display font-light text-[28px] md:text-[36px] mb-3" style={{ color: 'var(--text-primary)' }}>
-          Stay in the Loop
-        </h3>
-        <p className="font-body text-[14px] mb-6" style={{ color: 'var(--text-secondary)' }}>
-          Get beauty tips, early access to new services, and a 10% discount on your first visit.
-        </p>
-        <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-          <input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="Your email address"
-            className="flex-1 h-12 px-5 rounded-full border font-body text-[14px] focus:outline-none transition-all"
-            style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-default)', color: 'var(--text-primary)' }} />
-          <button type="submit" disabled={loading}
-            className="font-body text-[14px] px-6 py-3 rounded-full min-h-[48px] disabled:opacity-50 transition-all duration-200 hover:scale-[1.015]"
-            style={{ backgroundColor: 'var(--text-primary)', color: 'var(--bg-primary)' }}>
-            {loading ? '...' : 'Subscribe'}
-          </button>
-        </form>
-        <p className="font-body text-[12px] mt-4" style={{ color: 'var(--text-muted)' }}>No spam. Unsubscribe anytime.</p>
+        <div className="glass-card p-8 md:p-12">
+          <h3 className="font-display italic font-light text-[28px] md:text-[36px] mb-3" style={{ color: 'var(--cream)' }}>
+            Stay in the Loop
+          </h3>
+          <p className="font-body text-[14px] mb-6" style={{ color: 'var(--text-secondary)', fontWeight: 300 }}>
+            Get beauty tips, early access to new services, and a 10% discount on your first visit.
+          </p>
+          <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+            <input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="Your email address"
+              className="flex-1 h-12 px-5 rounded-full border font-body text-[14px] focus:outline-none transition-all"
+              style={{ backgroundColor: 'var(--bg-input)', borderColor: 'var(--sage-border)', color: 'var(--cream)', fontWeight: 300 }} />
+            <button type="submit" disabled={loading}
+              className="font-body text-[11px] tracking-[3px] uppercase px-6 py-3 rounded-full min-h-[48px] disabled:opacity-50 transition-all duration-200 hover:scale-[1.015]"
+              style={{ background: 'linear-gradient(135deg, var(--sage), var(--sage-dark))', color: 'var(--text-on-sage)', fontWeight: 400 }}>
+              {loading ? '...' : 'Subscribe'}
+            </button>
+          </form>
+          <p className="font-body text-[12px] mt-4" style={{ color: 'var(--text-muted)', fontWeight: 300 }}>No spam. Unsubscribe anytime.</p>
+        </div>
       </FadeUp>
     </section>
   );

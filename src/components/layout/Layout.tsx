@@ -9,10 +9,10 @@ interface LayoutProps {
 
 export default function Layout({ children }: LayoutProps) {
   return (
-    <div className="min-h-screen" style={{ backgroundColor: 'var(--bg-primary)' }}>
+    <div className="min-h-screen relative" style={{ backgroundColor: 'var(--bg-primary)' }}>
       <ScrollProgress />
       <Header />
-      <main className="pb-16 md:pb-0">
+      <main className="pb-16 md:pb-0 relative z-[1]">
         {children}
       </main>
       <BottomNav />

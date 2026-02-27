@@ -10,15 +10,19 @@ export default function DateTimeStep({ selectedDate, selectedTime, onDateSelect,
 
   return (
     <FadeUp>
-      <h3 className="font-display text-[24px] mb-5" style={{ color: 'var(--text-primary)' }}>Pick Date & Time</h3>
+      <h3 className="font-display italic text-[24px] mb-5" style={{ color: 'var(--cream)' }}>Pick Date & Time</h3>
       <div className="flex gap-2 overflow-x-auto scrollbar-hide mb-6 pb-2">
         {dateOptions.map(date => (
           <button key={date.toISOString()} onClick={() => onDateSelect(date)}
             className="flex flex-col items-center px-3 py-2 rounded-[14px] min-w-[60px] min-h-[68px] transition-all"
-            style={{ backgroundColor: isSameDay(selectedDate, date) ? 'var(--sage)' : 'var(--bg-surface)', color: isSameDay(selectedDate, date) ? 'var(--text-primary)' : 'var(--text-secondary)', border: '1px solid var(--border-default)' }}>
-            <span className="font-body text-[10px] uppercase">{format(date, 'EEE')}</span>
+            style={{
+              backgroundColor: isSameDay(selectedDate, date) ? 'var(--sage)' : 'var(--bg-card)',
+              color: isSameDay(selectedDate, date) ? 'var(--text-on-sage)' : 'var(--text-secondary)',
+              border: `1px solid ${isSameDay(selectedDate, date) ? 'var(--sage)' : 'var(--sage-border)'}`,
+            }}>
+            <span className="font-body text-[10px] uppercase" style={{ fontWeight: 300 }}>{format(date, 'EEE')}</span>
             <span className="font-display text-[20px]">{format(date, 'd')}</span>
-            <span className="font-body text-[9px] uppercase">{format(date, 'MMM')}</span>
+            <span className="font-body text-[9px] uppercase" style={{ fontWeight: 300 }}>{format(date, 'MMM')}</span>
           </button>
         ))}
       </div>
@@ -26,14 +30,19 @@ export default function DateTimeStep({ selectedDate, selectedTime, onDateSelect,
         {timeSlots.map(time => (
           <button key={time} onClick={() => onTimeSelect(time)}
             className="font-body text-[14px] py-2.5 rounded-full transition-all min-h-[44px]"
-            style={{ backgroundColor: selectedTime === time ? 'var(--sage)' : 'var(--bg-surface)', color: 'var(--text-primary)', border: `1px solid ${selectedTime === time ? 'var(--sage)' : 'var(--border-default)'}` }}>
+            style={{
+              backgroundColor: selectedTime === time ? 'var(--sage)' : 'var(--bg-card)',
+              color: selectedTime === time ? 'var(--text-on-sage)' : 'var(--cream)',
+              border: `1px solid ${selectedTime === time ? 'var(--sage)' : 'var(--sage-border)'}`,
+              fontWeight: 300,
+            }}>
             {time}
           </button>
         ))}
       </div>
       {selectedTime && (
-        <button onClick={onContinue} className="w-full font-body text-[14px] py-3.5 rounded-full min-h-[48px] transition-all hover:scale-[1.015]"
-          style={{ backgroundColor: 'var(--text-primary)', color: 'var(--bg-primary)' }}>Continue</button>
+        <button onClick={onContinue} className="w-full font-body text-[11px] tracking-[3px] uppercase py-3.5 rounded-full min-h-[48px] transition-all hover:scale-[1.015]"
+          style={{ background: 'linear-gradient(135deg, var(--sage), var(--sage-dark))', color: 'var(--text-on-sage)', fontWeight: 400 }}>Continue</button>
       )}
     </FadeUp>
   );

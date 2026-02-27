@@ -13,7 +13,6 @@ export default function SplashScreen({ onComplete }: { onComplete: () => void })
 
   return (
     <AnimatePresence>
-      {phase !== 'exit' ? null : null}
       <motion.div
         key="splash"
         initial={{ opacity: 1 }}
@@ -23,44 +22,40 @@ export default function SplashScreen({ onComplete }: { onComplete: () => void })
         className="fixed inset-0 flex flex-col items-center justify-center"
         style={{ backgroundColor: 'var(--bg-primary)', zIndex: 99999 }}
       >
-        {/* Gold line expanding */}
         <motion.div
           initial={{ scaleX: 0 }}
           animate={{ scaleX: 1 }}
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
           className="w-16 h-[1px] mb-6 origin-center"
-          style={{ backgroundColor: 'var(--gold)' }}
+          style={{ backgroundColor: 'var(--sage)' }}
         />
 
-        {/* Logo */}
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="font-logo text-[32px] md:text-[48px] font-semibold tracking-[8px] md:tracking-[12px]"
-          style={{ color: 'var(--gold)' }}
+          className="font-logo text-[36px] md:text-[52px] tracking-[4px]"
+          style={{ color: 'var(--cream)' }}
         >
-          ✦ LUXE
+          LUXE
         </motion.h1>
 
-        {/* Tagline */}
         <motion.p
           initial={{ opacity: 0 }}
           animate={phase === 'tagline' || phase === 'exit' ? { opacity: 1 } : { opacity: 0 }}
           transition={{ duration: 0.5 }}
-          className="font-caption text-[10px] md:text-[11px] uppercase tracking-[3px] mt-3"
-          style={{ color: 'var(--text-muted)' }}
+          className="font-body text-[9px] uppercase tracking-[4px] mt-3"
+          style={{ color: 'var(--text-muted)', fontWeight: 100 }}
         >
           GROOMING ATELIER · EST. 2008
         </motion.p>
 
-        {/* Bottom line */}
         <motion.div
           initial={{ scaleX: 0 }}
           animate={{ scaleX: 1 }}
           transition={{ delay: 0.6, duration: 1, ease: [0.22, 1, 0.36, 1] }}
           className="w-16 h-[1px] mt-6 origin-center"
-          style={{ backgroundColor: 'var(--gold)' }}
+          style={{ backgroundColor: 'var(--sage)' }}
         />
       </motion.div>
     </AnimatePresence>
