@@ -21,16 +21,13 @@ export default function CategoriesSection() {
         {categories?.map((cat, i) => (
           <FadeUp key={cat.id} delay={i * 0.05}>
             <Link to={`/services?category=${cat.slug}`}>
-              <div
-                className="rounded-[24px] p-5 md:p-6 text-center transition-all duration-300 hover:shadow-card-hover hover:-translate-y-[2px] min-h-[120px] flex flex-col items-center justify-center"
-                style={{ backgroundColor: 'var(--bg-surface)', boxShadow: 'var(--shadow-card)' }}
-              >
+              <div className="glass-card p-5 md:p-6 text-center transition-all duration-300 hover:-translate-y-[2px] min-h-[120px] flex flex-col items-center justify-center group">
                 <span className="text-3xl mb-3 block">{cat.icon}</span>
-                <h3 className="font-body text-[13px] font-medium" style={{ color: 'var(--text-primary)' }}>
+                <h3 className="font-body text-[12px] tracking-[1px] uppercase" style={{ color: 'var(--cream)', fontWeight: 400 }}>
                   {cat.name}
                 </h3>
                 {cat.description && (
-                  <p className="font-body text-[12px] mt-1 line-clamp-2" style={{ color: 'var(--text-muted)' }}>
+                  <p className="font-body text-[12px] mt-1 line-clamp-2" style={{ color: 'var(--text-muted)', fontWeight: 300 }}>
                     {cat.description}
                   </p>
                 )}

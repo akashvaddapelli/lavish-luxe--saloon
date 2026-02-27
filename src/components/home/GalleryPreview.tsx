@@ -18,7 +18,7 @@ export default function GalleryPreview() {
       <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4 max-w-[1000px] mx-auto">
         {galleryImages.map((img, i) => (
           <FadeUp key={i} delay={i * 0.05}>
-            <div className="relative rounded-[24px] overflow-hidden group aspect-[4/5]">
+            <div className="relative rounded-[var(--r-lg)] overflow-hidden group aspect-[4/5]">
               <img
                 src={img.url}
                 alt={img.title}
@@ -27,10 +27,10 @@ export default function GalleryPreview() {
               />
               <div
                 className="absolute inset-0 flex flex-col justify-end p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 60%)' }}
+                style={{ background: 'linear-gradient(to top, rgba(9,16,13,0.8) 0%, transparent 60%)' }}
               >
-                <span className="font-display text-[18px] text-white">{img.title}</span>
-                <span className="font-body text-[11px] text-white/70">{img.cat}</span>
+                <span className="font-display italic text-[18px]" style={{ color: 'var(--cream)' }}>{img.title}</span>
+                <span className="font-body text-[11px] tracking-[1px] uppercase" style={{ color: 'var(--sage-light)', fontWeight: 300 }}>{img.cat}</span>
               </div>
             </div>
           </FadeUp>
@@ -39,8 +39,8 @@ export default function GalleryPreview() {
       <FadeUp className="text-center mt-8">
         <Link
           to="/gallery"
-          className="font-body text-[13px] px-6 py-3 rounded-full border inline-flex items-center gap-2 min-h-[44px] transition-all duration-200 hover:scale-[1.015]"
-          style={{ borderColor: 'var(--border-default)', color: 'var(--text-primary)' }}
+          className="font-body text-[11px] tracking-[3px] uppercase px-6 py-3 rounded-full border inline-flex items-center gap-2 min-h-[44px] transition-all duration-200 hover:scale-[1.015]"
+          style={{ borderColor: 'var(--sage-border)', color: 'var(--cream)', fontWeight: 300 }}
         >
           View Full Gallery →
         </Link>

@@ -20,9 +20,9 @@ export default {
     extend: {
       fontFamily: {
         display: ['"Cormorant Garamond"', 'serif'],
-        logo: ['"Cinzel"', 'serif'],
-        body: ['"DM Sans"', 'sans-serif'],
-        caption: ['"Marcellus"', 'serif'],
+        logo: ['"Italiana"', 'serif'],
+        body: ['"Jost"', 'sans-serif'],
+        caption: ['"Cormorant Garamond"', 'serif'],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -61,12 +61,17 @@ export default {
         sage: {
           DEFAULT: "var(--sage)",
           light: "var(--sage-light)",
+          dark: "var(--sage-dark)",
           subtle: "var(--sage-subtle)",
         },
-        rose: {
-          DEFAULT: "var(--rose)",
-          light: "var(--rose-light)",
-          subtle: "var(--rose-subtle)",
+        blush: {
+          DEFAULT: "var(--blush)",
+          light: "var(--blush-light)",
+          subtle: "var(--blush-subtle)",
+        },
+        cream: {
+          DEFAULT: "var(--cream)",
+          muted: "var(--cream-muted)",
         },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
@@ -80,13 +85,14 @@ export default {
         },
       },
       borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
-        pill: "9999px",
-        card: "24px",
-        input: "16px",
-        modal: "28px",
+        sm: "var(--r-sm)",
+        md: "var(--r-md)",
+        lg: "var(--r-lg)",
+        xl: "var(--r-xl)",
+        pill: "var(--r-full)",
+        card: "var(--r-lg)",
+        input: "var(--r-md)",
+        modal: "var(--r-xl)",
       },
       boxShadow: {
         card: "var(--shadow-card)",

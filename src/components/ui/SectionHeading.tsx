@@ -13,15 +13,15 @@ export default function SectionHeading({ label, title, subtitle, align = 'center
   return (
     <FadeUp className={`mb-10 md:mb-14 ${textAlign}`}>
       {label && (
-        <span className="font-body text-[12px] uppercase tracking-[2px] block mb-3" style={{ color: 'var(--text-secondary)' }}>
+        <span className="font-body text-[11px] uppercase tracking-[3px] block mb-3" style={{ color: 'var(--sage)', fontWeight: 300 }}>
           {label}
         </span>
       )}
-      <h2 className="font-display font-light text-[32px] md:text-[48px] leading-[1.1]" style={{ color: 'var(--text-primary)' }}>
+      <h2 className="font-display italic font-light text-[32px] md:text-[48px] leading-[1.1]" style={{ color: 'var(--cream)' }}>
         {title}
       </h2>
       {subtitle && (
-        <p className="font-body text-[15px] leading-relaxed mt-3 max-w-xl mx-auto" style={{ color: 'var(--text-secondary)' }}>
+        <p className="font-body text-[14px] leading-relaxed mt-3 max-w-xl mx-auto" style={{ color: 'var(--text-secondary)', fontWeight: 300 }}>
           {subtitle}
         </p>
       )}

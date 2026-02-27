@@ -23,9 +23,12 @@ const queryClient = new QueryClient();
 
 function LoadingFallback() {
   return (
-    <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: 'var(--bg-primary)' }}>
-      <span className="font-logo text-[18px] tracking-[4px]" style={{ color: 'var(--text-primary)' }}>
+    <div className="min-h-screen flex flex-col items-center justify-center" style={{ backgroundColor: 'var(--bg-primary)' }}>
+      <span className="font-logo text-[22px] tracking-[4px]" style={{ color: 'var(--cream)' }}>
         LUXE
+      </span>
+      <span className="font-body text-[8px] tracking-[3px] uppercase mt-1" style={{ color: 'var(--text-muted)', fontWeight: 100 }}>
+        GROOMING ATELIER
       </span>
     </div>
   );
@@ -39,12 +42,13 @@ const App = () => {
           position="bottom-center"
           toastOptions={{
             style: {
-              backgroundColor: 'var(--bg-surface)',
-              color: 'var(--text-primary)',
-              fontFamily: '"DM Sans", sans-serif',
+              backgroundColor: 'var(--bg-card)',
+              color: 'var(--cream)',
+              fontFamily: '"Jost", sans-serif',
               fontSize: '14px',
-              border: '1px solid var(--border-default)',
-              borderRadius: '9999px',
+              fontWeight: 300,
+              border: '1px solid var(--sage-border)',
+              borderRadius: 'var(--r-full)',
               boxShadow: 'var(--shadow-card)',
             },
           }}

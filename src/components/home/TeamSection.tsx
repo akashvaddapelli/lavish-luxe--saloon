@@ -20,25 +20,22 @@ export default function TeamSection() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5 max-w-[1200px] mx-auto">
         {stylists?.map((stylist, i) => (
           <FadeUp key={stylist.id} delay={i * 0.06}>
-            <div
-              className="rounded-[24px] overflow-hidden transition-all duration-300 hover:-translate-y-[2px] hover:shadow-card-hover"
-              style={{ backgroundColor: 'var(--bg-surface)', boxShadow: 'var(--shadow-card)' }}
-            >
+            <div className="glass-card overflow-hidden transition-all duration-300 hover:-translate-y-[2px] group">
               <div className="h-52 md:h-60 flex items-center justify-center" style={{ backgroundColor: 'var(--sage-subtle)' }}>
-                <span className="font-display text-[48px] font-light" style={{ color: 'var(--sage)' }}>
+                <span className="font-display italic text-[48px] font-light" style={{ color: 'var(--sage)' }}>
                   {stylist.name.charAt(0)}
                 </span>
               </div>
               <div className="p-5">
-                <h3 className="font-display text-[20px]" style={{ color: 'var(--text-primary)' }}>{stylist.name}</h3>
-                <p className="font-body text-[12px] mb-2" style={{ color: 'var(--text-secondary)' }}>{stylist.role}</p>
+                <h3 className="font-display italic text-[20px]" style={{ color: 'var(--cream)' }}>{stylist.name}</h3>
+                <p className="font-body text-[11px] tracking-[1px] uppercase mb-2" style={{ color: 'var(--text-secondary)', fontWeight: 300 }}>{stylist.role}</p>
                 <div className="flex items-center gap-1.5 mb-2">
                   <Star size={14} fill="var(--sage)" stroke="var(--sage)" />
-                  <span className="font-body text-[13px]" style={{ color: 'var(--text-secondary)' }}>
+                  <span className="font-body text-[13px]" style={{ color: 'var(--text-secondary)', fontWeight: 300 }}>
                     {stylist.rating} ({stylist.total_reviews} reviews)
                   </span>
                 </div>
-                <p className="font-body text-[13px] line-clamp-2" style={{ color: 'var(--text-muted)' }}>{stylist.bio}</p>
+                <p className="font-body text-[13px] line-clamp-2" style={{ color: 'var(--text-muted)', fontWeight: 300 }}>{stylist.bio}</p>
               </div>
             </div>
           </FadeUp>

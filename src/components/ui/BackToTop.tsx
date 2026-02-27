@@ -21,10 +21,10 @@ export default function BackToTop() {
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           className="fixed bottom-20 md:bottom-6 right-4 w-11 h-11 rounded-full flex items-center justify-center z-[1030] transition-colors"
           style={{
-            backgroundColor: 'var(--bg-surface)',
-            color: 'var(--text-primary)',
+            backgroundColor: 'var(--bg-card)',
+            color: 'var(--sage)',
             boxShadow: 'var(--shadow-card)',
-            border: '1px solid var(--border-default)',
+            border: '1px solid var(--sage-border)',
           }}
           aria-label="Back to top"
         >
