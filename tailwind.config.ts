@@ -20,9 +20,7 @@ export default {
     extend: {
       fontFamily: {
         display: ['"Cormorant Garamond"', 'serif'],
-        logo: ['"Italiana"', 'serif'],
-        body: ['"Jost"', 'sans-serif'],
-        caption: ['"Cormorant Garamond"', 'serif'],
+        body: ['"DM Sans"', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -57,21 +55,6 @@ export default {
         card: {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
-        },
-        sage: {
-          DEFAULT: "var(--sage)",
-          light: "var(--sage-light)",
-          dark: "var(--sage-dark)",
-          subtle: "var(--sage-subtle)",
-        },
-        blush: {
-          DEFAULT: "var(--blush)",
-          light: "var(--blush-light)",
-          subtle: "var(--blush-subtle)",
-        },
-        cream: {
-          DEFAULT: "var(--cream)",
-          muted: "var(--cream-muted)",
         },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
@@ -109,7 +92,7 @@ export default {
           to: { height: "0" },
         },
         "fade-up": {
-          "0%": { opacity: "0", transform: "translateY(20px)" },
+          "0%": { opacity: "0", transform: "translateY(16px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
         },
         "fade-in": {
@@ -120,8 +103,8 @@ export default {
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        "fade-up": "fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1)",
-        "fade-in": "fade-in 0.3s ease-out",
+        "fade-up": "fade-up 0.3s cubic-bezier(0.16,1,0.3,1)",
+        "fade-in": "fade-in 0.3s cubic-bezier(0.16,1,0.3,1)",
       },
     },
   },
