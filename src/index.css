@@ -4,99 +4,90 @@
 
 @layer base {
   :root {
-    /* ═══ LUXE v4 — DEEP FOREST LUXURY ═══ */
-    --background: 150 18% 5%;
-    --foreground: 30 20% 90%;
+    /* ═══ LUXE v5 — SOFT FUTURE LUXURY ═══ */
+    --background: 80 7% 96%;
+    --foreground: 0 0% 12%;
 
-    --card: 150 18% 9%;
-    --card-foreground: 30 20% 90%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 12%;
 
-    --popover: 150 18% 9%;
-    --popover-foreground: 30 20% 90%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 12%;
 
-    --primary: 145 18% 58%;
-    --primary-foreground: 150 18% 5%;
+    --primary: 145 24% 77%;
+    --primary-foreground: 0 0% 12%;
 
-    --secondary: 0 22% 82%;
-    --secondary-foreground: 150 18% 5%;
+    --secondary: 0 33% 85%;
+    --secondary-foreground: 0 0% 12%;
 
-    --muted: 150 15% 12%;
-    --muted-foreground: 150 12% 33%;
+    --muted: 0 0% 93%;
+    --muted-foreground: 0 0% 42%;
 
-    --accent: 145 18% 58%;
-    --accent-foreground: 150 18% 5%;
+    --accent: 145 24% 77%;
+    --accent-foreground: 0 0% 12%;
 
-    --destructive: 0 40% 80%;
-    --destructive-foreground: 0 55% 40%;
+    --destructive: 0 50% 88%;
+    --destructive-foreground: 0 50% 40%;
 
-    --border: 145 15% 15%;
-    --input: 150 15% 9%;
-    --ring: 145 18% 58%;
+    --border: 0 0% 93%;
+    --input: 0 0% 93%;
+    --ring: 145 24% 77%;
 
-    --radius: 0.75rem;
+    --radius: 1.5rem;
 
-    --sidebar-background: 150 18% 7%;
-    --sidebar-foreground: 150 12% 33%;
-    --sidebar-primary: 145 18% 58%;
-    --sidebar-primary-foreground: 150 18% 5%;
-    --sidebar-accent: 150 18% 9%;
-    --sidebar-accent-foreground: 30 20% 90%;
-    --sidebar-border: 145 15% 15%;
-    --sidebar-ring: 145 18% 58%;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 0 0% 42%;
+    --sidebar-primary: 145 24% 77%;
+    --sidebar-primary-foreground: 0 0% 12%;
+    --sidebar-accent: 80 7% 96%;
+    --sidebar-accent-foreground: 0 0% 12%;
+    --sidebar-border: 0 0% 93%;
+    --sidebar-ring: 145 24% 77%;
 
     /* ═══ SEMANTIC TOKENS ═══ */
-    --bg-primary: #09100D;
-    --bg-secondary: #0E1A14;
-    --bg-card: #121F18;
-    --bg-elevated: #172618;
-    --bg-input: #101A14;
-    --bg-glass: rgba(18,31,24,0.75);
-    --bg-overlay: rgba(9,16,13,0.94);
+    --bg-primary: #F6F7F5;
+    --bg-surface: #FFFFFF;
+    --bg-card: #FFFFFF;
+    --bg-input: #F6F7F5;
 
-    --sage: #7DAB8F;
-    --sage-light: #A3C4B0;
-    --sage-dark: #5C8A70;
-    --sage-subtle: rgba(125,171,143,0.07);
-    --sage-border: rgba(125,171,143,0.15);
-    --sage-border-strong: rgba(125,171,143,0.4);
+    --sage: #BFD8C5;
+    --sage-dark: #9FC4A8;
+    --sage-subtle: rgba(191,216,197,0.15);
+    --sage-border: rgba(191,216,197,0.5);
+    --sage-border-strong: rgba(191,216,197,0.8);
 
-    --blush: #D4A5A5;
-    --blush-light: #E8C4C4;
-    --blush-subtle: rgba(212,165,165,0.07);
+    --rose: #E8C3C8;
+    --rose-subtle: rgba(232,195,200,0.15);
 
-    --cream: #F0E8D8;
-    --cream-muted: #B8A898;
+    --text-primary: #1F1F1F;
+    --text-secondary: #6B6B6B;
+    --text-muted: #9B9B9B;
+    --text-on-sage: #1F1F1F;
 
-    --text-primary: #EDE8E0;
-    --text-secondary: #8FA898;
-    --text-muted: #4A6055;
-    --text-on-sage: #09100D;
+    --border-default: #ECECEC;
 
-    --border-default: rgba(125,171,143,0.15);
-    --border-hover: rgba(125,171,143,0.3);
-
-    --success: #1A3D2A;
-    --success-text: #7DAB8F;
-    --error: #3D1A1A;
-    --error-text: #D4A5A5;
+    --success: #CFE8D8;
+    --success-text: #2D6A4F;
+    --error: #F4C7C7;
+    --error-text: #C0392B;
 
     /* ═══ RADII ═══ */
-    --r-sm: 8px;
-    --r-md: 12px;
-    --r-lg: 20px;
-    --r-xl: 32px;
+    --r-sm: 12px;
+    --r-md: 16px;
+    --r-lg: 24px;
+    --r-xl: 28px;
     --r-full: 9999px;
 
     /* ═══ SHADOWS ═══ */
-    --shadow-card: 0 8px 30px rgba(0, 0, 0, 0.3);
-    --shadow-card-hover: 0 12px 40px rgba(0, 0, 0, 0.4);
-    --shadow-modal: 0 20px 60px rgba(0, 0, 0, 0.5);
-    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.2);
+    --shadow-card: 0 8px 30px rgba(0,0,0,0.06);
+    --shadow-card-hover: 0 12px 40px rgba(0,0,0,0.08);
+    --shadow-modal: 0 20px 60px rgba(0,0,0,0.12);
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
 
     /* ═══ TRANSITIONS ═══ */
-    --transition-fast: 0.2s ease;
-    --transition-base: 0.3s ease;
-    --transition-slow: 0.45s ease;
+    --transition-fast: 0.2s cubic-bezier(0.16,1,0.3,1);
+    --transition-base: 0.3s cubic-bezier(0.16,1,0.3,1);
+    --transition-slow: 0.45s cubic-bezier(0.16,1,0.3,1);
 
     /* ═══ Z-INDEX ═══ */
     --z-base: 1;
@@ -115,8 +106,8 @@
   }
 
   body {
-    font-family: 'Jost', sans-serif;
-    font-weight: 300;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
     background: var(--bg-primary);
     color: var(--text-primary);
     -webkit-font-smoothing: antialiased;
@@ -127,28 +118,7 @@
 
 /* ═══ TYPOGRAPHY ═══ */
 .font-display { font-family: 'Cormorant Garamond', serif; }
-.font-logo { font-family: 'Italiana', serif; }
-.font-body { font-family: 'Jost', sans-serif; }
-.font-caption { font-family: 'Cormorant Garamond', serif; font-style: italic; }
-
-/* ═══ GLASS CARD ═══ */
-.glass-card {
-  background: var(--bg-glass);
-  backdrop-filter: blur(20px) saturate(160%);
-  border: 1px solid var(--sage-border);
-  border-radius: var(--r-lg);
-}
-
-/* ═══ GRAIN OVERLAY ═══ */
-.grain-overlay::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 9999;
-  opacity: 0.02;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-}
+.font-body { font-family: 'DM Sans', sans-serif; }
 
 /* ═══ SCROLL PROGRESS ═══ */
 .scroll-progress {
@@ -156,7 +126,7 @@
   top: 0;
   left: 0;
   height: 2px;
-  background: linear-gradient(90deg, var(--sage), var(--blush));
+  background: var(--sage);
   z-index: calc(var(--z-sticky) + 1);
   transition: none;
 }
@@ -187,17 +157,10 @@
   outline-offset: 2px;
 }
 
-/* ═══ FOREST ATMOSPHERE ═══ */
-.forest-bg {
-  position: relative;
-}
-.forest-bg::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 80% 60% at 20% 80%, rgba(125,171,143,0.04) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 50% at 80% 20%, rgba(212,165,165,0.03) 0%, transparent 60%);
-  z-index: 0;
+/* ═══ GLASS CARD (light version) ═══ */
+.glass-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-card);
 }

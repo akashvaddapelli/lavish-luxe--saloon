@@ -1,26 +1,25 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { useSearchParams, useNavigate } from 'react-router-dom';
 import Layout from '@/components/layout/Layout';
-import SectionHeading from '@/components/ui/SectionHeading';
 import { ChevronLeft } from 'lucide-react';
 import { format } from 'date-fns';
 import toast from 'react-hot-toast';
+import GenderStep from '@/components/booking/GenderStep';
 import ServiceStep from '@/components/booking/ServiceStep';
-import StylistStep from '@/components/booking/StylistStep';
-import DateTimeStep from '@/components/booking/DateTimeStep';
+import DateStep from '@/components/booking/DateStep';
+import TimeStep from '@/components/booking/TimeStep';
 import DetailsStep from '@/components/booking/DetailsStep';
 import PaymentStep from '@/components/booking/PaymentStep';
 import ConfirmationStep from '@/components/booking/ConfirmationStep';
 
+const STEP_LABELS = ['Gender', 'Services', 'Date', 'Time', 'Details', 'Payment'];
+
 export default function BookPage() {
-  const [searchParams] = useSearchParams();
-  const navigate = useNavigate();
   const [step, setStep] = useState(1);
+  const [gender, setGender] = useState<string | null>(null);
   const [selectedCategoryId, setSelectedCategoryId] = useState<string | null>(null);
-  const [selectedServiceId, setSelectedServiceId] = useState<string | null>(null);
-  const [selectedStylistId, setSelectedStylistId] = useState<string | null>(null);
+  const [selectedServiceIds, setSelectedServiceIds] = useState<string[]>([]);
   const [selectedDate, setSelectedDate] = useState<Date>(new Date());
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
   const [customerName, setCustomerName] = useState('');
@@ -33,66 +32,247 @@ export default function BookPage() {
   const [submitting, setSubmitting] = useState(false);
   const [bookingRef, setBookingRef] = useState('');
 
-  const { data: categories } = useQuery({ queryKey: ['categories'], queryFn: async () => { const { data, error } = await supabase.from('service_categories').select('*').order('sort_order'); if (error) throw error; return data; } });
-  const { data: services } = useQuery({ queryKey: ['services-book', selectedCategoryId], queryFn: async () => { let query = supabase.from('services').select('*').order('sort_order'); if (selectedCategoryId) query = query.eq('category_id', selectedCategoryId); const { data, error } = await query; if (error) throw error; return data; } });
-  const { data: stylists } = useQuery({ queryKey: ['stylists'], queryFn: async () => { const { data, error } = await supabase.from('stylists').select('*').order('sort_order'); if (error) throw error; return data; } });
+  const { data: categories } = useQuery({
+    queryKey: ['categories'],
+    queryFn: async () => {
+      const { data, error } = await supabase.from('service_categories').select('*').order('sort_order');
+      if (error) throw error;
+      return data;
+    },
+  });
 
-  const selectedService = services?.find(s => s.id === selectedServiceId);
-  const selectedStylist = stylists?.find(s => s.id === selectedStylistId);
+  const { data: services } = useQuery({
+    queryKey: ['services-book', selectedCategoryId],
+    queryFn: async () => {
+      let query = supabase.from('services').select('*').order('sort_order');
+      if (selectedCategoryId) query = query.eq('category_id', selectedCategoryId);
+      const { data, error } = await query;
+      if (error) throw error;
+      return data;
+    },
+  });
+
+  const selectedServices = useMemo(
+    () => services?.filter(s => selectedServiceIds.includes(s.id)) || [],
+    [services, selectedServiceIds]
+  );
+
+  const totalPrice = useMemo(
+    () => selectedServices.reduce((sum, s) => sum + Number(s.price), 0),
+    [selectedServices]
+  );
+
+  const totalDuration = useMemo(
+    () => selectedServices.reduce((sum, s) => sum + (s.duration_minutes || 30), 0),
+    [selectedServices]
+  );
+
+  const handleToggleService = useCallback((id: string) => {
+    setSelectedServiceIds(prev =>
+      prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]
+    );
+  }, []);
 
   const handleApplyCoupon = useCallback(async () => {
     if (!couponCode) return;
     const { data } = await supabase.from('coupons').select('*').eq('code', couponCode).eq('is_active', true).maybeSingle();
     if (!data) { toast.error('Invalid or expired coupon'); return; }
-    const price = Number(selectedService?.price || 0);
-    const disc = data.discount_type === 'percentage' ? Math.min(price * data.discount_value / 100, data.max_discount || Infinity) : data.discount_value;
-    setDiscount(disc); setCouponApplied(true); toast.success(`Coupon applied! ₹${disc} off`);
-  }, [couponCode, selectedService]);
+    const disc = data.discount_type === 'percentage'
+      ? Math.min(totalPrice * data.discount_value / 100, data.max_discount || Infinity)
+      : data.discount_value;
+    setDiscount(disc);
+    setCouponApplied(true);
+    toast.success(`Coupon applied! ₹${disc} off`);
+  }, [couponCode, totalPrice]);
 
   const handleSubmit = async () => {
-    if (!selectedServiceId || !selectedDate || !selectedTime || !customerName || !customerPhone) { toast.error('Please fill in all required fields'); return; }
+    if (selectedServiceIds.length === 0 || !selectedDate || !selectedTime || !customerName || !customerPhone) {
+      toast.error('Please fill in all required fields');
+      return;
+    }
     setSubmitting(true);
+
+    // Simulate 1.5s payment processing
+    await new Promise(resolve => setTimeout(resolve, 1500));
+
     const { data: user } = await supabase.auth.getUser();
-    const price = Number(selectedService?.price || 0);
-    const finalAmount = Math.max(0, price - discount);
+    const finalAmount = Math.max(0, totalPrice - discount);
+
+    // Book the first service (primary), store others in special_requests
+    const primaryService = selectedServices[0];
+    const additionalNames = selectedServices.slice(1).map(s => s.name).join(', ');
+
     const { data, error } = await supabase.from('bookings').insert({
-      user_id: user?.user?.id || null, service_id: selectedServiceId, stylist_id: selectedStylistId,
-      booking_date: format(selectedDate, 'yyyy-MM-dd'), booking_time: selectedTime,
-      duration_minutes: selectedService?.duration_minutes || 30, amount: finalAmount,
-      customer_name: customerName, customer_phone: customerPhone, customer_email: customerEmail || null,
-      special_requests: specialRequests || null, coupon_code: couponApplied ? couponCode : null,
-      discount_amount: discount || null, status: 'confirmed', payment_status: 'pay_at_salon',
+      user_id: user?.user?.id || null,
+      service_id: primaryService?.id || null,
+      stylist_id: null,
+      booking_date: format(selectedDate, 'yyyy-MM-dd'),
+      booking_time: selectedTime,
+      duration_minutes: totalDuration,
+      amount: finalAmount,
+      customer_name: customerName,
+      customer_phone: customerPhone,
+      customer_email: customerEmail || null,
+      special_requests: [additionalNames ? `Additional services: ${additionalNames}` : '', specialRequests].filter(Boolean).join('\n') || null,
+      coupon_code: couponApplied ? couponCode : null,
+      discount_amount: discount || null,
+      status: 'confirmed',
+      payment_status: 'pay_at_salon',
     }).select('booking_ref').single();
+
     setSubmitting(false);
-    if (error) { toast.error('Failed to book. Please try again.'); }
-    else { setBookingRef(data?.booking_ref || 'LUXE-0000'); toast.success('Booking confirmed!'); setStep(6); }
+    if (error) {
+      toast.error('Failed to book. Please try again.');
+    } else {
+      setBookingRef(data?.booking_ref || 'LUXE-0000');
+      toast.success('Booking confirmed!');
+      setStep(7);
+    }
   };
 
-  const totalSteps = 5;
+  const canContinue = () => {
+    switch (step) {
+      case 1: return !!gender;
+      case 2: return selectedServiceIds.length > 0;
+      case 3: return !!selectedDate;
+      case 4: return !!selectedTime;
+      case 5: return !!customerName.trim() && !!customerPhone.trim() && !!customerEmail.trim();
+      case 6: return true;
+      default: return false;
+    }
+  };
+
+  const handleContinue = () => {
+    if (step === 6) {
+      handleSubmit();
+    } else {
+      setStep(step + 1);
+    }
+  };
 
   return (
     <Layout>
-      <div className="pt-24 md:pt-32 pb-24 md:pb-12 px-4 max-w-2xl mx-auto">
-        {step < 6 && (
-          <>
-            <SectionHeading title="Book Appointment" />
-            <div className="flex items-center gap-2 mb-8 max-w-md mx-auto">
-              {Array.from({ length: totalSteps }, (_, i) => (
-                <div key={i} className="flex-1 h-[2px] rounded-full transition-all" style={{ backgroundColor: i + 1 <= step ? 'var(--sage)' : 'var(--sage-border)' }} />
+      <div className="pt-24 md:pt-32 pb-32 md:pb-12 px-4 max-w-[640px] mx-auto min-h-screen">
+        {/* Progress indicator */}
+        {step < 7 && (
+          <div className="mb-8">
+            <div className="flex items-center gap-1.5 mb-3 max-w-md mx-auto">
+              {STEP_LABELS.map((_, i) => (
+                <div
+                  key={i}
+                  className="flex-1 h-[3px] rounded-full transition-all"
+                  style={{ backgroundColor: i + 1 <= step ? 'var(--sage)' : 'var(--border-default)' }}
+                />
               ))}
             </div>
-          </>
+            <div className="flex items-center justify-between">
+              {step > 1 ? (
+                <button
+                  onClick={() => setStep(step - 1)}
+                  className="flex items-center gap-1 min-h-[44px]"
+                  style={{ color: 'var(--text-secondary)' }}
+                >
+                  <ChevronLeft size={18} />
+                  <span className="font-body text-sm">Back</span>
+                </button>
+              ) : <div />}
+              <span className="font-body text-xs" style={{ color: 'var(--text-muted)' }}>
+                Step {step} of {STEP_LABELS.length}
+              </span>
+            </div>
+          </div>
         )}
-        {step === 1 && <ServiceStep categories={categories} services={services} selectedCategoryId={selectedCategoryId} selectedServiceId={selectedServiceId} onCategorySelect={setSelectedCategoryId} onServiceSelect={(id) => { setSelectedServiceId(id); setStep(2); }} />}
-        {step === 2 && <StylistStep stylists={stylists} onSelect={(id) => { setSelectedStylistId(id); setStep(3); }} />}
-        {step === 3 && <DateTimeStep selectedDate={selectedDate} selectedTime={selectedTime} onDateSelect={setSelectedDate} onTimeSelect={setSelectedTime} onContinue={() => setStep(4)} />}
-        {step === 4 && <DetailsStep selectedService={selectedService} selectedStylist={selectedStylist} selectedDate={selectedDate} selectedTime={selectedTime} customerName={customerName} customerPhone={customerPhone} customerEmail={customerEmail} specialRequests={specialRequests} onNameChange={setCustomerName} onPhoneChange={setCustomerPhone} onEmailChange={setCustomerEmail} onRequestsChange={setSpecialRequests} onContinue={() => setStep(5)} />}
-        {step === 5 && <PaymentStep selectedService={selectedService} selectedStylist={selectedStylist} selectedDate={selectedDate} selectedTime={selectedTime} customerName={customerName} couponCode={couponCode} onCouponChange={setCouponCode} discount={discount} onApplyCoupon={handleApplyCoupon} couponApplied={couponApplied} submitting={submitting} onSubmit={handleSubmit} />}
-        {step === 6 && <ConfirmationStep bookingRef={bookingRef} selectedService={selectedService} selectedStylist={selectedStylist} selectedDate={selectedDate} selectedTime={selectedTime} customerName={customerName} finalAmount={Math.max(0, Number(selectedService?.price || 0) - discount)} />}
-        {step > 1 && step < 6 && (
-          <button onClick={() => setStep(step - 1)} className="flex items-center gap-2 mt-6 min-h-[44px]" style={{ color: 'var(--text-secondary)' }}>
-            <ChevronLeft size={16} /><span className="font-body text-[14px]" style={{ fontWeight: 300 }}>Back</span>
-          </button>
+
+        {/* Steps */}
+        {step === 1 && (
+          <GenderStep selected={gender} onSelect={(g) => { setGender(g); setStep(2); }} />
+        )}
+        {step === 2 && (
+          <ServiceStep
+            categories={categories}
+            services={services}
+            selectedCategoryId={selectedCategoryId}
+            selectedServiceIds={selectedServiceIds}
+            onCategorySelect={setSelectedCategoryId}
+            onToggleService={handleToggleService}
+            totalDuration={totalDuration}
+            totalPrice={totalPrice}
+          />
+        )}
+        {step === 3 && (
+          <DateStep selectedDate={selectedDate} onDateSelect={setSelectedDate} />
+        )}
+        {step === 4 && (
+          <TimeStep selectedDate={selectedDate} selectedTime={selectedTime} onTimeSelect={setSelectedTime} />
+        )}
+        {step === 5 && (
+          <DetailsStep
+            customerName={customerName}
+            customerPhone={customerPhone}
+            customerEmail={customerEmail}
+            specialRequests={specialRequests}
+            onNameChange={setCustomerName}
+            onPhoneChange={setCustomerPhone}
+            onEmailChange={setCustomerEmail}
+            onRequestsChange={setSpecialRequests}
+          />
+        )}
+        {step === 6 && (
+          <PaymentStep
+            selectedServices={selectedServices}
+            selectedDate={selectedDate}
+            selectedTime={selectedTime}
+            customerName={customerName}
+            totalDuration={totalDuration}
+            totalPrice={totalPrice}
+            discount={discount}
+            couponCode={couponCode}
+            onCouponChange={setCouponCode}
+            onApplyCoupon={handleApplyCoupon}
+            couponApplied={couponApplied}
+            submitting={submitting}
+            onSubmit={handleSubmit}
+          />
+        )}
+        {step === 7 && (
+          <ConfirmationStep
+            bookingRef={bookingRef}
+            selectedServices={selectedServices}
+            selectedDate={selectedDate}
+            selectedTime={selectedTime}
+            customerName={customerName}
+            finalAmount={Math.max(0, totalPrice - discount)}
+          />
+        )}
+
+        {/* Sticky bottom CTA */}
+        {step >= 2 && step < 7 && (
+          <div
+            className="fixed bottom-0 left-0 right-0 p-4 safe-bottom"
+            style={{
+              backgroundColor: 'var(--bg-primary)',
+              borderTop: '1px solid var(--border-default)',
+              zIndex: 'var(--z-bottom-nav)',
+            } as React.CSSProperties}
+          >
+            <div className="max-w-[640px] mx-auto">
+              <button
+                onClick={handleContinue}
+                disabled={!canContinue() || submitting}
+                className="w-full font-body text-sm py-4 rounded-full min-h-[52px] disabled:opacity-40 transition-all active:scale-[1.015]"
+                style={{
+                  backgroundColor: 'var(--sage)',
+                  color: 'var(--text-on-sage)',
+                  fontWeight: 500,
+                }}
+              >
+                {step === 6
+                  ? (submitting ? 'Processing...' : `Confirm Booking — ₹${Math.max(0, totalPrice - discount).toLocaleString('en-IN')}`)
+                  : 'Continue'
+                }
+              </button>
+            </div>
+          </div>
         )}
       </div>
     </Layout>
