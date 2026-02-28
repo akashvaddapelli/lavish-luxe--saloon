@@ -7,22 +7,22 @@ export default function HeroSection() {
 
   return (
     <section className="relative min-h-[100dvh] flex items-center overflow-hidden" style={{ zIndex: 1 }}>
-      {/* Background image — z-index 1 */}
+      {/* Background image */}
       <div className="absolute inset-0" style={{ zIndex: 1 }}>
         <img
           src={heroImage}
-          alt="LUXE Atelier — premium unisex salon interior"
+          alt="LUMIÈRE Atelier — premium unisex salon interior"
           className={`w-full h-full object-cover ${shouldReduceMotion ? '' : 'hero-zoom'}`}
         />
       </div>
 
-      {/* Light beige overlay — z-index 2 */}
+      {/* Light beige overlay */}
       <div
         className="absolute inset-0"
-        style={{ zIndex: 2, background: 'rgba(242,232,220,0.55)' }}
+        style={{ zIndex: 2, background: 'linear-gradient(to bottom, rgba(242,232,220,0.60), rgba(242,232,220,0.70))' }}
       />
 
-      {/* Hero content — z-index 3 */}
+      {/* Hero content */}
       <div className="max-w-[1200px] mx-auto w-full px-6 md:px-20 relative" style={{ zIndex: 3 }}>
         <div style={{ maxWidth: 720 }}>
           <motion.p
@@ -70,8 +70,8 @@ export default function HeroSection() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.45, duration: 0.5 }}
-            className="font-body mb-10"
-            style={{ fontSize: 12, color: '#6C5A50', fontWeight: 500, marginTop: 32 }}
+            className="font-body"
+            style={{ fontSize: 12, color: '#6C5A50', fontWeight: 500, marginTop: 32, marginBottom: 40 }}
           >
             4.9 ★ &nbsp;|&nbsp; 5,000+ Clients &nbsp;|&nbsp; Est. 2008
           </motion.p>

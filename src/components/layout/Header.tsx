@@ -71,7 +71,7 @@ export default function Header() {
           borderBottom: '1px solid rgba(164,113,72,0.15)',
         }}
       >
-        <div className="max-w-[1200px] mx-auto h-full flex items-center justify-between px-6 md:px-20">
+        <div className="max-w-[1400px] mx-auto h-full flex items-center justify-between px-6 md:px-10">
           {/* Logo */}
           <Link to="/" className="header-logo flex flex-col">
             <span
@@ -89,7 +89,7 @@ export default function Header() {
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center" style={{ gap: 36 }}>
+          <nav className="hidden lg:flex items-center" style={{ gap: 28 }}>
             {navLinks.map((link) => (
               <div
                 key={link.href}
@@ -101,7 +101,7 @@ export default function Header() {
                   to={link.href}
                   className="nav-link font-body uppercase relative"
                   style={{
-                    fontSize: 13,
+                    fontSize: 11,
                     fontWeight: location.pathname.startsWith(link.href) ? 600 : 500,
                     letterSpacing: '0.22em',
                     color: location.pathname.startsWith(link.href) ? '#A47148' : '#2F211A',
