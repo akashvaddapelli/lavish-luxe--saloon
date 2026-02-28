@@ -5,6 +5,7 @@ import FooterSection from '@/components/home/FooterSection';
 
 import womenHaircutImg from '@/assets/service-women-haircut.png';
 import womenHairspaImg from '@/assets/service-women-hairspa.jpg';
+import womenGoldfacialImg from '@/assets/service-women-goldfacial.png';
 
 interface ServiceItem {
   name: string;
@@ -27,7 +28,7 @@ const subcategoryData: Record<string, Record<string, { title: string; services: 
       title: 'Women — Skin',
       services: [
         { name: 'Hydrafacial Glow', description: 'Deep cleansing, extraction, and hydration using advanced vortex technology for radiant skin.', price: 2499, duration: 60, image: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=90' },
-        { name: 'Gold Facial', description: 'Luxurious gold-infused facial that brightens, tightens, and rejuvenates your skin.', price: 1999, duration: 50, image: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=90' },
+        { name: 'Gold Facial', description: 'Luxurious gold-infused facial that brightens, tightens, and rejuvenates your skin.', price: 1999, duration: 50, image: womenGoldfacialImg },
       ],
     },
     nails: {
