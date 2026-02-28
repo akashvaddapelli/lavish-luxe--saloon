@@ -239,6 +239,19 @@
   box-shadow: 0 6px 20px rgba(164,113,72,0.15);
 }
 
+/* ═══ HERO BUTTON HOVER ═══ */
+.hero-btn-primary:hover {
+  transform: translateY(-2px);
+  background-color: #2F211A !important;
+  box-shadow: 0 6px 20px rgba(47,33,26,0.18);
+}
+.hero-btn-ghost:hover {
+  transform: translateY(-2px);
+  background-color: #2F211A !important;
+  color: #F2E8DC !important;
+  box-shadow: 0 6px 20px rgba(47,33,26,0.12);
+}
+
 /* ═══ EDITORIAL SERVICE BLOCKS ═══ */
 .service-block .sub-panel {
   max-height: 0;

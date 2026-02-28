@@ -6,9 +6,9 @@ export default function HeroSection() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section className="relative min-h-[100dvh] flex items-center overflow-hidden">
-      {/* Background image with warm overlay */}
-      <div className="absolute inset-0">
+    <section className="relative min-h-[100dvh] flex items-center overflow-hidden" style={{ zIndex: 1 }}>
+      {/* Background image — z-index 1 */}
+      <div className="absolute inset-0" style={{ zIndex: 1 }}>
         <img
           src={heroImage}
           alt="LUXE Atelier — premium unisex salon interior"
@@ -16,38 +16,51 @@ export default function HeroSection() {
         />
       </div>
 
-      <div className="max-w-[1200px] mx-auto w-full px-6 md:px-20 relative z-10 pt-24 md:pt-0">
-        <div className="max-w-xl">
+      {/* Light beige overlay — z-index 2 */}
+      <div
+        className="absolute inset-0"
+        style={{ zIndex: 2, background: 'rgba(242,232,220,0.55)' }}
+      />
+
+      {/* Hero content — z-index 3 */}
+      <div className="max-w-[1200px] mx-auto w-full px-6 md:px-20 relative" style={{ zIndex: 3 }}>
+        <div style={{ maxWidth: 720 }}>
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6 }}
-            className="font-body text-[11px] tracking-[4px] uppercase mb-6"
-            style={{ color: 'var(--clay)', fontWeight: 500 }}
+            className="font-body uppercase mb-6"
+            style={{ fontSize: 11, letterSpacing: '4px', color: '#A47148', fontWeight: 500 }}
           >
             Premium Unisex Salon
           </motion.p>
 
           <motion.h1
-            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 30 }}
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 40 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="font-headline leading-[1.05] mb-6"
-            style={{ fontSize: 'clamp(52px, 6vw, 90px)', color: 'var(--ink-dark)', fontWeight: 600, letterSpacing: '-0.01em' }}
+            transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="font-headline"
+            style={{
+              fontSize: 'clamp(64px, 6vw, 100px)',
+              lineHeight: 1.02,
+              fontWeight: 500,
+              color: '#2F211A',
+              letterSpacing: '-0.01em',
+            }}
           >
             Modern
             <br />
             Grooming
             <br />
-            <span style={{ color: 'var(--clay)' }}>Atelier</span>
+            <span style={{ color: '#A47148' }}>Atelier</span>
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.5 }}
-            className="font-body text-[16px] md:text-[17px] leading-[1.75] max-w-md mb-4"
-            style={{ color: 'var(--text-secondary)', fontWeight: 500 }}
+            transition={{ delay: 0.3, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="font-body"
+            style={{ fontSize: 18, lineHeight: 1.75, color: '#2F211A', fontWeight: 500, marginTop: 24, maxWidth: 480 }}
           >
             Premium unisex salon experience crafted with precision.
           </motion.p>
@@ -57,29 +70,47 @@ export default function HeroSection() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.45, duration: 0.5 }}
-            className="font-body text-[12px] mb-10"
-            style={{ color: 'var(--text-muted)', fontWeight: 500 }}
+            className="font-body mb-10"
+            style={{ fontSize: 12, color: '#6C5A50', fontWeight: 500, marginTop: 32 }}
           >
             4.9 ★ &nbsp;|&nbsp; 5,000+ Clients &nbsp;|&nbsp; Est. 2008
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.55, duration: 0.5 }}
+            transition={{ delay: 0.55, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-col sm:flex-row gap-3"
           >
             <Link
               to="/book"
-              className="btn-lift font-body text-[11px] tracking-[0.14em] uppercase px-8 py-3.5 rounded-full text-center min-w-[180px]"
-              style={{ backgroundColor: '#A47148', color: '#F2E8DC', fontWeight: 600 }}
+              className="hero-btn-primary font-body uppercase text-center rounded-full"
+              style={{
+                fontSize: 11,
+                letterSpacing: '0.14em',
+                fontWeight: 600,
+                padding: '14px 32px',
+                backgroundColor: '#A47148',
+                color: '#F2E8DC',
+                minWidth: 180,
+                transition: 'transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease',
+              }}
             >
               Book Appointment
             </Link>
             <Link
               to="/services"
-              className="btn-lift font-body text-[11px] tracking-[0.14em] uppercase px-8 py-3.5 rounded-full border text-center min-w-[180px]"
-              style={{ borderColor: 'rgba(164,113,72,0.30)', color: '#2F211A', fontWeight: 500 }}
+              className="hero-btn-ghost font-body uppercase text-center rounded-full"
+              style={{
+                fontSize: 11,
+                letterSpacing: '0.14em',
+                fontWeight: 500,
+                padding: '14px 32px',
+                border: '1px solid #2F211A',
+                color: '#2F211A',
+                minWidth: 180,
+                transition: 'transform 0.3s ease, background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease',
+              }}
             >
               Explore Services
             </Link>
