@@ -6,21 +6,33 @@ interface Props {
   selectedDate: Date;
   selectedTime: string | null;
   onTimeSelect: (t: string) => void;
+  totalDuration?: number;
 }
 
-export default function TimeStep({ selectedDate, selectedTime, onTimeSelect }: Props) {
+export default function TimeStep({ selectedDate, selectedTime, onTimeSelect, totalDuration = 30 }: Props) {
   const timeSlots = useMemo(() => {
     const s: string[] = [];
-    for (let h = 9; h < 20; h++) {
-      s.push(`${h.toString().padStart(2, '0')}:00`);
-      s.push(`${h.toString().padStart(2, '0')}:30`);
+    const closingHour = 20;
+    const durationHours = totalDuration / 60;
+    const lastStartHour = closingHour - durationHours;
+
+    for (let h = 9; h < closingHour; h++) {
+      for (const m of [0, 30]) {
+        const startMinutes = h * 60 + m;
+        const endMinutes = startMinutes + totalDuration;
+        if (endMinutes <= closingHour * 60) {
+          s.push(`${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}`);
+        }
+      }
     }
     return s;
-  }, []);
+  }, [totalDuration]);
 
   const morningSlots = timeSlots.filter(t => parseInt(t) < 12);
   const afternoonSlots = timeSlots.filter(t => parseInt(t) >= 12 && parseInt(t) < 17);
   const eveningSlots = timeSlots.filter(t => parseInt(t) >= 17);
+
+  const noSlots = timeSlots.length === 0;
 
   return (
     <motion.div
@@ -32,12 +44,25 @@ export default function TimeStep({ selectedDate, selectedTime, onTimeSelect }: P
         Select Time
       </h2>
       <p className="font-body text-sm mb-8" style={{ color: 'var(--text-secondary)' }}>
-        {format(selectedDate, 'EEEE, MMMM d')}
+        {format(selectedDate, 'EEEE, MMMM d')} · {totalDuration} min needed
       </p>
 
-      <TimeGroup label="Morning" slots={morningSlots} selectedTime={selectedTime} onTimeSelect={onTimeSelect} />
-      <TimeGroup label="Afternoon" slots={afternoonSlots} selectedTime={selectedTime} onTimeSelect={onTimeSelect} />
-      <TimeGroup label="Evening" slots={eveningSlots} selectedTime={selectedTime} onTimeSelect={onTimeSelect} />
+      {noSlots ? (
+        <div className="text-center py-12">
+          <p className="font-body text-sm mb-2" style={{ color: 'var(--text-secondary)' }}>
+            No available time slots for this duration.
+          </p>
+          <p className="font-body text-xs" style={{ color: 'var(--text-muted)' }}>
+            Try selecting fewer services or a different date.
+          </p>
+        </div>
+      ) : (
+        <>
+          <TimeGroup label="Morning" slots={morningSlots} selectedTime={selectedTime} onTimeSelect={onTimeSelect} />
+          <TimeGroup label="Afternoon" slots={afternoonSlots} selectedTime={selectedTime} onTimeSelect={onTimeSelect} />
+          <TimeGroup label="Evening" slots={eveningSlots} selectedTime={selectedTime} onTimeSelect={onTimeSelect} />
+        </>
+      )}
     </motion.div>
   );
 }
