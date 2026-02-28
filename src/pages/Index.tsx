@@ -1,7 +1,6 @@
 import Layout from '@/components/layout/Layout';
 import HeroSection from '@/components/home/HeroSection';
 import CategoriesSection from '@/components/home/CategoriesSection';
-import PopularServicesSection from '@/components/home/PopularServicesSection';
 import StatsSection from '@/components/home/StatsSection';
 import GalleryPreview from '@/components/home/GalleryPreview';
 import ReviewsSection from '@/components/home/ReviewsSection';
@@ -17,7 +16,6 @@ export default function Index() {
       <HeroSection />
       <CategoriesSection />
       <StatsSection />
-      <PopularServicesSection />
       <GalleryPreview />
       <ReviewsSection />
       <TeamSection />

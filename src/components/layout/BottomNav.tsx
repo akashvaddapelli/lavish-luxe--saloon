@@ -47,7 +47,7 @@ export default function BottomNav() {
                 style={isBook ? { backgroundColor: 'var(--clay)', color: 'var(--text-on-clay)' } : {}}>
                 <tab.icon size={isBook ? 18 : 20} strokeWidth={isActive ? 2 : 1.5} />
               </div>
-              <span className="font-body text-[9px] tracking-[1px] uppercase" style={{ fontWeight: 300 }}>
+              <span className="font-body text-[9px] tracking-[1px] uppercase" style={{ fontWeight: 500 }}>
                 {tab.label}
               </span>
             </Link>

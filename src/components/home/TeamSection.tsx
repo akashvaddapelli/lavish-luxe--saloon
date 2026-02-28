@@ -22,20 +22,20 @@ export default function TeamSection() {
           <FadeUp key={stylist.id} delay={i * 0.06}>
             <div className="glass-card overflow-hidden transition-all duration-300 hover:-translate-y-[2px] group">
               <div className="h-52 md:h-60 flex items-center justify-center" style={{ backgroundColor: 'var(--clay-subtle)' }}>
-                <span className="font-headline text-[48px] font-light" style={{ color: 'var(--clay)' }}>
+                <span className="font-headline text-[48px]" style={{ color: 'var(--clay)', fontWeight: 500 }}>
                   {stylist.name.charAt(0)}
                 </span>
               </div>
               <div className="p-5">
                 <h3 className="font-display text-[20px]" style={{ color: 'var(--ink-dark)', fontWeight: 500 }}>{stylist.name}</h3>
-                <p className="font-body text-[11px] tracking-[2px] uppercase mb-2" style={{ color: 'var(--text-secondary)', fontWeight: 300 }}>{stylist.role}</p>
+                <p className="font-body text-[10px] tracking-[3px] uppercase mb-2" style={{ color: 'var(--text-secondary)', fontWeight: 500 }}>{stylist.role}</p>
                 <div className="flex items-center gap-1.5 mb-2">
                   <Star size={14} fill="var(--clay)" stroke="var(--clay)" />
-                  <span className="font-body text-[13px]" style={{ color: 'var(--text-secondary)', fontWeight: 300 }}>
+                  <span className="font-body text-[13px]" style={{ color: 'var(--text-secondary)', fontWeight: 400 }}>
                     {stylist.rating} ({stylist.total_reviews} reviews)
                   </span>
                 </div>
-                <p className="font-body text-[13px] line-clamp-2" style={{ color: 'var(--text-muted)', fontWeight: 300 }}>{stylist.bio}</p>
+                <p className="font-body text-[13px] line-clamp-2" style={{ color: 'var(--text-muted)', fontWeight: 400 }}>{stylist.bio}</p>
               </div>
             </div>
           </FadeUp>

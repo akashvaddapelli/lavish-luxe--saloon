@@ -38,7 +38,7 @@ function AnimatedCounter({ value, suffix, duration = 2000 }: { value: number; su
   }, [value, duration]);
 
   return (
-    <span ref={ref} className="font-headline font-semibold text-[36px] md:text-[48px]" style={{ color: 'var(--ink-dark)' }}>
+    <span ref={ref} className="font-headline text-[36px] md:text-[48px]" style={{ color: 'var(--ink-dark)', fontWeight: 600 }}>
       {count.toLocaleString('en-IN')}{suffix}
     </span>
   );
@@ -51,7 +51,7 @@ export default function StatsSection() {
         {stats.map((stat, i) => (
           <FadeUp key={stat.label} delay={i * 0.06} className="text-center">
             <AnimatedCounter value={stat.value} suffix={stat.suffix} />
-            <span className="font-body text-[11px] tracking-[2px] uppercase block mt-1" style={{ color: 'var(--text-muted)', fontWeight: 300 }}>
+            <span className="font-body text-[10px] tracking-[3px] uppercase block mt-1" style={{ color: 'var(--text-muted)', fontWeight: 500 }}>
               {stat.label}
             </span>
           </FadeUp>
