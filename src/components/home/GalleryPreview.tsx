@@ -24,14 +24,36 @@ export default function GalleryPreview() {
       <SectionHeading label="Our Work" title="The Gallery" subtitle="A glimpse of the transformations we create every day." />
       <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-5 max-w-[1000px] mx-auto">
         {galleryImages.map((img, i) => (
-          <FadeUp key={i} delay={i * 0.05}>
-            <div className="relative overflow-hidden aspect-[4/5]" style={{ borderRadius: '24px' }}>
-               <img
+          <FadeUp key={i} delay={i * 0.1}>
+            <div
+              className="relative overflow-hidden aspect-[4/5] group cursor-pointer"
+              style={{ borderRadius: '24px', transition: 'box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1)' }}
+              onMouseEnter={e => { e.currentTarget.style.boxShadow = '0 12px 32px -8px rgba(44,27,20,0.25)'; }}
+              onMouseLeave={e => { e.currentTarget.style.boxShadow = 'none'; }}
+            >
+              <img
                 src={img.url}
                 alt={img.title}
                 loading="lazy"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06] group-hover:brightness-105"
               />
+              {/* Hover overlay */}
+              <div
+                className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-400 ease-out pointer-events-none"
+                style={{ background: 'linear-gradient(to bottom, rgba(0,0,0,0.0), rgba(0,0,0,0.25))', borderRadius: '24px' }}
+              />
+              {/* Hover + icon */}
+              <div
+                className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-400 ease-out pointer-events-none"
+              >
+                <span
+                  className="w-10 h-10 rounded-full flex items-center justify-center font-headline text-lg"
+                  style={{ backgroundColor: 'rgba(255,255,255,0.2)', color: '#FFFFFF', backdropFilter: 'blur(4px)' }}
+                >
+                  +
+                </span>
+              </div>
+              {/* Bottom gradient + text */}
               <div
                 className="absolute inset-0 flex flex-col justify-end p-5"
                 style={{ background: 'linear-gradient(to top, rgba(44,27,20,0.55) 0%, transparent 50%)', borderRadius: '24px' }}
