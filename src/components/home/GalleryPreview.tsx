@@ -18,20 +18,19 @@ export default function GalleryPreview() {
       <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-5 max-w-[1000px] mx-auto">
         {galleryImages.map((img, i) => (
           <FadeUp key={i} delay={i * 0.05}>
-            <div className="relative overflow-hidden group aspect-[4/5]" style={{ borderRadius: '24px' }}>
+            <div className="relative overflow-hidden aspect-[4/5]" style={{ borderRadius: '24px' }}>
                <img
                 src={img.url}
                 alt={img.title}
                 loading="lazy"
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                style={{ filter: 'saturate(0.92)' }}
+                className="w-full h-full object-cover"
               />
               <div
-                className="absolute inset-0 flex flex-col justify-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                style={{ background: 'linear-gradient(to top, rgba(44,27,20,0.8) 0%, transparent 60%)', borderRadius: '24px' }}
+                className="absolute inset-0 flex flex-col justify-end p-5"
+                style={{ background: 'linear-gradient(to top, rgba(44,27,20,0.55) 0%, transparent 50%)', borderRadius: '24px' }}
               >
                 <span className="font-display italic text-[18px]" style={{ color: '#FFFFFF' }}>{img.title}</span>
-                <span className="font-body text-[11px] tracking-[2px] uppercase" style={{ color: 'var(--accent-soft)', fontWeight: 300 }}>{img.cat}</span>
+                <span className="font-body text-[11px] tracking-[2px] uppercase" style={{ color: '#C6A78F', fontWeight: 500 }}>{img.cat}</span>
               </div>
             </div>
           </FadeUp>
