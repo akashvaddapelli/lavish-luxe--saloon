@@ -15,10 +15,8 @@ const Gallery = lazy(() => import("./pages/Gallery"));
 const Membership = lazy(() => import("./pages/Membership"));
 const Contact = lazy(() => import("./pages/Contact"));
 const About = lazy(() => import("./pages/About"));
-const Blog = lazy(() => import("./pages/Blog"));
 const Profile = lazy(() => import("./pages/Profile"));
 const GiftVouchers = lazy(() => import("./pages/GiftVouchers"));
-const Spa = lazy(() => import("./pages/Spa"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
@@ -70,11 +68,9 @@ const App = () => {
               <Route path="/contact" element={<Contact />} />
               <Route path="/about" element={<About />} />
               <Route path="/team" element={<About />} />
-              <Route path="/blog" element={<Blog />} />
               <Route path="/profile" element={<Profile />} />
               <Route path="/profile/:tab" element={<Profile />} />
               <Route path="/gift-vouchers" element={<GiftVouchers />} />
-              <Route path="/spa" element={<Spa />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
