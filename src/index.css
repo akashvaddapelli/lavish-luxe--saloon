@@ -4,78 +4,88 @@
 
 @layer base {
   :root {
-    /* ═══ LUXE — URBAN MINERAL LUXE ═══ */
-    --background: 36 10% 94%;
-    --foreground: 210 6% 13%;
+    /* ═══ LUXE — WARM CLAY EDITORIAL ═══ */
+    --background: 28 30% 94%;
+    --foreground: 16 32% 13%;
 
     --card: 0 0% 100%;
-    --card-foreground: 210 6% 13%;
+    --card-foreground: 16 32% 13%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 210 6% 13%;
+    --popover-foreground: 16 32% 13%;
 
-    --primary: 207 13% 42%;
+    --primary: 20 40% 39%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 28 18% 72%;
-    --secondary-foreground: 210 6% 13%;
+    --secondary: 24 28% 67%;
+    --secondary-foreground: 16 32% 13%;
 
-    --muted: 36 8% 88%;
-    --muted-foreground: 210 3% 45%;
+    --muted: 28 18% 88%;
+    --muted-foreground: 18 12% 42%;
 
-    --accent: 207 13% 42%;
+    --accent: 20 40% 39%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 50% 88%;
     --destructive-foreground: 0 50% 40%;
 
-    --border: 36 8% 84%;
-    --input: 36 8% 88%;
-    --ring: 207 13% 42%;
+    --border: 28 16% 82%;
+    --input: 28 18% 88%;
+    --ring: 20 40% 39%;
 
     --radius: 1.5rem;
 
     --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: 210 3% 45%;
-    --sidebar-primary: 207 13% 42%;
+    --sidebar-foreground: 18 12% 42%;
+    --sidebar-primary: 20 40% 39%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 36 10% 94%;
-    --sidebar-accent-foreground: 210 6% 13%;
-    --sidebar-border: 36 8% 84%;
-    --sidebar-ring: 207 13% 42%;
+    --sidebar-accent: 28 30% 94%;
+    --sidebar-accent-foreground: 16 32% 13%;
+    --sidebar-border: 28 16% 82%;
+    --sidebar-ring: 20 40% 39%;
 
     /* ═══ SEMANTIC TOKENS ═══ */
-    --bg-primary: #F1EFEA;
-    --bg-section: #E4E1DA;
+    --bg-primary: #F6EFE8;
+    --bg-section: #EFE4D8;
     --bg-surface: #FFFFFF;
     --bg-card: #FFFFFF;
-    --bg-input: #F1EFEA;
-    --bg-secondary: #E4E1DA;
-    --bg-overlay: rgba(241,239,234,0.85);
+    --bg-input: #F6EFE8;
+    --bg-secondary: #EFE4D8;
+    --bg-overlay: rgba(246,239,232,0.88);
 
-    --sage: #5E6D7A;
-    --sage-dark: #4A5863;
-    --sage-light: #8A9BA8;
-    --sage-subtle: rgba(94,109,122,0.08);
-    --sage-border: rgba(94,109,122,0.2);
-    --sage-border-strong: rgba(94,109,122,0.4);
+    --clay: #8C5A3C;
+    --clay-dark: #6E4530;
+    --clay-light: #B07A5C;
+    --clay-subtle: rgba(140,90,60,0.08);
+    --clay-border: rgba(140,90,60,0.18);
+    --clay-border-strong: rgba(140,90,60,0.35);
 
-    --rose: #C9B9A6;
-    --rose-subtle: rgba(201,185,166,0.15);
-    --blush: #C9B9A6;
+    /* Legacy aliases for components using old names */
+    --sage: #8C5A3C;
+    --sage-dark: #6E4530;
+    --sage-light: #B07A5C;
+    --sage-subtle: rgba(140,90,60,0.08);
+    --sage-border: rgba(140,90,60,0.18);
+    --sage-border-strong: rgba(140,90,60,0.35);
 
-    --cream: #2F3439;
-    --ink-dark: #2F3439;
+    --rose: #C9A98C;
+    --rose-subtle: rgba(201,169,140,0.15);
+    --blush: #C9A98C;
+    --accent-soft: #C9A98C;
 
-    --text-primary: #1E1F21;
-    --text-secondary: #6F7377;
-    --text-muted: #9B9B9B;
+    --cream: #2C1B14;
+    --ink-dark: #2C1B14;
+
+    --text-primary: #2C1B14;
+    --text-secondary: #6F5A4F;
+    --text-muted: #9B8A7E;
     --text-on-sage: #FFFFFF;
+    --text-on-clay: #FFFFFF;
 
-    --border-default: #D8D4CE;
+    --border-default: #DDD1C6;
 
-    --success: #CFE8D8;
-    --success-text: #2D6A4F;
+    --success: #D8E8CF;
+    --success-text: #3D6A2D;
     --error: #F4C7C7;
     --error-text: #C0392B;
 
@@ -87,15 +97,15 @@
     --r-full: 9999px;
 
     /* ═══ SHADOWS ═══ */
-    --shadow-card: 0 4px 20px rgba(0,0,0,0.04);
-    --shadow-card-hover: 0 8px 30px rgba(0,0,0,0.07);
-    --shadow-modal: 0 20px 60px rgba(0,0,0,0.10);
-    --shadow-sm: 0 2px 8px rgba(0,0,0,0.03);
+    --shadow-card: 0 4px 24px rgba(44,27,20,0.05);
+    --shadow-card-hover: 0 8px 32px rgba(44,27,20,0.09);
+    --shadow-modal: 0 20px 60px rgba(44,27,20,0.12);
+    --shadow-sm: 0 2px 8px rgba(44,27,20,0.03);
 
     /* ═══ TRANSITIONS ═══ */
-    --transition-fast: 0.15s cubic-bezier(0.16,1,0.3,1);
-    --transition-base: 0.3s cubic-bezier(0.16,1,0.3,1);
-    --transition-slow: 0.4s cubic-bezier(0.16,1,0.3,1);
+    --transition-fast: 0.15s cubic-bezier(0.22,1,0.36,1);
+    --transition-base: 0.3s cubic-bezier(0.22,1,0.36,1);
+    --transition-slow: 0.4s cubic-bezier(0.22,1,0.36,1);
 
     /* ═══ Z-INDEX ═══ */
     --z-base: 1;
@@ -125,10 +135,10 @@
 }
 
 /* ═══ TYPOGRAPHY ═══ */
-.font-headline { font-family: 'Gloock', serif; }
-.font-display { font-family: 'Cormorant Garamond', serif; }
+.font-headline { font-family: 'Cormorant Garamond', serif; }
+.font-display { font-family: 'Playfair Display', serif; }
 .font-body { font-family: 'Jost', sans-serif; }
-.font-logo { font-family: 'Gloock', serif; }
+.font-logo { font-family: 'Cormorant Garamond', serif; }
 
 /* ═══ SCROLL PROGRESS ═══ */
 .scroll-progress {
@@ -136,7 +146,7 @@
   top: 0;
   left: 0;
   height: 2px;
-  background: var(--sage);
+  background: var(--clay);
   z-index: calc(var(--z-sticky) + 1);
   transition: none;
 }
@@ -163,14 +173,65 @@
 
 /* ═══ FOCUS RING ═══ */
 :focus-visible {
-  outline: 2px solid var(--sage);
+  outline: 2px solid var(--clay);
   outline-offset: 2px;
 }
 
-/* ═══ GLASS CARD (light version) ═══ */
+/* ═══ GLASS CARD (warm clay) ═══ */
 .glass-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-default);
   border-radius: var(--r-lg);
   box-shadow: var(--shadow-card);
+}
+
+/* ═══ SECTION ALTERNATING BG ═══ */
+.bg-section-alt {
+  background: var(--bg-section);
+}
+
+/* ═══ REVEAL ANIMATION (IntersectionObserver) ═══ */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s cubic-bezier(0.22,1,0.36,1), transform 0.6s cubic-bezier(0.22,1,0.36,1);
+}
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger children */
+.reveal-stagger > .reveal:nth-child(1) { transition-delay: 0s; }
+.reveal-stagger > .reveal:nth-child(2) { transition-delay: 0.06s; }
+.reveal-stagger > .reveal:nth-child(3) { transition-delay: 0.12s; }
+.reveal-stagger > .reveal:nth-child(4) { transition-delay: 0.18s; }
+.reveal-stagger > .reveal:nth-child(5) { transition-delay: 0.24s; }
+.reveal-stagger > .reveal:nth-child(6) { transition-delay: 0.30s; }
+.reveal-stagger > .reveal:nth-child(7) { transition-delay: 0.36s; }
+.reveal-stagger > .reveal:nth-child(8) { transition-delay: 0.42s; }
+
+/* ═══ HERO ZOOM ═══ */
+@keyframes heroZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.04); }
+}
+.hero-zoom {
+  animation: heroZoom 10s ease-out forwards;
+}
+
+/* ═══ BUTTON LIFT ═══ */
+.btn-lift {
+  transition: transform 0.25s cubic-bezier(0.22,1,0.36,1), box-shadow 0.25s cubic-bezier(0.22,1,0.36,1);
+}
+.btn-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(140,90,60,0.15);
+}
+
+/* ═══ REDUCED MOTION ═══ */
+@media (prefers-reduced-motion: reduce) {
+  .reveal { transition: none; opacity: 1; transform: none; }
+  .hero-zoom { animation: none; }
+  .btn-lift:hover { transform: none; }
 }

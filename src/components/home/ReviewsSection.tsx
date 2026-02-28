@@ -38,14 +38,14 @@ export default function ReviewsSection() {
     : fallbackReviews;
 
   return (
-    <section className="py-14 md:py-20 px-4 md:px-8">
+    <section className="py-20 md:py-28 px-6 md:px-20" style={{ background: 'var(--bg-section)' }}>
       <SectionHeading label="What They Say" title="Client Stories" subtitle="Real experiences from our valued guests." />
 
-      <FadeUp className="text-center mb-10">
-        <span className="font-display italic font-light text-[56px] md:text-[72px]" style={{ color: 'var(--cream)' }}>4.9</span>
+      <FadeUp className="text-center mb-12">
+        <span className="font-headline font-semibold text-[56px] md:text-[72px]" style={{ color: 'var(--ink-dark)' }}>4.9</span>
         <div className="flex items-center justify-center gap-1 mb-2">
           {Array.from({ length: 5 }).map((_, i) => (
-            <Star key={i} size={18} fill="var(--sage)" stroke="var(--sage)" />
+            <Star key={i} size={18} fill="var(--clay)" stroke="var(--clay)" />
           ))}
         </div>
         <p className="font-body text-[12px]" style={{ color: 'var(--text-muted)', fontWeight: 300 }}>Based on 1,240+ reviews</p>
@@ -57,15 +57,15 @@ export default function ReviewsSection() {
             <div className="glass-card p-6 h-full flex flex-col">
               <div className="flex gap-0.5 mb-4">
                 {Array.from({ length: review.rating }).map((_, s) => (
-                  <Star key={s} size={14} fill="var(--sage)" stroke="var(--sage)" />
+                  <Star key={s} size={14} fill="var(--clay)" stroke="var(--clay)" />
                 ))}
               </div>
-              <p className="font-body text-[14px] leading-relaxed flex-1 mb-4" style={{ color: 'var(--text-primary)', fontWeight: 300 }}>
+              <p className="font-body text-[14px] leading-[1.75] flex-1 mb-4" style={{ color: 'var(--text-primary)', fontWeight: 300 }}>
                 "{review.review_text}"
               </p>
-              <div className="pt-4 border-t" style={{ borderColor: 'var(--sage-border)' }}>
-                <span className="font-body text-[13px] block" style={{ color: 'var(--cream)', fontWeight: 400 }}>{review.user_name}</span>
-                <span className="font-body text-[11px] tracking-[1px] uppercase" style={{ color: 'var(--text-muted)', fontWeight: 300 }}>{review.service}</span>
+              <div className="pt-4 border-t" style={{ borderColor: 'var(--clay-border)' }}>
+                <span className="font-body text-[13px] block" style={{ color: 'var(--ink-dark)', fontWeight: 400 }}>{review.user_name}</span>
+                <span className="font-body text-[11px] tracking-[2px] uppercase" style={{ color: 'var(--text-muted)', fontWeight: 300 }}>{review.service}</span>
               </div>
             </div>
           </FadeUp>

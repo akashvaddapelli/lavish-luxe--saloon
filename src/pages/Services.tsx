@@ -45,15 +45,16 @@ export default function ServicesPage() {
         />
 
         {/* Category Filter */}
-        <div className="px-4 mb-8 md:mb-12">
+        <div className="px-6 mb-8 md:mb-12">
           <div className="flex gap-2 overflow-x-auto scrollbar-hide max-w-5xl mx-auto pb-2">
             <button
               onClick={() => setSearchParams({})}
-              className="font-logo text-[10px] uppercase tracking-[2px] px-4 py-2 rounded-full whitespace-nowrap transition-all min-h-[44px]"
+              className="font-body text-[10px] uppercase tracking-[2px] px-4 py-2 rounded-full whitespace-nowrap transition-all min-h-[44px]"
               style={{
-                backgroundColor: activeCategory === 'all' ? 'var(--gold)' : 'var(--bg-card)',
-                color: activeCategory === 'all' ? 'var(--bg-primary)' : 'var(--text-secondary)',
-                border: `1px solid ${activeCategory === 'all' ? 'var(--gold)' : 'var(--gold-border)'}`,
+                backgroundColor: activeCategory === 'all' ? 'var(--clay)' : 'var(--bg-card)',
+                color: activeCategory === 'all' ? 'var(--text-on-clay)' : 'var(--text-secondary)',
+                border: `1px solid ${activeCategory === 'all' ? 'var(--clay)' : 'var(--clay-border)'}`,
+                fontWeight: activeCategory === 'all' ? 500 : 300,
               }}
             >
               All
@@ -62,22 +63,23 @@ export default function ServicesPage() {
               <button
                 key={cat.slug}
                 onClick={() => setSearchParams({ category: cat.slug })}
-                className="font-logo text-[10px] uppercase tracking-[2px] px-4 py-2 rounded-full whitespace-nowrap transition-all min-h-[44px]"
+                className="font-body text-[10px] uppercase tracking-[2px] px-4 py-2 rounded-full whitespace-nowrap transition-all min-h-[44px]"
                 style={{
-                  backgroundColor: activeCategory === cat.slug ? 'var(--gold)' : 'var(--bg-card)',
-                  color: activeCategory === cat.slug ? 'var(--bg-primary)' : 'var(--text-secondary)',
-                  border: `1px solid ${activeCategory === cat.slug ? 'var(--gold)' : 'var(--gold-border)'}`,
+                  backgroundColor: activeCategory === cat.slug ? 'var(--clay)' : 'var(--bg-card)',
+                  color: activeCategory === cat.slug ? 'var(--text-on-clay)' : 'var(--text-secondary)',
+                  border: `1px solid ${activeCategory === cat.slug ? 'var(--clay)' : 'var(--clay-border)'}`,
+                  fontWeight: activeCategory === cat.slug ? 500 : 300,
                 }}
               >
-                {cat.icon} {cat.name}
+                {cat.name}
               </button>
             ))}
           </div>
         </div>
 
         {/* Services Grid */}
-        <div className="px-4 md:px-10">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6 max-w-7xl mx-auto">
+        <div className="px-6 md:px-20">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-5 max-w-[1200px] mx-auto">
             {services?.map((service, i) => (
               <FadeUp key={service.id} delay={i * 0.04}>
                 <ServiceCard
@@ -85,7 +87,6 @@ export default function ServicesPage() {
                   price={Number(service.price)}
                   duration={service.duration_minutes}
                   isPopular={service.is_popular ?? false}
-                  icon={(service.service_categories as any)?.icon}
                   categorySlug={(service.service_categories as any)?.slug}
                 />
               </FadeUp>

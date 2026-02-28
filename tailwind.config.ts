@@ -19,8 +19,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        headline: ['"Gloock"', 'serif'],
-        display: ['"Cormorant Garamond"', 'serif'],
+        headline: ['"Cormorant Garamond"', 'serif'],
+        display: ['"Playfair Display"', 'serif'],
         body: ['"Jost"', 'sans-serif'],
       },
       colors: {
