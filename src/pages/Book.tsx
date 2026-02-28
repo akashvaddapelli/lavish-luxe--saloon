@@ -1,4 +1,4 @@
-import { useState, useCallback, useMemo } from 'react';
+import { useState, useCallback, useMemo, useEffect, useRef } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import Layout from '@/components/layout/Layout';
@@ -29,8 +29,11 @@ export default function BookPage() {
   const [couponCode, setCouponCode] = useState('');
   const [discount, setDiscount] = useState(0);
   const [couponApplied, setCouponApplied] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [bookingRef, setBookingRef] = useState('');
+
+  // Track previous service IDs to detect changes and reset time
+  const prevServiceIdsRef = useRef<string[]>([]);
 
   const { data: categories } = useQuery({
     queryKey: ['categories'],
@@ -67,6 +70,18 @@ export default function BookPage() {
     [selectedServices]
   );
 
+  // TIME RESET GUARD: Reset selectedTime when services change after time was selected
+  useEffect(() => {
+    const prev = prevServiceIdsRef.current;
+    const changed = prev.length !== selectedServiceIds.length ||
+      prev.some((id, i) => selectedServiceIds[i] !== id);
+    if (changed && selectedTime && prev.length > 0) {
+      setSelectedTime(null);
+      if (step > 4) setStep(4);
+    }
+    prevServiceIdsRef.current = [...selectedServiceIds];
+  }, [selectedServiceIds]);
+
   const handleToggleService = useCallback((id: string) => {
     setSelectedServiceIds(prev =>
       prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]
@@ -78,55 +93,63 @@ export default function BookPage() {
     const { data } = await supabase.from('coupons').select('*').eq('code', couponCode).eq('is_active', true).maybeSingle();
     if (!data) { toast.error('Invalid or expired coupon'); return; }
     const disc = data.discount_type === 'percentage'
-      ? Math.min(totalPrice * data.discount_value / 100, data.max_discount || Infinity)
-      : data.discount_value;
+      ? Math.min(totalPrice * Number(data.discount_value) / 100, Number(data.max_discount) || Infinity)
+      : Number(data.discount_value);
     setDiscount(disc);
     setCouponApplied(true);
     toast.success(`Coupon applied! ₹${disc} off`);
   }, [couponCode, totalPrice]);
 
   const handleSubmit = async () => {
+    // DUPLICATE SUBMIT PROTECTION
+    if (isSubmitting) return;
+
     if (selectedServiceIds.length === 0 || !selectedDate || !selectedTime || !customerName || !customerPhone) {
       toast.error('Please fill in all required fields');
       return;
     }
-    setSubmitting(true);
+    setIsSubmitting(true);
 
-    // Simulate 1.5s payment processing
-    await new Promise(resolve => setTimeout(resolve, 1500));
+    try {
+      // Simulate 1.5s payment processing
+      await new Promise(resolve => setTimeout(resolve, 1500));
 
-    const { data: user } = await supabase.auth.getUser();
-    const finalAmount = Math.max(0, totalPrice - discount);
+      const { data: user } = await supabase.auth.getUser();
+      const finalAmount = Math.max(0, totalPrice - discount);
 
-    // Book the first service (primary), store others in special_requests
-    const primaryService = selectedServices[0];
-    const additionalNames = selectedServices.slice(1).map(s => s.name).join(', ');
+      const primaryService = selectedServices[0];
+      const additionalNames = selectedServices.slice(1).map(s => s.name).join(', ');
 
-    const { data, error } = await supabase.from('bookings').insert({
-      user_id: user?.user?.id || null,
-      service_id: primaryService?.id || null,
-      stylist_id: null,
-      booking_date: format(selectedDate, 'yyyy-MM-dd'),
-      booking_time: selectedTime,
-      duration_minutes: totalDuration,
-      amount: finalAmount,
-      customer_name: customerName,
-      customer_phone: customerPhone,
-      customer_email: customerEmail || null,
-      special_requests: [additionalNames ? `Additional services: ${additionalNames}` : '', specialRequests].filter(Boolean).join('\n') || null,
-      coupon_code: couponApplied ? couponCode : null,
-      discount_amount: discount || null,
-      status: 'confirmed',
-      payment_status: 'pay_at_salon',
-    }).select('booking_ref').single();
+      const { data, error } = await supabase.from('bookings').insert({
+        user_id: user?.user?.id || null,
+        service_id: primaryService?.id || null,
+        stylist_id: null,
+        booking_date: format(selectedDate, 'yyyy-MM-dd'),
+        booking_time: selectedTime,
+        duration_minutes: totalDuration,
+        amount: finalAmount,
+        customer_name: customerName,
+        customer_phone: customerPhone,
+        customer_email: customerEmail || null,
+        special_requests: [additionalNames ? `Additional services: ${additionalNames}` : '', specialRequests].filter(Boolean).join('\n') || null,
+        coupon_code: couponApplied ? couponCode : null,
+        discount_amount: discount || null,
+        status: 'confirmed',
+        payment_status: 'pay_at_salon',
+      }).select('booking_ref').single();
 
-    setSubmitting(false);
-    if (error) {
-      toast.error('Failed to book. Please try again.');
-    } else {
-      setBookingRef(data?.booking_ref || 'LUXE-0000');
-      toast.success('Booking confirmed!');
-      setStep(7);
+      if (error) {
+        toast.error('Failed to book. Please try again.');
+        setIsSubmitting(false);
+      } else {
+        setBookingRef(data?.booking_ref || 'LUXE-0000');
+        toast.success('Booking confirmed!');
+        setStep(7);
+        setIsSubmitting(false);
+      }
+    } catch {
+      toast.error('Something went wrong. Please try again.');
+      setIsSubmitting(false);
     }
   };
 
@@ -137,7 +160,7 @@ export default function BookPage() {
       case 3: return !!selectedDate;
       case 4: return !!selectedTime;
       case 5: return !!customerName.trim() && !!customerPhone.trim() && !!customerEmail.trim();
-      case 6: return true;
+      case 6: return !isSubmitting;
       default: return false;
     }
   };
@@ -203,7 +226,7 @@ export default function BookPage() {
           <DateStep selectedDate={selectedDate} onDateSelect={setSelectedDate} />
         )}
         {step === 4 && (
-          <TimeStep selectedDate={selectedDate} selectedTime={selectedTime} onTimeSelect={setSelectedTime} />
+          <TimeStep selectedDate={selectedDate} selectedTime={selectedTime} onTimeSelect={setSelectedTime} totalDuration={totalDuration} />
         )}
         {step === 5 && (
           <DetailsStep
@@ -230,7 +253,7 @@ export default function BookPage() {
             onCouponChange={setCouponCode}
             onApplyCoupon={handleApplyCoupon}
             couponApplied={couponApplied}
-            submitting={submitting}
+            submitting={isSubmitting}
             onSubmit={handleSubmit}
           />
         )}
@@ -258,7 +281,7 @@ export default function BookPage() {
             <div className="max-w-[640px] mx-auto">
               <button
                 onClick={handleContinue}
-                disabled={!canContinue() || submitting}
+                disabled={!canContinue() || isSubmitting}
                 className="w-full font-body text-sm py-4 rounded-full min-h-[52px] disabled:opacity-40 transition-all active:scale-[1.015]"
                 style={{
                   backgroundColor: 'var(--sage)',
@@ -267,7 +290,7 @@ export default function BookPage() {
                 }}
               >
                 {step === 6
-                  ? (submitting ? 'Processing...' : `Confirm Booking — ₹${Math.max(0, totalPrice - discount).toLocaleString('en-IN')}`)
+                  ? (isSubmitting ? 'Processing...' : `Confirm Booking — ₹${Math.max(0, totalPrice - discount).toLocaleString('en-IN')}`)
                   : 'Continue'
                 }
               </button>
