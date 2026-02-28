@@ -14,6 +14,9 @@ import menBeardImg from '@/assets/sub-men-beard.png';
 import menFacialImg from '@/assets/sub-men-facial.png';
 import menGroomingImg from '@/assets/sub-men-grooming.png';
 
+import kidsHaircutImg from '@/assets/sub-kids-haircut.png';
+import kidsStylingImg from '@/assets/sub-kids-styling.png';
+
 interface SubCategory {
   name: string;
   slug: string;
@@ -42,10 +45,8 @@ const categoryData: Record<string, { title: string; subs: SubCategory[] }> = {
   kids: {
     title: 'Kids Services',
     subs: [
-      { name: 'Haircut', slug: 'haircut', image: 'https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=800&q=90' },
-      { name: 'Styling', slug: 'styling', image: 'https://images.unsplash.com/photo-1595152772835-219674b2a8a6?auto=format&fit=crop&w=800&q=90' },
-      { name: 'First Trim', slug: 'first-trim', image: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=90' },
-      { name: 'Fun Styles', slug: 'fun-styles', image: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=90' },
+      { name: 'Haircut', slug: 'haircut', image: kidsHaircutImg },
+      { name: 'Styling', slug: 'styling', image: kidsStylingImg },
     ],
   },
 };
