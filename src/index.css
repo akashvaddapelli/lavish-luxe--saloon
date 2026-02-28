@@ -4,67 +4,75 @@
 
 @layer base {
   :root {
-    /* ═══ LUXE v5 — SOFT FUTURE LUXURY ═══ */
-    --background: 80 7% 96%;
-    --foreground: 0 0% 12%;
+    /* ═══ LUXE — URBAN MINERAL LUXE ═══ */
+    --background: 36 10% 94%;
+    --foreground: 210 6% 13%;
 
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 12%;
+    --card-foreground: 210 6% 13%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 12%;
+    --popover-foreground: 210 6% 13%;
 
-    --primary: 145 24% 77%;
-    --primary-foreground: 0 0% 12%;
+    --primary: 207 13% 42%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 0 33% 85%;
-    --secondary-foreground: 0 0% 12%;
+    --secondary: 28 18% 72%;
+    --secondary-foreground: 210 6% 13%;
 
-    --muted: 0 0% 93%;
-    --muted-foreground: 0 0% 42%;
+    --muted: 36 8% 88%;
+    --muted-foreground: 210 3% 45%;
 
-    --accent: 145 24% 77%;
-    --accent-foreground: 0 0% 12%;
+    --accent: 207 13% 42%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 50% 88%;
     --destructive-foreground: 0 50% 40%;
 
-    --border: 0 0% 93%;
-    --input: 0 0% 93%;
-    --ring: 145 24% 77%;
+    --border: 36 8% 84%;
+    --input: 36 8% 88%;
+    --ring: 207 13% 42%;
 
     --radius: 1.5rem;
 
     --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: 0 0% 42%;
-    --sidebar-primary: 145 24% 77%;
-    --sidebar-primary-foreground: 0 0% 12%;
-    --sidebar-accent: 80 7% 96%;
-    --sidebar-accent-foreground: 0 0% 12%;
-    --sidebar-border: 0 0% 93%;
-    --sidebar-ring: 145 24% 77%;
+    --sidebar-foreground: 210 3% 45%;
+    --sidebar-primary: 207 13% 42%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 36 10% 94%;
+    --sidebar-accent-foreground: 210 6% 13%;
+    --sidebar-border: 36 8% 84%;
+    --sidebar-ring: 207 13% 42%;
 
     /* ═══ SEMANTIC TOKENS ═══ */
-    --bg-primary: #F6F7F5;
+    --bg-primary: #F1EFEA;
+    --bg-section: #E4E1DA;
     --bg-surface: #FFFFFF;
     --bg-card: #FFFFFF;
-    --bg-input: #F6F7F5;
+    --bg-input: #F1EFEA;
+    --bg-secondary: #E4E1DA;
+    --bg-overlay: rgba(241,239,234,0.85);
 
-    --sage: #BFD8C5;
-    --sage-dark: #9FC4A8;
-    --sage-subtle: rgba(191,216,197,0.15);
-    --sage-border: rgba(191,216,197,0.5);
-    --sage-border-strong: rgba(191,216,197,0.8);
+    --sage: #5E6D7A;
+    --sage-dark: #4A5863;
+    --sage-light: #8A9BA8;
+    --sage-subtle: rgba(94,109,122,0.08);
+    --sage-border: rgba(94,109,122,0.2);
+    --sage-border-strong: rgba(94,109,122,0.4);
 
-    --rose: #E8C3C8;
-    --rose-subtle: rgba(232,195,200,0.15);
+    --rose: #C9B9A6;
+    --rose-subtle: rgba(201,185,166,0.15);
+    --blush: #C9B9A6;
 
-    --text-primary: #1F1F1F;
-    --text-secondary: #6B6B6B;
+    --cream: #2F3439;
+    --ink-dark: #2F3439;
+
+    --text-primary: #1E1F21;
+    --text-secondary: #6F7377;
     --text-muted: #9B9B9B;
-    --text-on-sage: #1F1F1F;
+    --text-on-sage: #FFFFFF;
 
-    --border-default: #ECECEC;
+    --border-default: #D8D4CE;
 
     --success: #CFE8D8;
     --success-text: #2D6A4F;
@@ -79,15 +87,15 @@
     --r-full: 9999px;
 
     /* ═══ SHADOWS ═══ */
-    --shadow-card: 0 8px 30px rgba(0,0,0,0.06);
-    --shadow-card-hover: 0 12px 40px rgba(0,0,0,0.08);
-    --shadow-modal: 0 20px 60px rgba(0,0,0,0.12);
-    --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
+    --shadow-card: 0 4px 20px rgba(0,0,0,0.04);
+    --shadow-card-hover: 0 8px 30px rgba(0,0,0,0.07);
+    --shadow-modal: 0 20px 60px rgba(0,0,0,0.10);
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.03);
 
     /* ═══ TRANSITIONS ═══ */
-    --transition-fast: 0.2s cubic-bezier(0.16,1,0.3,1);
+    --transition-fast: 0.15s cubic-bezier(0.16,1,0.3,1);
     --transition-base: 0.3s cubic-bezier(0.16,1,0.3,1);
-    --transition-slow: 0.45s cubic-bezier(0.16,1,0.3,1);
+    --transition-slow: 0.4s cubic-bezier(0.16,1,0.3,1);
 
     /* ═══ Z-INDEX ═══ */
     --z-base: 1;
@@ -106,7 +114,7 @@
   }
 
   body {
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Jost', sans-serif;
     font-weight: 400;
     background: var(--bg-primary);
     color: var(--text-primary);
@@ -117,8 +125,10 @@
 }
 
 /* ═══ TYPOGRAPHY ═══ */
+.font-headline { font-family: 'Gloock', serif; }
 .font-display { font-family: 'Cormorant Garamond', serif; }
-.font-body { font-family: 'DM Sans', sans-serif; }
+.font-body { font-family: 'Jost', sans-serif; }
+.font-logo { font-family: 'Gloock', serif; }
 
 /* ═══ SCROLL PROGRESS ═══ */
 .scroll-progress {

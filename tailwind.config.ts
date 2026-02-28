@@ -19,8 +19,9 @@ export default {
     },
     extend: {
       fontFamily: {
+        headline: ['"Gloock"', 'serif'],
         display: ['"Cormorant Garamond"', 'serif'],
-        body: ['"DM Sans"', 'sans-serif'],
+        body: ['"Jost"', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",

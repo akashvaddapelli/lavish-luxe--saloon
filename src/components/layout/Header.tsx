@@ -81,7 +81,7 @@ export default function Header() {
             <Link
               to="/book"
               className="hidden md:inline-flex font-body text-[11px] tracking-[3px] uppercase px-6 py-2.5 rounded-full transition-all duration-200 hover:scale-[1.015]"
-              style={{ background: 'linear-gradient(135deg, var(--sage), var(--sage-dark))', color: 'var(--text-on-sage)', fontWeight: 400 }}
+              style={{ backgroundColor: 'var(--sage)', color: 'var(--text-on-sage)', fontWeight: 400 }}
             >
               Book Now
             </Link>
@@ -116,7 +116,7 @@ export default function Header() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               className="fixed inset-0 z-[1018] lg:hidden"
-              style={{ backgroundColor: 'rgba(9,16,13,0.7)' }}
+              style={{ backgroundColor: 'rgba(47,52,57,0.7)' }}
               onClick={() => setMobileMenuOpen(false)}
             />
             <motion.div
@@ -154,7 +154,7 @@ export default function Header() {
                   </Link>
                   <Link to="/book"
                     className="w-full font-body text-[12px] tracking-[3px] uppercase py-3.5 rounded-full flex items-center justify-center min-h-[48px]"
-                    style={{ background: 'linear-gradient(135deg, var(--sage), var(--sage-dark))', color: 'var(--text-on-sage)', fontWeight: 400 }}>
+                    style={{ backgroundColor: 'var(--sage)', color: 'var(--text-on-sage)', fontWeight: 400 }}>
                     Book Appointment
                   </Link>
                 </div>

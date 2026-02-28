@@ -44,7 +44,7 @@ export default function BottomNav() {
               style={{ color: isActive ? 'var(--sage)' : 'var(--text-muted)' }}
             >
               <div className={`${isBook ? 'w-10 h-10 -mt-3 rounded-full flex items-center justify-center' : ''}`}
-                style={isBook ? { background: 'linear-gradient(135deg, var(--sage), var(--sage-dark))', color: 'var(--text-on-sage)' } : {}}>
+                style={isBook ? { backgroundColor: 'var(--sage)', color: 'var(--text-on-sage)' } : {}}>
                 <tab.icon size={isBook ? 18 : 20} strokeWidth={isActive ? 2 : 1.5} />
               </div>
               <span className="font-body text-[9px] tracking-[1px] uppercase" style={{ fontWeight: 300 }}>
