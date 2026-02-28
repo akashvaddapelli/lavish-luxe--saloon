@@ -5,7 +5,7 @@ import SectionHeading from '../ui/SectionHeading';
 import FadeUp from '../ui/FadeUp';
 
 const fallbackReviews = [
-  { id: '1', rating: 5, review_text: 'Absolutely loved my experience at LUXE! The keratin treatment transformed my hair completely. The ambiance is so calming.', user_name: 'Priya S.', service: 'Keratin Treatment' },
+  { id: '1', rating: 5, review_text: 'Absolutely loved my experience! The keratin treatment transformed my hair completely. The ambiance is so calming.', user_name: 'Priya S.', service: 'Keratin Treatment' },
   { id: '2', rating: 5, review_text: 'Best salon in the city. The stylists really listen to what you want. My balayage turned out perfectly.', user_name: 'Ananya M.', service: 'Balayage' },
   { id: '3', rating: 5, review_text: 'The hot towel shave is an absolute must-try. It\'s not just a shave, it\'s a ritual.', user_name: 'Rajesh K.', service: 'Hot Towel Shave' },
   { id: '4', rating: 4, review_text: 'Went for the couple\'s spa package for our anniversary. Everything was perfect. Highly recommend!', user_name: 'Deepika & Arjun', service: "Couple's Spa" },
@@ -42,13 +42,13 @@ export default function ReviewsSection() {
       <SectionHeading label="What They Say" title="Client Stories" subtitle="Real experiences from our valued guests." />
 
       <FadeUp className="text-center mb-12">
-        <span className="font-headline font-semibold text-[56px] md:text-[72px]" style={{ color: 'var(--ink-dark)' }}>4.9</span>
+        <span className="font-headline text-[56px] md:text-[72px]" style={{ color: 'var(--ink-dark)', fontWeight: 600 }}>4.9</span>
         <div className="flex items-center justify-center gap-1 mb-2">
           {Array.from({ length: 5 }).map((_, i) => (
             <Star key={i} size={18} fill="var(--clay)" stroke="var(--clay)" />
           ))}
         </div>
-        <p className="font-body text-[12px]" style={{ color: 'var(--text-muted)', fontWeight: 300 }}>Based on 1,240+ reviews</p>
+        <p className="font-body text-[12px]" style={{ color: 'var(--text-muted)', fontWeight: 400 }}>Based on 1,240+ reviews</p>
       </FadeUp>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5 max-w-[1200px] mx-auto">
@@ -60,12 +60,12 @@ export default function ReviewsSection() {
                   <Star key={s} size={14} fill="var(--clay)" stroke="var(--clay)" />
                 ))}
               </div>
-              <p className="font-body text-[14px] leading-[1.75] flex-1 mb-4" style={{ color: 'var(--text-primary)', fontWeight: 300 }}>
+              <p className="font-body text-[14px] leading-[1.75] flex-1 mb-4" style={{ color: 'var(--text-primary)', fontWeight: 400 }}>
                 "{review.review_text}"
               </p>
               <div className="pt-4 border-t" style={{ borderColor: 'var(--clay-border)' }}>
-                <span className="font-body text-[13px] block" style={{ color: 'var(--ink-dark)', fontWeight: 400 }}>{review.user_name}</span>
-                <span className="font-body text-[11px] tracking-[2px] uppercase" style={{ color: 'var(--text-muted)', fontWeight: 300 }}>{review.service}</span>
+                <span className="font-body text-[13px] block" style={{ color: 'var(--ink-dark)', fontWeight: 500 }}>{review.user_name}</span>
+                <span className="font-body text-[11px] tracking-[2px] uppercase" style={{ color: 'var(--text-muted)', fontWeight: 400 }}>{review.service}</span>
               </div>
             </div>
           </FadeUp>

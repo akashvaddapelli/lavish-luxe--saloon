@@ -49,14 +49,19 @@ export default function Header() {
         }}
       >
         <div className="max-w-[1200px] mx-auto h-full flex items-center justify-between px-6 md:px-20">
-          {/* Logo */}
+          {/* Logo — LUMIÈRE ATELIER */}
           <Link to="/" className="flex items-center gap-3">
-            <span className="font-headline text-[28px] md:text-[32px] leading-none" style={{ color: '#5A3B2E', fontWeight: 600, letterSpacing: '-0.02em' }}>
-              LA
-            </span>
-            <span className="font-body text-[9px] tracking-[3px] uppercase" style={{ color: 'var(--text-muted)', fontWeight: 300 }}>
-              LUXE<br />ATELIER
-            </span>
+            <div className="flex flex-col">
+              <span className="font-headline text-[22px] md:text-[26px] leading-none tracking-[0.04em]" style={{ color: '#2F211A', fontWeight: 600 }}>
+                LUMIÈRE
+              </span>
+              <div className="flex items-center gap-2 mt-0.5">
+                <span className="block h-[1px] w-6" style={{ backgroundColor: 'var(--clay)' }} />
+                <span className="font-body text-[8px] tracking-[4px] uppercase" style={{ color: 'var(--text-muted)', fontWeight: 500 }}>
+                  ATELIER
+                </span>
+              </div>
+            </div>
           </Link>
 
           {/* Desktop Nav */}
@@ -65,10 +70,10 @@ export default function Header() {
               <Link
                 key={link.href}
                 to={link.href}
-                className="font-body text-[12px] tracking-[2px] uppercase transition-colors duration-200"
+                className="font-body text-[11px] tracking-[0.22em] uppercase transition-colors duration-200"
                 style={{
                   color: location.pathname === link.href ? 'var(--clay)' : 'var(--text-secondary)',
-                  fontWeight: location.pathname === link.href ? 400 : 300,
+                  fontWeight: location.pathname === link.href ? 600 : 500,
                 }}
               >
                 {link.label}
@@ -80,8 +85,8 @@ export default function Header() {
           <div className="flex items-center gap-3">
             <Link
               to="/book"
-              className="hidden md:inline-flex btn-lift font-body text-[11px] tracking-[0.14em] uppercase px-6 py-2.5 rounded-full"
-              style={{ backgroundColor: 'var(--clay)', color: 'var(--text-on-clay)', fontWeight: 500 }}
+              className="hidden md:inline-flex btn-lift font-body text-[10px] tracking-[0.22em] uppercase px-6 py-2.5 rounded-full"
+              style={{ backgroundColor: 'var(--clay)', color: 'var(--text-on-clay)', fontWeight: 600 }}
             >
               Book Now
             </Link>
@@ -116,7 +121,7 @@ export default function Header() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               className="fixed inset-0 z-[1018] lg:hidden"
-              style={{ backgroundColor: 'rgba(44,27,20,0.6)' }}
+              style={{ backgroundColor: 'rgba(47,33,26,0.6)' }}
               onClick={() => setMobileMenuOpen(false)}
             />
             <motion.div
@@ -133,11 +138,11 @@ export default function Header() {
                     <motion.div key={link.href} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.03 }}>
                       <Link
                         to={link.href}
-                        className="font-body text-[13px] tracking-[2px] uppercase py-4 block min-h-[52px] flex items-center border-b transition-colors"
+                        className="font-body text-[12px] tracking-[0.22em] uppercase py-4 block min-h-[52px] flex items-center border-b transition-colors"
                         style={{
                           color: location.pathname === link.href ? 'var(--clay)' : 'var(--text-secondary)',
                           borderColor: 'var(--clay-border)',
-                          fontWeight: 300,
+                          fontWeight: 500,
                         }}
                       >
                         {link.label}
@@ -148,13 +153,13 @@ export default function Header() {
 
                 <div className="mt-8 space-y-3">
                   <Link to={user ? '/profile' : '/auth'}
-                    className="w-full font-body text-[12px] tracking-[2px] uppercase py-3.5 rounded-full border flex items-center justify-center gap-2 min-h-[48px]"
-                    style={{ borderColor: 'var(--clay-border-strong)', color: 'var(--ink-dark)', fontWeight: 300 }}>
+                    className="w-full font-body text-[11px] tracking-[0.22em] uppercase py-3.5 rounded-full border flex items-center justify-center gap-2 min-h-[48px]"
+                    style={{ borderColor: 'var(--clay-border-strong)', color: 'var(--ink-dark)', fontWeight: 500 }}>
                     <User size={16} /> {user ? 'My Profile' : 'Sign In'}
                   </Link>
                   <Link to="/book"
-                    className="w-full font-body text-[12px] tracking-[0.14em] uppercase py-3.5 rounded-full flex items-center justify-center min-h-[48px]"
-                    style={{ backgroundColor: 'var(--clay)', color: 'var(--text-on-clay)', fontWeight: 500 }}>
+                    className="w-full font-body text-[11px] tracking-[0.22em] uppercase py-3.5 rounded-full flex items-center justify-center min-h-[48px]"
+                    style={{ backgroundColor: 'var(--clay)', color: 'var(--text-on-clay)', fontWeight: 600 }}>
                     Book Appointment
                   </Link>
                 </div>

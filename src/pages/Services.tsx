@@ -49,12 +49,12 @@ export default function ServicesPage() {
           <div className="flex gap-2 overflow-x-auto scrollbar-hide max-w-5xl mx-auto pb-2">
             <button
               onClick={() => setSearchParams({})}
-              className="font-body text-[10px] uppercase tracking-[2px] px-4 py-2 rounded-full whitespace-nowrap transition-all min-h-[44px]"
+              className="font-body text-[10px] uppercase tracking-[3px] px-4 py-2 rounded-full whitespace-nowrap transition-all min-h-[44px]"
               style={{
                 backgroundColor: activeCategory === 'all' ? 'var(--clay)' : 'var(--bg-card)',
                 color: activeCategory === 'all' ? 'var(--text-on-clay)' : 'var(--text-secondary)',
                 border: `1px solid ${activeCategory === 'all' ? 'var(--clay)' : 'var(--clay-border)'}`,
-                fontWeight: activeCategory === 'all' ? 500 : 300,
+                fontWeight: activeCategory === 'all' ? 600 : 500,
               }}
             >
               All
@@ -63,12 +63,12 @@ export default function ServicesPage() {
               <button
                 key={cat.slug}
                 onClick={() => setSearchParams({ category: cat.slug })}
-                className="font-body text-[10px] uppercase tracking-[2px] px-4 py-2 rounded-full whitespace-nowrap transition-all min-h-[44px]"
+                className="font-body text-[10px] uppercase tracking-[3px] px-4 py-2 rounded-full whitespace-nowrap transition-all min-h-[44px]"
                 style={{
                   backgroundColor: activeCategory === cat.slug ? 'var(--clay)' : 'var(--bg-card)',
                   color: activeCategory === cat.slug ? 'var(--text-on-clay)' : 'var(--text-secondary)',
                   border: `1px solid ${activeCategory === cat.slug ? 'var(--clay)' : 'var(--clay-border)'}`,
-                  fontWeight: activeCategory === cat.slug ? 500 : 300,
+                  fontWeight: activeCategory === cat.slug ? 600 : 500,
                 }}
               >
                 {cat.name}
