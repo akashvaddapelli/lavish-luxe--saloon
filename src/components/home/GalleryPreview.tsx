@@ -2,13 +2,20 @@ import { Link } from 'react-router-dom';
 import SectionHeading from '../ui/SectionHeading';
 import FadeUp from '../ui/FadeUp';
 
+import galleryHair from '@/assets/gallery-hair.png';
+import galleryFacial from '@/assets/gallery-facial.png';
+import galleryNails from '@/assets/gallery-nails.png';
+import galleryBridal from '@/assets/gallery-bridal.png';
+import gallerySpa from '@/assets/gallery-spa.png';
+import galleryBeard from '@/assets/gallery-beard.png';
+
 const galleryImages = [
-  { url: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&q=80', title: 'Styling Suite', cat: 'Hair' },
-  { url: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=80', title: 'Glow Facial', cat: 'Skin' },
-  { url: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&q=80', title: 'Nail Art', cat: 'Nails' },
-  { url: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80', title: 'Bridal Glam', cat: 'Bridal' },
-  { url: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=600&q=80', title: 'Deep Tissue', cat: 'Spa' },
-  { url: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=80', title: 'Beard Sculpt', cat: "Men's" },
+  { url: galleryHair, title: 'Styling Suite', cat: 'Hair' },
+  { url: galleryFacial, title: 'Glow Facial', cat: 'Skin' },
+  { url: galleryNails, title: 'Nail Art', cat: 'Nails' },
+  { url: galleryBridal, title: 'Bridal Glam', cat: 'Bridal' },
+  { url: gallerySpa, title: 'Deep Tissue', cat: 'Spa' },
+  { url: galleryBeard, title: 'Beard Sculpt', cat: "Men's" },
 ];
 
 export default function GalleryPreview() {
