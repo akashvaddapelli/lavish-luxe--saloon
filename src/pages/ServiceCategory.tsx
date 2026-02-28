@@ -9,6 +9,11 @@ import womenSkinImg from '@/assets/sub-women-skin.png';
 import womenNailsImg from '@/assets/sub-women-nails.png';
 import womenMakeupImg from '@/assets/sub-women-makeup.png';
 
+import menHairImg from '@/assets/sub-men-hair.png';
+import menBeardImg from '@/assets/sub-men-beard.png';
+import menFacialImg from '@/assets/sub-men-facial.png';
+import menGroomingImg from '@/assets/sub-men-grooming.png';
+
 interface SubCategory {
   name: string;
   slug: string;
