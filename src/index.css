@@ -114,7 +114,7 @@
     font-weight: 500;
     background: #F2E8DC;
     color: #2F211A;
-    padding-top: 82px;
+    padding-top: 96px;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
@@ -125,17 +125,17 @@
 .nav-link {
   position: relative;
   display: inline-block;
-  transition: color 0.3s ease, font-weight 0.3s ease;
+  transition: color 0.35s ease, font-weight 0.35s ease;
 }
 .nav-link::after {
   content: '';
   position: absolute;
   left: 0;
-  bottom: -6px;
+  bottom: -8px;
   width: 0;
   height: 1px;
   background: #A47148;
-  transition: width 0.35s cubic-bezier(0.22,1,0.36,1);
+  transition: width 0.35s ease;
 }
 .nav-link:hover::after {
   width: 100%;
@@ -143,6 +143,23 @@
 .nav-link:hover {
   color: #A47148 !important;
   font-weight: 600;
+}
+
+/* ═══ BOOK BUTTON ═══ */
+.book-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  background-color: #2F211A !important;
+  box-shadow: 0 18px 45px rgba(47,33,26,0.18);
+}
+.book-btn:active {
+  transform: scale(0.96);
+}
+
+/* ═══ PROFILE ICON ═══ */
+.profile-icon-btn:hover {
+  background-color: #A47148;
+  color: #F2E8DC !important;
+  transform: scale(1.08);
 }
 
 /* ═══ HEADER LOGO ═══ */
@@ -271,10 +288,24 @@
   to { transform: scaleX(1); }
 }
 
+/* ═══ HEADER RESPONSIVE ═══ */
+.header-main {
+  height: 96px;
+}
+@media (max-width: 960px) {
+  .header-main {
+    height: 82px;
+  }
+  body {
+    padding-top: 82px !important;
+  }
+}
+
 /* ═══ REDUCED MOTION ═══ */
 @media (prefers-reduced-motion: reduce) {
   .reveal { transition: none; opacity: 1; transform: none; }
   .hero-zoom { animation: none; }
   .btn-lift:hover { transform: none; }
+  .book-btn:hover { transform: none; }
   .service-block .sub-panel { transition: none; }
 }
