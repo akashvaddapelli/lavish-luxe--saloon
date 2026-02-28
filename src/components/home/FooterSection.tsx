@@ -20,7 +20,10 @@ export default function FooterSection() {
     <footer className="border-t py-16 md:py-20 px-6 md:px-20" style={{ borderColor: 'var(--clay-border)' }}>
       <div className="max-w-[1200px] mx-auto grid grid-cols-2 md:grid-cols-5 gap-8 md:gap-10">
         <div className="col-span-2 md:col-span-1">
-          <span className="font-headline text-[24px] tracking-[2px] block mb-1" style={{ color: 'var(--ink-dark)', fontWeight: 600 }}>LUXE</span>
+          <div className="flex items-center gap-2 mb-1">
+            <span className="font-headline text-[26px] leading-none" style={{ color: '#5A3B2E', fontWeight: 600, letterSpacing: '-0.02em' }}>LA</span>
+            <span className="font-body text-[8px] tracking-[2px] uppercase" style={{ color: 'var(--text-muted)', fontWeight: 300 }}>LUXE<br/>ATELIER</span>
+          </div>
           <p className="font-display italic text-[14px] mb-4" style={{ color: 'var(--accent-soft)' }}>
             Crafting beauty stories since 2008.
           </p>

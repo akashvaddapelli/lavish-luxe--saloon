@@ -19,11 +19,12 @@ export default function GalleryPreview() {
         {galleryImages.map((img, i) => (
           <FadeUp key={i} delay={i * 0.05}>
             <div className="relative overflow-hidden group aspect-[4/5]" style={{ borderRadius: '24px' }}>
-              <img
+               <img
                 src={img.url}
                 alt={img.title}
                 loading="lazy"
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                style={{ filter: 'saturate(0.92)' }}
               />
               <div
                 className="absolute inset-0 flex flex-col justify-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"

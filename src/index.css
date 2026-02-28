@@ -45,39 +45,39 @@
     --sidebar-ring: 20 40% 39%;
 
     /* ═══ SEMANTIC TOKENS ═══ */
-    --bg-primary: #F6EFE8;
-    --bg-section: #EFE4D8;
+    --bg-primary: #F5EFE6;
+    --bg-section: #EFE3D6;
     --bg-surface: #FFFFFF;
     --bg-card: #FFFFFF;
-    --bg-input: #F6EFE8;
-    --bg-secondary: #EFE4D8;
-    --bg-overlay: rgba(246,239,232,0.88);
+    --bg-input: #F5EFE6;
+    --bg-secondary: #EFE3D6;
+    --bg-overlay: rgba(245,239,230,0.88);
 
-    --clay: #8C5A3C;
-    --clay-dark: #6E4530;
-    --clay-light: #B07A5C;
-    --clay-subtle: rgba(140,90,60,0.08);
-    --clay-border: rgba(140,90,60,0.18);
-    --clay-border-strong: rgba(140,90,60,0.35);
+    --clay: #8B5E3C;
+    --clay-dark: #5A3B2E;
+    --clay-light: #A8764F;
+    --clay-subtle: rgba(139,94,60,0.08);
+    --clay-border: rgba(139,94,60,0.15);
+    --clay-border-strong: rgba(139,94,60,0.30);
 
     /* Legacy aliases for components using old names */
-    --sage: #8C5A3C;
-    --sage-dark: #6E4530;
-    --sage-light: #B07A5C;
-    --sage-subtle: rgba(140,90,60,0.08);
-    --sage-border: rgba(140,90,60,0.18);
-    --sage-border-strong: rgba(140,90,60,0.35);
+    --sage: #8B5E3C;
+    --sage-dark: #5A3B2E;
+    --sage-light: #A8764F;
+    --sage-subtle: rgba(139,94,60,0.08);
+    --sage-border: rgba(139,94,60,0.15);
+    --sage-border-strong: rgba(139,94,60,0.30);
 
-    --rose: #C9A98C;
-    --rose-subtle: rgba(201,169,140,0.15);
-    --blush: #C9A98C;
-    --accent-soft: #C9A98C;
+    --rose: #C6A78F;
+    --rose-subtle: rgba(198,167,143,0.12);
+    --blush: #C6A78F;
+    --accent-soft: #C6A78F;
 
-    --cream: #2C1B14;
-    --ink-dark: #2C1B14;
+    --cream: #2B1B15;
+    --ink-dark: #2B1B15;
 
-    --text-primary: #2C1B14;
-    --text-secondary: #6F5A4F;
+    --text-primary: #2B1B15;
+    --text-secondary: #6F5C52;
     --text-muted: #9B8A7E;
     --text-on-sage: #FFFFFF;
     --text-on-clay: #FFFFFF;
@@ -193,8 +193,8 @@
 /* ═══ REVEAL ANIMATION (IntersectionObserver) ═══ */
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.6s cubic-bezier(0.22,1,0.36,1), transform 0.6s cubic-bezier(0.22,1,0.36,1);
+  transform: translateY(40px);
+  transition: opacity 0.8s cubic-bezier(0.22,1,0.36,1), transform 0.8s cubic-bezier(0.22,1,0.36,1);
 }
 .reveal.revealed {
   opacity: 1;
@@ -214,10 +214,10 @@
 /* ═══ HERO ZOOM ═══ */
 @keyframes heroZoom {
   from { transform: scale(1); }
-  to { transform: scale(1.04); }
+  to { transform: scale(1.03); }
 }
 .hero-zoom {
-  animation: heroZoom 10s ease-out forwards;
+  animation: heroZoom 8s ease-out forwards;
 }
 
 /* ═══ BUTTON LIFT ═══ */
@@ -225,8 +225,8 @@
   transition: transform 0.25s cubic-bezier(0.22,1,0.36,1), box-shadow 0.25s cubic-bezier(0.22,1,0.36,1);
 }
 .btn-lift:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 6px 20px rgba(140,90,60,0.15);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(139,94,60,0.12);
 }
 
 /* ═══ REDUCED MOTION ═══ */
