@@ -98,8 +98,8 @@ export default function HeroSection() {
             >
               Book Appointment
             </Link>
-            <Link
-              to="/services"
+            <button
+              onClick={() => document.getElementById('main-categories')?.scrollIntoView({ behavior: 'smooth' })}
               className="hero-btn-ghost font-body uppercase text-center rounded-full"
               style={{
                 fontSize: 11,
@@ -109,11 +109,13 @@ export default function HeroSection() {
                 border: '1px solid #2F211A',
                 color: '#2F211A',
                 minWidth: 180,
+                cursor: 'pointer',
+                background: 'transparent',
                 transition: 'transform 0.3s ease, background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease',
               }}
             >
               Explore Services
-            </Link>
+            </button>
           </motion.div>
         </div>
       </div>
