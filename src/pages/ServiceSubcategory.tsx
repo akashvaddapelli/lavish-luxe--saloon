@@ -3,6 +3,9 @@ import Layout from '@/components/layout/Layout';
 import FadeUp from '@/components/ui/FadeUp';
 import FooterSection from '@/components/home/FooterSection';
 
+import womenHaircutImg from '@/assets/service-women-haircut.png';
+import womenHairspaImg from '@/assets/service-women-hairspa.jpg';
+
 interface ServiceItem {
   name: string;
   description: string;
@@ -16,8 +19,8 @@ const subcategoryData: Record<string, Record<string, { title: string; services: 
     hair: {
       title: 'Women — Hair',
       services: [
-        { name: 'Classic Haircut', description: 'A precision cut tailored to your face shape and lifestyle, finished with a luxe blow dry.', price: 799, duration: 45, image: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=90' },
-        { name: 'Premium Hair Spa', description: 'A deep conditioning treatment with scalp massage to restore moisture, shine, and vitality.', price: 1499, duration: 60, image: 'https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&w=800&q=90' },
+        { name: 'Classic Haircut', description: 'A precision cut tailored to your face shape and lifestyle, finished with a luxe blow dry.', price: 799, duration: 45, image: womenHaircutImg },
+        { name: 'Premium Hair Spa', description: 'A deep conditioning treatment with scalp massage to restore moisture, shine, and vitality.', price: 1499, duration: 60, image: womenHairspaImg },
       ],
     },
     skin: {
