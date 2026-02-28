@@ -61,35 +61,34 @@ export default function Header() {
   return (
     <>
       <header
-        className="fixed left-0 right-0 top-0"
+        className="fixed left-0 right-0 top-0 header-main"
         style={{
-          height: 82,
           zIndex: 9999,
           backgroundColor: 'rgba(242,232,220,0.96)',
           backdropFilter: 'blur(14px)',
           WebkitBackdropFilter: 'blur(14px)',
-          borderBottom: '1px solid rgba(164,113,72,0.15)',
+          borderBottom: '1px solid rgba(164,113,72,0.12)',
         }}
       >
-        <div className="max-w-[1400px] mx-auto h-full flex items-center justify-between px-6 md:px-10">
+        <div className="h-full flex items-center justify-between px-6 lg:px-[72px]">
           {/* Logo */}
-          <Link to="/" className="header-logo flex flex-col">
+          <Link to="/" className="header-logo flex flex-col lg:mr-[60px]">
             <span
-              className="font-headline leading-none"
-              style={{ fontSize: 32, fontWeight: 600, letterSpacing: '0.08em', color: '#2F211A' }}
+              className="font-headline leading-none text-[28px] lg:text-[36px]"
+              style={{ fontWeight: 600, letterSpacing: '0.12em', color: '#2F211A' }}
             >
               LUMIÈRE
             </span>
             <span
-              className="font-body uppercase mt-0.5"
-              style={{ fontSize: 10, fontWeight: 500, letterSpacing: '0.35em', color: '#6C5A50' }}
+              className="font-body uppercase"
+              style={{ fontSize: 12, fontWeight: 500, letterSpacing: '0.35em', color: '#A47148', marginTop: -6 }}
             >
               ATELIER
             </span>
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center" style={{ gap: 28 }}>
+          <nav className="hidden lg:flex items-center flex-1" style={{ gap: 42 }}>
             {navLinks.map((link) => (
               <div
                 key={link.href}
@@ -101,7 +100,7 @@ export default function Header() {
                   to={link.href}
                   className="nav-link font-body uppercase relative"
                   style={{
-                    fontSize: 11,
+                    fontSize: 14,
                     fontWeight: location.pathname.startsWith(link.href) ? 600 : 500,
                     letterSpacing: '0.22em',
                     color: location.pathname.startsWith(link.href) ? '#A47148' : '#2F211A',
@@ -114,17 +113,19 @@ export default function Header() {
           </nav>
 
           {/* Right Actions */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center" style={{ gap: 24 }}>
             <Link
               to="/book"
-              className="hidden md:inline-flex btn-lift font-body uppercase rounded-full"
+              className="book-btn font-body uppercase rounded-full"
               style={{
-                fontSize: 10,
+                fontSize: 13,
                 fontWeight: 600,
                 letterSpacing: '0.22em',
-                padding: '10px 24px',
+                padding: '14px 28px',
                 backgroundColor: '#A47148',
                 color: '#F2E8DC',
+                border: 'none',
+                transition: 'all 0.35s cubic-bezier(0.22,1,0.36,1)',
               }}
             >
               Book Now
@@ -132,11 +133,17 @@ export default function Header() {
 
             <Link
               to={user ? '/profile' : '/auth'}
-              className="hidden md:flex w-10 h-10 items-center justify-center rounded-full"
-              style={{ color: '#2F211A' }}
+              className="hidden md:flex items-center justify-center rounded-full profile-icon-btn"
+              style={{
+                width: 42,
+                height: 42,
+                border: '1px solid rgba(164,113,72,0.25)',
+                color: '#2F211A',
+                transition: 'all 0.3s ease',
+              }}
               aria-label="Profile"
             >
-              <User size={18} />
+              <User size={20} />
             </Link>
 
             <button
@@ -161,7 +168,7 @@ export default function Header() {
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             className="fixed left-0 right-0 hidden lg:block"
             style={{
-              top: 82,
+              top: 96,
               zIndex: 9998,
               backgroundColor: '#F2E8DC',
               boxShadow: '0 25px 60px rgba(47,33,26,0.12)',
