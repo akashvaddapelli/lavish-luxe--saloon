@@ -6,7 +6,7 @@ export default function HeroSection() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section className="relative min-h-[100dvh] flex items-center overflow-hidden" style={{ zIndex: 1 }}>
+    <section className="relative flex items-center overflow-hidden" style={{ zIndex: 1, height: '90vh' }}>
       {/* Background image */}
       <div className="absolute inset-0" style={{ zIndex: 1 }}>
         <img
@@ -19,12 +19,12 @@ export default function HeroSection() {
       {/* Light beige overlay */}
       <div
         className="absolute inset-0"
-        style={{ zIndex: 2, background: 'linear-gradient(to bottom, rgba(242,232,220,0.60), rgba(242,232,220,0.70))' }}
+        style={{ zIndex: 2, background: 'linear-gradient(to right, rgba(242,232,220,0.85), rgba(242,232,220,0.55))' }}
       />
 
       {/* Hero content */}
       <div className="max-w-[1200px] mx-auto w-full px-6 md:px-20 relative" style={{ zIndex: 3 }}>
-        <div style={{ maxWidth: 720 }}>
+        <div style={{ maxWidth: 680 }}>
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
