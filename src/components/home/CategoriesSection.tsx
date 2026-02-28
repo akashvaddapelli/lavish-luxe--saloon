@@ -28,7 +28,7 @@ const categories = [
 
 export default function CategoriesSection() {
   return (
-    <section style={{ background: 'var(--bg-section)', paddingTop: 100, paddingBottom: 100 }} className="px-6 md:px-20">
+    <section id="main-categories" style={{ background: 'var(--bg-section)', paddingTop: 100, paddingBottom: 100 }} className="px-6 md:px-20">
       <SectionHeading
         label="What We Offer"
         title="Our Services"

@@ -59,7 +59,8 @@ const App = () => {
           <Suspense fallback={<LoadingFallback />}>
             <Routes>
               <Route path="/" element={<Index />} />
-              <Route path="/services" element={<Services />} />
+              {/* /services redirects to homepage categories */}
+              <Route path="/services" element={<Index />} />
               <Route path="/services/:category" element={<ServiceCategory />} />
               <Route path="/services/:category/:subcategory" element={<ServiceSubcategory />} />
               <Route path="/book" element={<Book />} />
