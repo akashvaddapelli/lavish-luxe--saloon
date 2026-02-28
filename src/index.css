@@ -51,7 +51,7 @@
     --bg-card: #FFFFFF;
     --bg-input: #F2E8DC;
     --bg-secondary: #E8D9C8;
-    --bg-overlay: rgba(242,232,220,0.88);
+    --bg-overlay: rgba(242,232,220,0.94);
     --bg-soft-card: #EFE3D6;
 
     --clay: #A47148;
@@ -61,27 +61,12 @@
     --clay-border: rgba(164,113,72,0.15);
     --clay-border-strong: rgba(164,113,72,0.30);
 
-    /* Legacy aliases */
-    --sage: #A47148;
-    --sage-dark: #2F211A;
-    --sage-light: #C6A78F;
-    --sage-subtle: rgba(164,113,72,0.08);
-    --sage-border: rgba(164,113,72,0.15);
-    --sage-border-strong: rgba(164,113,72,0.30);
-
-    --rose: #C6A78F;
-    --rose-subtle: rgba(198,167,143,0.12);
-    --blush: #C6A78F;
-    --accent-soft: #C6A78F;
-
-    --cream: #2F211A;
     --ink-dark: #2F211A;
 
     --text-primary: #2F211A;
     --text-secondary: #6C5A50;
     --text-muted: #9B8A7E;
-    --text-on-sage: #FFFFFF;
-    --text-on-clay: #FFFFFF;
+    --text-on-clay: #F2E8DC;
 
     --border-default: #DDD1C6;
 
@@ -127,8 +112,8 @@
   body {
     font-family: 'Jost', sans-serif;
     font-weight: 500;
-    background: var(--bg-primary);
-    color: var(--text-primary);
+    background: #F2E8DC;
+    color: #2F211A;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;

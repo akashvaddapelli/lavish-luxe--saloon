@@ -13,9 +13,7 @@ export default function HeroSection() {
           src={heroImage}
           alt="LUXE Atelier — premium unisex salon interior"
           className={`w-full h-full object-cover ${shouldReduceMotion ? '' : 'hero-zoom'}`}
-          style={{ filter: 'saturate(0.92) brightness(1.02)' }}
         />
-        <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, rgba(245,239,230,0.96) 0%, rgba(245,239,230,0.80) 50%, rgba(245,239,230,0.45) 100%)' }} />
       </div>
 
       <div className="max-w-[1200px] mx-auto w-full px-6 md:px-20 relative z-10 pt-24 md:pt-0">
@@ -25,7 +23,7 @@ export default function HeroSection() {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6 }}
             className="font-body text-[11px] tracking-[4px] uppercase mb-6"
-            style={{ color: 'var(--clay)', fontWeight: 400 }}
+            style={{ color: 'var(--clay)', fontWeight: 500 }}
           >
             Premium Unisex Salon
           </motion.p>
@@ -49,7 +47,7 @@ export default function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.5 }}
             className="font-body text-[16px] md:text-[17px] leading-[1.75] max-w-md mb-4"
-            style={{ color: 'var(--text-secondary)', fontWeight: 300 }}
+            style={{ color: 'var(--text-secondary)', fontWeight: 500 }}
           >
             Premium unisex salon experience crafted with precision.
           </motion.p>
@@ -60,7 +58,7 @@ export default function HeroSection() {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.45, duration: 0.5 }}
             className="font-body text-[12px] mb-10"
-            style={{ color: 'var(--text-muted)', fontWeight: 300 }}
+            style={{ color: 'var(--text-muted)', fontWeight: 500 }}
           >
             4.9 ★ &nbsp;|&nbsp; 5,000+ Clients &nbsp;|&nbsp; Est. 2008
           </motion.p>
@@ -74,14 +72,14 @@ export default function HeroSection() {
             <Link
               to="/book"
               className="btn-lift font-body text-[11px] tracking-[0.14em] uppercase px-8 py-3.5 rounded-full text-center min-w-[180px]"
-              style={{ backgroundColor: 'var(--clay)', color: 'var(--text-on-clay)', fontWeight: 500 }}
+              style={{ backgroundColor: '#A47148', color: '#F2E8DC', fontWeight: 600 }}
             >
               Book Appointment
             </Link>
             <Link
               to="/services"
               className="btn-lift font-body text-[11px] tracking-[0.14em] uppercase px-8 py-3.5 rounded-full border text-center min-w-[180px]"
-              style={{ borderColor: 'var(--clay-border-strong)', color: 'var(--ink-dark)', fontWeight: 400 }}
+              style={{ borderColor: 'rgba(164,113,72,0.30)', color: '#2F211A', fontWeight: 500 }}
             >
               Explore Services
             </Link>
