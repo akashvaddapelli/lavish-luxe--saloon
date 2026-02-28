@@ -5,7 +5,6 @@ const serviceLinks = ['Hair', 'Skin & Face', 'Nails', 'Makeup', "Men's Grooming"
 const quickLinks = [
   { label: 'Gallery', href: '/gallery' },
   { label: 'Membership', href: '/membership' },
-  { label: 'Blog', href: '/blog' },
   { label: 'Gift Vouchers', href: '/gift-vouchers' },
   { label: 'Book Appointment', href: '/book' },
 ];
