@@ -43,8 +43,8 @@ export default function Header() {
         style={{
           top: 0,
           height: isScrolled ? 56 : 72,
-          backgroundColor: isScrolled ? 'var(--bg-overlay)' : 'transparent',
-          backdropFilter: isScrolled ? 'blur(20px) saturate(160%)' : 'none',
+          backgroundColor: isScrolled ? 'rgba(242,232,220,0.94)' : 'transparent',
+          backdropFilter: isScrolled ? 'blur(14px)' : 'none',
           borderColor: 'var(--clay-border)',
         }}
       >
