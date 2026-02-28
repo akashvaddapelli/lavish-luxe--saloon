@@ -76,7 +76,7 @@ export default function Header() {
           <Link to="/" className="header-logo flex flex-col">
             <span
               className="font-headline leading-none"
-              style={{ fontSize: 28, fontWeight: 600, letterSpacing: '0.08em', color: '#2F211A' }}
+              style={{ fontSize: 32, fontWeight: 600, letterSpacing: '0.08em', color: '#2F211A' }}
             >
               LUMIÈRE
             </span>
@@ -101,7 +101,7 @@ export default function Header() {
                   to={link.href}
                   className="nav-link font-body uppercase relative"
                   style={{
-                    fontSize: 11,
+                    fontSize: 13,
                     fontWeight: location.pathname.startsWith(link.href) ? 600 : 500,
                     letterSpacing: '0.22em',
                     color: location.pathname.startsWith(link.href) ? '#A47148' : '#2F211A',
