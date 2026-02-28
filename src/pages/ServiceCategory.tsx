@@ -4,6 +4,11 @@ import SlideIn from '@/components/ui/SlideIn';
 import FadeUp from '@/components/ui/FadeUp';
 import FooterSection from '@/components/home/FooterSection';
 
+import womenHairImg from '@/assets/sub-women-hair.png';
+import womenSkinImg from '@/assets/sub-women-skin.png';
+import womenNailsImg from '@/assets/sub-women-nails.png';
+import womenMakeupImg from '@/assets/sub-women-makeup.png';
+
 interface SubCategory {
   name: string;
   slug: string;
@@ -14,10 +19,10 @@ const categoryData: Record<string, { title: string; subs: SubCategory[] }> = {
   women: {
     title: 'Women Services',
     subs: [
-      { name: 'Hair', slug: 'hair', image: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=90' },
-      { name: 'Skin', slug: 'skin', image: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=90' },
-      { name: 'Nails', slug: 'nails', image: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=90' },
-      { name: 'Makeup', slug: 'makeup', image: 'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=800&q=90' },
+      { name: 'Hair', slug: 'hair', image: womenHairImg },
+      { name: 'Skin', slug: 'skin', image: womenSkinImg },
+      { name: 'Nails', slug: 'nails', image: womenNailsImg },
+      { name: 'Makeup', slug: 'makeup', image: womenMakeupImg },
     ],
   },
   men: {
@@ -67,7 +72,7 @@ export default function ServiceCategory() {
           </FadeUp>
         </div>
 
-        {/* 2x2 Grid — large rectangular cards with text overlay */}
+        {/* 2x2 Grid */}
         <div className="px-6 md:px-20 max-w-[1100px] mx-auto">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8">
             {data.subs.map((sub, i) => (
@@ -77,18 +82,14 @@ export default function ServiceCategory() {
                   className="group block relative overflow-hidden"
                   style={{ borderRadius: 32 }}
                 >
-                  <img
-                    src={sub.image}
-                    alt={sub.name}
-                    loading="lazy"
-                    className="w-full object-cover"
-                    style={{
-                      height: 400,
-                      transition: 'transform 0.7s cubic-bezier(0.22,1,0.36,1)',
-                    }}
-                    onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.04)')}
-                    onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
-                  />
+                  <div className="category-image-box" style={{ height: 400 }}>
+                    <img
+                      src={sub.image}
+                      alt={sub.name}
+                      loading="lazy"
+                      className="category-image"
+                    />
+                  </div>
                   <div
                     className="absolute inset-0 flex flex-col justify-end p-8"
                     style={{
