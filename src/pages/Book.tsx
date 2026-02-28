@@ -5,6 +5,7 @@ import { supabase } from '@/integrations/supabase/client';
 import Layout from '@/components/layout/Layout';
 import FooterSection from '@/components/home/FooterSection';
 import FadeUp from '@/components/ui/FadeUp';
+import ServiceBreadcrumb from '@/components/ui/ServiceBreadcrumb';
 import { Calendar } from '@/components/ui/calendar';
 import { format, isBefore, startOfDay } from 'date-fns';
 import { cn } from '@/lib/utils';
@@ -220,6 +221,20 @@ export default function BookPage() {
   return (
     <Layout>
       <div className="pt-12 pb-20 md:pb-28">
+        {/* Breadcrumb */}
+        <div className="max-w-[560px] mx-auto px-6 mt-2">
+          <ServiceBreadcrumb
+            backLabel="Back to Service"
+            backTo={serviceName ? `/services` : '/services'}
+            items={[
+              { label: 'Home', to: '/' },
+              { label: 'Services', to: '/services' },
+              { label: serviceInfo.name || 'Service', to: undefined },
+              { label: 'Booking' },
+            ]}
+          />
+        </div>
+
         {/* Service Header */}
         <div className="text-center px-6 mb-12 md:mb-16">
           <FadeUp>

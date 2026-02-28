@@ -2,6 +2,7 @@ import { useParams, Navigate, Link } from 'react-router-dom';
 import Layout from '@/components/layout/Layout';
 import FadeUp from '@/components/ui/FadeUp';
 import FooterSection from '@/components/home/FooterSection';
+import ServiceBreadcrumb from '@/components/ui/ServiceBreadcrumb';
 
 import womenHaircutImg from '@/assets/service-women-haircut.png';
 import womenHairspaImg from '@/assets/service-women-hairspa.jpg';
@@ -108,6 +109,20 @@ export default function ServiceSubcategory() {
   return (
     <Layout>
       <div className="pt-12 pb-20 md:pb-28">
+        {/* Breadcrumb */}
+        <div className="max-w-[1000px] mx-auto px-6 md:px-20 mt-2">
+          <ServiceBreadcrumb
+            backLabel={`Back to ${subcategory ? subcategory.charAt(0).toUpperCase() + subcategory.slice(1) : 'Services'}`}
+            backTo={category ? `/services/${category}` : '/services'}
+            items={[
+              { label: 'Home', to: '/' },
+              { label: 'Services', to: '/services' },
+              { label: category ? category.charAt(0).toUpperCase() + category.slice(1) : '', to: `/services/${category}` },
+              { label: subcategory ? subcategory.charAt(0).toUpperCase() + subcategory.slice(1) : '' },
+            ]}
+          />
+        </div>
+
         {/* Heading */}
         <div className="text-center px-6 mb-16 md:mb-24">
           <FadeUp>
