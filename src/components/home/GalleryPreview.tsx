@@ -27,7 +27,7 @@ export default function GalleryPreview() {
               />
               <div
                 className="absolute inset-0 flex flex-col justify-end p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                style={{ background: 'linear-gradient(to top, rgba(9,16,13,0.8) 0%, transparent 60%)' }}
+                style={{ background: 'linear-gradient(to top, rgba(47,52,57,0.8) 0%, transparent 60%)' }}
               >
                 <span className="font-display italic text-[18px]" style={{ color: 'var(--cream)' }}>{img.title}</span>
                 <span className="font-body text-[11px] tracking-[1px] uppercase" style={{ color: 'var(--sage-light)', fontWeight: 300 }}>{img.cat}</span>

@@ -34,7 +34,7 @@ export default function NewsletterSection() {
               style={{ backgroundColor: 'var(--bg-input)', borderColor: 'var(--sage-border)', color: 'var(--cream)', fontWeight: 300 }} />
             <button type="submit" disabled={loading}
               className="font-body text-[11px] tracking-[3px] uppercase px-6 py-3 rounded-full min-h-[48px] disabled:opacity-50 transition-all duration-200 hover:scale-[1.015]"
-              style={{ background: 'linear-gradient(135deg, var(--sage), var(--sage-dark))', color: 'var(--text-on-sage)', fontWeight: 400 }}>
+              style={{ backgroundColor: 'var(--sage)', color: 'var(--text-on-sage)', fontWeight: 400 }}>
               {loading ? '...' : 'Subscribe'}
             </button>
           </form>

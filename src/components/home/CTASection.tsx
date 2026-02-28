@@ -16,14 +16,14 @@ export default function CTASection() {
           <Link
             to="/book"
             className="font-body text-[11px] tracking-[3px] uppercase px-8 py-3.5 rounded-full transition-all duration-200 hover:scale-[1.015] min-w-[200px]"
-            style={{ background: 'linear-gradient(135deg, var(--sage), var(--sage-dark))', color: 'var(--text-on-sage)', fontWeight: 400 }}
+            style={{ backgroundColor: 'var(--sage)', color: 'var(--text-on-sage)', fontWeight: 400 }}
           >
             Book Appointment
           </Link>
           <a
             href="tel:+919876543210"
             className="font-body text-[11px] tracking-[3px] uppercase px-8 py-3.5 rounded-full border flex items-center gap-2 min-w-[200px] justify-center transition-all duration-200 hover:scale-[1.015]"
-            style={{ borderColor: 'var(--sage-border)', color: 'var(--cream)', fontWeight: 300 }}
+            style={{ borderColor: 'var(--sage-border)', color: 'var(--ink-dark)', fontWeight: 300 }}
           >
             <Phone size={14} /> Call Us
           </a>

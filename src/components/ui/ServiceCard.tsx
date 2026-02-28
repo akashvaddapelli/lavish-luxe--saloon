@@ -20,7 +20,7 @@ export default function ServiceCard({ name, price, duration, isPopular, icon, ca
     >
       {isPopular && (
         <span className="absolute -top-2 right-5 font-body text-[10px] tracking-[1px] uppercase px-3 py-1 rounded-full"
-          style={{ background: 'linear-gradient(135deg, var(--sage), var(--sage-dark))', color: 'var(--text-on-sage)', fontWeight: 400 }}>
+          style={{ backgroundColor: 'var(--sage)', color: 'var(--text-on-sage)', fontWeight: 400 }}>
           Popular
         </span>
       )}
@@ -43,7 +43,7 @@ export default function ServiceCard({ name, price, duration, isPopular, icon, ca
       <Link
         to={`/book${categorySlug ? `?service=${encodeURIComponent(name)}` : ''}`}
         className="inline-flex font-body text-[11px] tracking-[2px] uppercase px-5 py-2.5 rounded-full transition-all duration-200 hover:scale-[1.015]"
-        style={{ background: 'linear-gradient(135deg, var(--sage), var(--sage-dark))', color: 'var(--text-on-sage)', fontWeight: 400 }}
+        style={{ backgroundColor: 'var(--sage)', color: 'var(--text-on-sage)', fontWeight: 400 }}
       >
         Book Now
       </Link>
