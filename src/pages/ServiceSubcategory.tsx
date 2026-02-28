@@ -12,6 +12,7 @@ import womenGelextImg from '@/assets/service-women-gelext.png';
 import womenHdmakeupImg from '@/assets/service-women-hdmakeup.png';
 import womenPartyglamImg from '@/assets/service-women-partyglam.png';
 import menFadeImg from '@/assets/service-men-fade.png';
+import menHottowelImg from '@/assets/service-men-hottowel.png';
 
 interface ServiceItem {
   name: string;
@@ -64,7 +65,7 @@ const subcategoryData: Record<string, Record<string, { title: string; services: 
       title: 'Men — Beard',
       services: [
         { name: 'Beard Sculpt', description: 'Precision beard shaping and detailing with hot towel treatment.', price: 499, duration: 25, image: 'https://images.unsplash.com/photo-1621607512214-68297480165e?auto=format&fit=crop&w=800&q=90' },
-        { name: 'Hot Towel Shave', description: 'A classic straight-razor shave with warm towels and soothing balm.', price: 699, duration: 35, image: 'https://images.unsplash.com/photo-1585747860019-f4e64e116628?auto=format&fit=crop&w=800&q=90' },
+        { name: 'Hot Towel Shave', description: 'A classic straight-razor shave with warm towels and soothing balm.', price: 699, duration: 35, image: menHottowelImg },
       ],
     },
     facial: {
