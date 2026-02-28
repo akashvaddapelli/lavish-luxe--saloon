@@ -20,7 +20,7 @@ export default function PopularServicesSection() {
   });
 
   return (
-    <section className="py-14 md:py-20 px-4 md:px-8">
+    <section className="py-20 md:py-28 px-6 md:px-20">
       <SectionHeading label="Most Loved" title="Popular Services" subtitle="Our clients' favorites — tried, tested, and absolutely loved." />
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-5 max-w-[1200px] mx-auto">
         {services?.map((service, i) => (
@@ -30,7 +30,6 @@ export default function PopularServicesSection() {
               price={Number(service.price)}
               duration={service.duration_minutes}
               isPopular={service.is_popular ?? false}
-              icon={(service.service_categories as any)?.icon}
               categorySlug={(service.service_categories as any)?.slug}
             />
           </FadeUp>

@@ -28,7 +28,7 @@ export default function BottomNav() {
       style={{
         backgroundColor: 'var(--bg-overlay)',
         backdropFilter: 'blur(20px) saturate(160%)',
-        borderColor: 'var(--sage-border)',
+        borderColor: 'var(--clay-border)',
       }}
     >
       <div className="flex items-stretch justify-around h-14">
@@ -41,10 +41,10 @@ export default function BottomNav() {
               key={tab.href}
               to={href}
               className="flex flex-col items-center justify-center gap-0.5 flex-1 min-w-[44px] min-h-[44px] transition-colors duration-200"
-              style={{ color: isActive ? 'var(--sage)' : 'var(--text-muted)' }}
+              style={{ color: isActive ? 'var(--clay)' : 'var(--text-muted)' }}
             >
               <div className={`${isBook ? 'w-10 h-10 -mt-3 rounded-full flex items-center justify-center' : ''}`}
-                style={isBook ? { backgroundColor: 'var(--sage)', color: 'var(--text-on-sage)' } : {}}>
+                style={isBook ? { backgroundColor: 'var(--clay)', color: 'var(--text-on-clay)' } : {}}>
                 <tab.icon size={isBook ? 18 : 20} strokeWidth={isActive ? 2 : 1.5} />
               </div>
               <span className="font-body text-[9px] tracking-[1px] uppercase" style={{ fontWeight: 300 }}>

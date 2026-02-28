@@ -19,22 +19,22 @@ export default function NewsletterSection() {
   };
 
   return (
-    <section className="py-14 md:py-20 px-4">
+    <section className="py-20 md:py-28 px-6">
       <FadeUp className="max-w-xl mx-auto text-center">
         <div className="glass-card p-8 md:p-12">
-          <h3 className="font-display italic font-light text-[28px] md:text-[36px] mb-3" style={{ color: 'var(--cream)' }}>
+          <h3 className="font-headline font-semibold text-[28px] md:text-[36px] mb-3" style={{ color: 'var(--ink-dark)' }}>
             Stay in the Loop
           </h3>
-          <p className="font-body text-[14px] mb-6" style={{ color: 'var(--text-secondary)', fontWeight: 300 }}>
+          <p className="font-body text-[15px] mb-6 leading-[1.75]" style={{ color: 'var(--text-secondary)', fontWeight: 300 }}>
             Get beauty tips, early access to new services, and a 10% discount on your first visit.
           </p>
           <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
             <input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="Your email address"
               className="flex-1 h-12 px-5 rounded-full border font-body text-[14px] focus:outline-none transition-all"
-              style={{ backgroundColor: 'var(--bg-input)', borderColor: 'var(--sage-border)', color: 'var(--cream)', fontWeight: 300 }} />
+              style={{ backgroundColor: 'var(--bg-input)', borderColor: 'var(--clay-border)', color: 'var(--ink-dark)', fontWeight: 300 }} />
             <button type="submit" disabled={loading}
-              className="font-body text-[11px] tracking-[3px] uppercase px-6 py-3 rounded-full min-h-[48px] disabled:opacity-50 transition-all duration-200 hover:scale-[1.015]"
-              style={{ backgroundColor: 'var(--sage)', color: 'var(--text-on-sage)', fontWeight: 400 }}>
+              className="btn-lift font-body text-[11px] tracking-[0.14em] uppercase px-6 py-3 rounded-full min-h-[48px] disabled:opacity-50"
+              style={{ backgroundColor: 'var(--clay)', color: 'var(--text-on-clay)', fontWeight: 500 }}>
               {loading ? '...' : 'Subscribe'}
             </button>
           </form>

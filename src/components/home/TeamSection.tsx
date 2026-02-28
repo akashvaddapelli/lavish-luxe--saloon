@@ -15,22 +15,22 @@ export default function TeamSection() {
   });
 
   return (
-    <section className="py-14 md:py-20 px-4 md:px-8">
+    <section className="py-20 md:py-28 px-6 md:px-20">
       <SectionHeading label="Our Experts" title="Meet the Team" subtitle="Skilled professionals dedicated to making you look and feel extraordinary." />
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5 max-w-[1200px] mx-auto">
         {stylists?.map((stylist, i) => (
           <FadeUp key={stylist.id} delay={i * 0.06}>
             <div className="glass-card overflow-hidden transition-all duration-300 hover:-translate-y-[2px] group">
-              <div className="h-52 md:h-60 flex items-center justify-center" style={{ backgroundColor: 'var(--sage-subtle)' }}>
-                <span className="font-display italic text-[48px] font-light" style={{ color: 'var(--sage)' }}>
+              <div className="h-52 md:h-60 flex items-center justify-center" style={{ backgroundColor: 'var(--clay-subtle)' }}>
+                <span className="font-headline text-[48px] font-light" style={{ color: 'var(--clay)' }}>
                   {stylist.name.charAt(0)}
                 </span>
               </div>
               <div className="p-5">
-                <h3 className="font-display italic text-[20px]" style={{ color: 'var(--cream)' }}>{stylist.name}</h3>
-                <p className="font-body text-[11px] tracking-[1px] uppercase mb-2" style={{ color: 'var(--text-secondary)', fontWeight: 300 }}>{stylist.role}</p>
+                <h3 className="font-display text-[20px]" style={{ color: 'var(--ink-dark)', fontWeight: 500 }}>{stylist.name}</h3>
+                <p className="font-body text-[11px] tracking-[2px] uppercase mb-2" style={{ color: 'var(--text-secondary)', fontWeight: 300 }}>{stylist.role}</p>
                 <div className="flex items-center gap-1.5 mb-2">
-                  <Star size={14} fill="var(--sage)" stroke="var(--sage)" />
+                  <Star size={14} fill="var(--clay)" stroke="var(--clay)" />
                   <span className="font-body text-[13px]" style={{ color: 'var(--text-secondary)', fontWeight: 300 }}>
                     {stylist.rating} ({stylist.total_reviews} reviews)
                   </span>

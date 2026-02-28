@@ -4,26 +4,26 @@ import FadeUp from '../ui/FadeUp';
 
 export default function CTASection() {
   return (
-    <section className="py-16 md:py-24 px-4 text-center">
+    <section className="py-20 md:py-28 px-6 text-center" style={{ background: 'var(--bg-section)' }}>
       <FadeUp>
-        <h2 className="font-display italic font-light text-[36px] md:text-[52px] leading-tight mb-4" style={{ color: 'var(--cream)' }}>
+        <h2 className="font-headline font-semibold leading-tight mb-5" style={{ color: 'var(--ink-dark)', fontSize: 'clamp(30px, 4vw, 52px)' }}>
           Your Transformation Awaits
         </h2>
-        <p className="font-body text-[15px] md:text-[16px] max-w-lg mx-auto mb-8" style={{ color: 'var(--text-secondary)', fontWeight: 300 }}>
+        <p className="font-body text-[16px] md:text-[17px] max-w-lg mx-auto mb-10 leading-[1.75]" style={{ color: 'var(--text-secondary)', fontWeight: 300 }}>
           Book your appointment today and experience the LUXE difference — where every detail is perfection.
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
           <Link
             to="/book"
-            className="font-body text-[11px] tracking-[3px] uppercase px-8 py-3.5 rounded-full transition-all duration-200 hover:scale-[1.015] min-w-[200px]"
-            style={{ backgroundColor: 'var(--sage)', color: 'var(--text-on-sage)', fontWeight: 400 }}
+            className="btn-lift font-body text-[11px] tracking-[0.14em] uppercase px-8 py-3.5 rounded-full min-w-[200px]"
+            style={{ backgroundColor: 'var(--clay)', color: 'var(--text-on-clay)', fontWeight: 500 }}
           >
             Book Appointment
           </Link>
           <a
             href="tel:+919876543210"
-            className="font-body text-[11px] tracking-[3px] uppercase px-8 py-3.5 rounded-full border flex items-center gap-2 min-w-[200px] justify-center transition-all duration-200 hover:scale-[1.015]"
-            style={{ borderColor: 'var(--sage-border)', color: 'var(--ink-dark)', fontWeight: 300 }}
+            className="btn-lift font-body text-[11px] tracking-[0.14em] uppercase px-8 py-3.5 rounded-full border flex items-center gap-2 min-w-[200px] justify-center"
+            style={{ borderColor: 'var(--clay-border-strong)', color: 'var(--ink-dark)', fontWeight: 400 }}
           >
             <Phone size={14} /> Call Us
           </a>

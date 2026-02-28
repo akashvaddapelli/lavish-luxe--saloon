@@ -45,13 +45,13 @@ export default function Header() {
           height: isScrolled ? 56 : 72,
           backgroundColor: isScrolled ? 'var(--bg-overlay)' : 'transparent',
           backdropFilter: isScrolled ? 'blur(20px) saturate(160%)' : 'none',
-          borderColor: 'var(--sage-border)',
+          borderColor: 'var(--clay-border)',
         }}
       >
-        <div className="max-w-[1200px] mx-auto h-full flex items-center justify-between px-4 md:px-8">
+        <div className="max-w-[1200px] mx-auto h-full flex items-center justify-between px-6 md:px-20">
           {/* Logo */}
           <Link to="/" className="flex flex-col items-start">
-            <span className="font-logo text-[22px] md:text-[26px] tracking-[2px]" style={{ color: 'var(--cream)' }}>
+            <span className="font-headline text-[22px] md:text-[26px] tracking-[2px]" style={{ color: 'var(--ink-dark)', fontWeight: 600 }}>
               LUXE
             </span>
             <span className="font-body text-[8px] tracking-[3px] uppercase -mt-1" style={{ color: 'var(--text-muted)', fontWeight: 100 }}>
@@ -67,8 +67,8 @@ export default function Header() {
                 to={link.href}
                 className="font-body text-[12px] tracking-[2px] uppercase transition-colors duration-200"
                 style={{
-                  color: location.pathname === link.href ? 'var(--sage)' : 'var(--text-secondary)',
-                  fontWeight: 300,
+                  color: location.pathname === link.href ? 'var(--clay)' : 'var(--text-secondary)',
+                  fontWeight: location.pathname === link.href ? 400 : 300,
                 }}
               >
                 {link.label}
@@ -80,8 +80,8 @@ export default function Header() {
           <div className="flex items-center gap-3">
             <Link
               to="/book"
-              className="hidden md:inline-flex font-body text-[11px] tracking-[3px] uppercase px-6 py-2.5 rounded-full transition-all duration-200 hover:scale-[1.015]"
-              style={{ backgroundColor: 'var(--sage)', color: 'var(--text-on-sage)', fontWeight: 400 }}
+              className="hidden md:inline-flex btn-lift font-body text-[11px] tracking-[0.14em] uppercase px-6 py-2.5 rounded-full"
+              style={{ backgroundColor: 'var(--clay)', color: 'var(--text-on-clay)', fontWeight: 500 }}
             >
               Book Now
             </Link>
@@ -98,7 +98,7 @@ export default function Header() {
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="lg:hidden w-11 h-11 flex items-center justify-center"
-              style={{ color: 'var(--cream)' }}
+              style={{ color: 'var(--ink-dark)' }}
               aria-label="Toggle menu"
             >
               {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
@@ -116,7 +116,7 @@ export default function Header() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               className="fixed inset-0 z-[1018] lg:hidden"
-              style={{ backgroundColor: 'rgba(47,52,57,0.7)' }}
+              style={{ backgroundColor: 'rgba(44,27,20,0.6)' }}
               onClick={() => setMobileMenuOpen(false)}
             />
             <motion.div
@@ -125,7 +125,7 @@ export default function Header() {
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 28, stiffness: 300 }}
               className="fixed top-0 right-0 bottom-0 w-[300px] z-[1019] lg:hidden overflow-y-auto safe-bottom"
-              style={{ backgroundColor: 'var(--bg-secondary)', borderLeft: '1px solid var(--sage-border)' }}
+              style={{ backgroundColor: 'var(--bg-primary)', borderLeft: '1px solid var(--clay-border)' }}
             >
               <div className="pt-20 pb-8 px-6">
                 <nav className="flex flex-col gap-0">
@@ -135,8 +135,8 @@ export default function Header() {
                         to={link.href}
                         className="font-body text-[13px] tracking-[2px] uppercase py-4 block min-h-[52px] flex items-center border-b transition-colors"
                         style={{
-                          color: location.pathname === link.href ? 'var(--sage)' : 'var(--text-secondary)',
-                          borderColor: 'var(--sage-border)',
+                          color: location.pathname === link.href ? 'var(--clay)' : 'var(--text-secondary)',
+                          borderColor: 'var(--clay-border)',
                           fontWeight: 300,
                         }}
                       >
@@ -149,12 +149,12 @@ export default function Header() {
                 <div className="mt-8 space-y-3">
                   <Link to={user ? '/profile' : '/auth'}
                     className="w-full font-body text-[12px] tracking-[2px] uppercase py-3.5 rounded-full border flex items-center justify-center gap-2 min-h-[48px]"
-                    style={{ borderColor: 'var(--sage-border)', color: 'var(--cream)', fontWeight: 300 }}>
+                    style={{ borderColor: 'var(--clay-border-strong)', color: 'var(--ink-dark)', fontWeight: 300 }}>
                     <User size={16} /> {user ? 'My Profile' : 'Sign In'}
                   </Link>
                   <Link to="/book"
-                    className="w-full font-body text-[12px] tracking-[3px] uppercase py-3.5 rounded-full flex items-center justify-center min-h-[48px]"
-                    style={{ backgroundColor: 'var(--sage)', color: 'var(--text-on-sage)', fontWeight: 400 }}>
+                    className="w-full font-body text-[12px] tracking-[0.14em] uppercase py-3.5 rounded-full flex items-center justify-center min-h-[48px]"
+                    style={{ backgroundColor: 'var(--clay)', color: 'var(--text-on-clay)', fontWeight: 500 }}>
                     Book Appointment
                   </Link>
                 </div>

@@ -38,7 +38,7 @@ function AnimatedCounter({ value, suffix, duration = 2000 }: { value: number; su
   }, [value, duration]);
 
   return (
-    <span ref={ref} className="font-display italic font-light text-[36px] md:text-[48px]" style={{ color: 'var(--cream)' }}>
+    <span ref={ref} className="font-headline font-semibold text-[36px] md:text-[48px]" style={{ color: 'var(--ink-dark)' }}>
       {count.toLocaleString('en-IN')}{suffix}
     </span>
   );
@@ -46,7 +46,7 @@ function AnimatedCounter({ value, suffix, duration = 2000 }: { value: number; su
 
 export default function StatsSection() {
   return (
-    <section className="py-10 md:py-16 px-4 border-y" style={{ borderColor: 'var(--sage-border)' }}>
+    <section className="py-12 md:py-20 px-6 border-y" style={{ borderColor: 'var(--clay-border)' }}>
       <div className="max-w-[1200px] mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
         {stats.map((stat, i) => (
           <FadeUp key={stat.label} delay={i * 0.06} className="text-center">
