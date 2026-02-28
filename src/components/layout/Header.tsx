@@ -50,12 +50,12 @@ export default function Header() {
       >
         <div className="max-w-[1200px] mx-auto h-full flex items-center justify-between px-6 md:px-20">
           {/* Logo */}
-          <Link to="/" className="flex flex-col items-start">
-            <span className="font-headline text-[22px] md:text-[26px] tracking-[2px]" style={{ color: 'var(--ink-dark)', fontWeight: 600 }}>
-              LUXE
+          <Link to="/" className="flex items-center gap-3">
+            <span className="font-headline text-[28px] md:text-[32px] leading-none" style={{ color: '#5A3B2E', fontWeight: 600, letterSpacing: '-0.02em' }}>
+              LA
             </span>
-            <span className="font-body text-[8px] tracking-[3px] uppercase -mt-1" style={{ color: 'var(--text-muted)', fontWeight: 100 }}>
-              GROOMING ATELIER
+            <span className="font-body text-[9px] tracking-[3px] uppercase" style={{ color: 'var(--text-muted)', fontWeight: 300 }}>
+              LUXE<br />ATELIER
             </span>
           </Link>
 
