@@ -1,139 +1,91 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import Layout from '@/components/layout/Layout';
 import SectionHeading from '@/components/ui/SectionHeading';
 import FadeUp from '@/components/ui/FadeUp';
 import FooterSection from '@/components/home/FooterSection';
+import ServiceBreadcrumb from '@/components/ui/ServiceBreadcrumb';
 
-const categories = ['All', 'Hair', 'Skin', 'Nails', 'Bridal', 'Spa', "Men's", 'Kids'];
+import galleryHair from '@/assets/gallery-hair.png';
+import galleryFacial from '@/assets/gallery-facial.png';
+import galleryNails from '@/assets/gallery-nails.png';
+import galleryBridal from '@/assets/gallery-bridal.png';
+import gallerySpa from '@/assets/gallery-spa.png';
+import galleryBeard from '@/assets/gallery-beard.png';
 
-const galleryItems = [
-  { url: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=800&q=80', title: 'Textured Crop', category: 'Hair' },
-  { url: 'https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=800&q=80', title: 'Precision Fade', category: 'Hair' },
-  { url: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=800&q=80', title: 'Gold Glow Facial', category: 'Skin' },
-  { url: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=800&q=80', title: 'Crystal Nail Art', category: 'Nails' },
-  { url: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=800&q=80', title: 'Bridal Elegance', category: 'Bridal' },
-  { url: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=800&q=80', title: 'Deep Tissue', category: 'Spa' },
-  { url: 'https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=800&q=80', title: 'Beard Sculpting', category: "Men's" },
-  { url: 'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=800&q=80', title: 'Hot Towel Shave', category: "Men's" },
-  { url: 'https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=800&q=80', title: 'Aromatherapy', category: 'Spa' },
-  { url: 'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=800&q=80', title: 'Glam Makeup', category: 'Bridal' },
-  { url: 'https://images.unsplash.com/photo-1516478177764-9fe5bd7e9717?w=800&q=80', title: 'Kids Styling', category: 'Kids' },
-  { url: 'https://images.unsplash.com/photo-1534297635766-a262cdcb8ee4?w=800&q=80', title: 'Salon Tools', category: 'Hair' },
-  { url: 'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=800&q=80', title: "Couple's Spa", category: 'Spa' },
-  { url: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80', title: 'Steam Room', category: 'Spa' },
-  { url: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=800&q=80', title: 'Detox Ritual', category: 'Skin' },
-  { url: 'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=800&q=80', title: 'Ayurvedic Care', category: 'Spa' },
+const galleryImages = [
+  { url: galleryHair, title: 'Styling Suite', cat: 'Hair' },
+  { url: galleryFacial, title: 'Glow Facial', cat: 'Skin' },
+  { url: galleryNails, title: 'Nail Art', cat: 'Nails' },
+  { url: galleryBridal, title: 'Bridal Glam', cat: 'Bridal' },
+  { url: gallerySpa, title: 'Deep Tissue', cat: 'Spa' },
+  { url: galleryBeard, title: 'Beard Sculpt', cat: "Men's" },
 ];
 
 export default function GalleryPage() {
-  const [activeFilter, setActiveFilter] = useState('All');
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
-
-  const filtered = activeFilter === 'All' ? galleryItems : galleryItems.filter(g => g.category === activeFilter);
-
   return (
     <Layout>
-      <div className="pt-20 md:pt-28 pb-12 md:pb-20">
-        <SectionHeading label="Our Work" title="The Gallery" subtitle="Every transformation tells a story." />
-
-        {/* Filters */}
-        <div className="px-4 mb-8">
-          <div className="flex gap-2 overflow-x-auto scrollbar-hide max-w-5xl mx-auto pb-2">
-            {categories.map(cat => (
-              <button
-                key={cat}
-                onClick={() => setActiveFilter(cat)}
-                className="font-logo text-[10px] uppercase tracking-[2px] px-4 py-2 rounded-full whitespace-nowrap min-h-[44px] transition-all"
-                style={{
-                  backgroundColor: activeFilter === cat ? 'var(--gold)' : 'var(--bg-card)',
-                  color: activeFilter === cat ? 'var(--bg-primary)' : 'var(--text-secondary)',
-                  border: `1px solid ${activeFilter === cat ? 'var(--gold)' : 'var(--gold-border)'}`,
-                }}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
+      <div
+        className="pt-12 pb-20 md:pb-28 px-6 md:px-20"
+        style={{
+          background: 'var(--bg-section)',
+          animation: 'gallery-enter 0.6s ease both',
+        }}
+      >
+        {/* Breadcrumb */}
+        <div className="max-w-[1000px] mx-auto mt-2 mb-4">
+          <ServiceBreadcrumb
+            backLabel="Back to Home"
+            backTo="/"
+            items={[
+              { label: 'Home', to: '/' },
+              { label: 'Gallery' },
+            ]}
+          />
         </div>
 
-        {/* Grid */}
-        <div className="px-4 md:px-10">
-          <motion.div layout className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4 max-w-6xl mx-auto">
-            <AnimatePresence mode="popLayout">
-              {filtered.map((item, i) => (
-                <motion.div
-                  key={item.url}
-                  layout
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
-                  transition={{ duration: 0.3 }}
+        <SectionHeading label="Our Work" title="The Gallery" subtitle="A glimpse of the transformations we create every day." />
+
+        {/* Same grid as home */}
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-5 max-w-[1000px] mx-auto">
+          {galleryImages.map((img, i) => (
+            <FadeUp key={i} delay={i * 0.05}>
+              <div
+                className="relative overflow-hidden aspect-[4/5] group cursor-pointer"
+                style={{ borderRadius: '24px' }}
+              >
+                <img
+                  src={img.url}
+                  alt={img.title}
+                  loading="lazy"
+                  className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                />
+                {/* Hover dark overlay */}
+                <div
+                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+                  style={{ background: 'rgba(44,27,20,0.25)', borderRadius: '24px' }}
+                />
+                {/* Bottom gradient + text (always visible) */}
+                <div
+                  className="absolute inset-0 flex flex-col justify-end p-5"
+                  style={{ background: 'linear-gradient(to top, rgba(44,27,20,0.55) 0%, transparent 50%)', borderRadius: '24px' }}
                 >
-                  <div
-                    className="relative rounded-xl overflow-hidden cursor-pointer group aspect-[4/5]"
-                    onClick={() => setLightboxIndex(i)}
-                  >
-                    <img src={item.url} alt={item.title} loading="lazy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                    <div className="absolute inset-0 flex flex-col justify-end p-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                      style={{ background: 'linear-gradient(to top, rgba(12,10,8,0.8) 0%, transparent 50%)' }}>
-                      <span className="font-display text-[16px]" style={{ color: 'var(--text-primary)' }}>{item.title}</span>
-                      <span className="font-caption text-[10px] uppercase tracking-[1px]" style={{ color: 'var(--gold)' }}>{item.category}</span>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </motion.div>
+                  <span className="font-display italic text-[18px]" style={{ color: '#FFFFFF' }}>{img.title}</span>
+                  <span className="font-body text-[11px] tracking-[2px] uppercase" style={{ color: '#C6A78F', fontWeight: 500 }}>{img.cat}</span>
+                </div>
+              </div>
+            </FadeUp>
+          ))}
         </div>
       </div>
-
-      {/* Lightbox */}
-      <AnimatePresence>
-        {lightboxIndex !== null && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[1050] flex items-center justify-center p-4"
-            style={{ backgroundColor: 'rgba(12,10,8,0.95)' }}
-            onClick={() => setLightboxIndex(null)}
-          >
-            <button onClick={() => setLightboxIndex(null)} className="absolute top-4 right-4 w-11 h-11 flex items-center justify-center z-10" style={{ color: 'var(--text-primary)' }}>
-              <X size={24} />
-            </button>
-            <button
-              onClick={e => { e.stopPropagation(); setLightboxIndex(Math.max(0, lightboxIndex - 1)); }}
-              className="absolute left-2 md:left-6 w-11 h-11 flex items-center justify-center rounded-full"
-              style={{ backgroundColor: 'var(--bg-card)', color: 'var(--text-primary)' }}
-            >
-              <ChevronLeft size={20} />
-            </button>
-            <img
-              src={filtered[lightboxIndex]?.url}
-              alt={filtered[lightboxIndex]?.title}
-              className="max-h-[80vh] max-w-full rounded-xl object-contain"
-              onClick={e => e.stopPropagation()}
-            />
-            <button
-              onClick={e => { e.stopPropagation(); setLightboxIndex(Math.min(filtered.length - 1, lightboxIndex + 1)); }}
-              className="absolute right-2 md:right-6 w-11 h-11 flex items-center justify-center rounded-full"
-              style={{ backgroundColor: 'var(--bg-card)', color: 'var(--text-primary)' }}
-            >
-              <ChevronRight size={20} />
-            </button>
-            <div className="absolute bottom-6 text-center">
-              <span className="font-display text-[20px]" style={{ color: 'var(--text-primary)' }}>{filtered[lightboxIndex]?.title}</span>
-              <span className="font-caption text-[11px] uppercase tracking-[1px] block mt-1" style={{ color: 'var(--gold)' }}>
-                {lightboxIndex + 1} / {filtered.length}
-              </span>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
       <FooterSection />
+
+      {/* Page-load animation keyframe */}
+      <style>{`
+        @keyframes gallery-enter {
+          from { opacity: 0; transform: translateY(20px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+      `}</style>
     </Layout>
   );
 }
