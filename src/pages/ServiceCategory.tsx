@@ -33,10 +33,10 @@ const categoryData: Record<string, { title: string; subs: SubCategory[] }> = {
   men: {
     title: 'Men Services',
     subs: [
-      { name: 'Hair', slug: 'hair', image: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=90' },
-      { name: 'Beard', slug: 'beard', image: 'https://images.unsplash.com/photo-1621607512214-68297480165e?auto=format&fit=crop&w=800&q=90' },
-      { name: 'Facial', slug: 'facial', image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=90' },
-      { name: 'Grooming', slug: 'grooming', image: 'https://images.unsplash.com/photo-1585747860019-f4e64e116628?auto=format&fit=crop&w=800&q=90' },
+      { name: 'Hair', slug: 'hair', image: menHairImg },
+      { name: 'Beard', slug: 'beard', image: menBeardImg },
+      { name: 'Facial', slug: 'facial', image: menFacialImg },
+      { name: 'Grooming', slug: 'grooming', image: menGroomingImg },
     ],
   },
   kids: {
