@@ -8,6 +8,8 @@ import womenHairspaImg from '@/assets/service-women-hairspa.jpg';
 import womenGoldfacialImg from '@/assets/service-women-goldfacial.png';
 import womenManicureImg from '@/assets/service-women-manicure.png';
 import womenGelextImg from '@/assets/service-women-gelext.png';
+import womenHdmakeupImg from '@/assets/service-women-hdmakeup.png';
+import womenPartyglamImg from '@/assets/service-women-partyglam.png';
 
 interface ServiceItem {
   name: string;
@@ -43,8 +45,8 @@ const subcategoryData: Record<string, Record<string, { title: string; services: 
     makeup: {
       title: 'Women — Makeup',
       services: [
-        { name: 'HD Makeup', description: 'High-definition makeup application with premium products for a flawless, camera-ready finish.', price: 3499, duration: 60, image: 'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=800&q=90' },
-        { name: 'Party Glam', description: 'Bold evening makeup with contouring, dramatic eyes, and long-lasting setting.', price: 2799, duration: 50, image: 'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=800&q=90' },
+        { name: 'HD Makeup', description: 'High-definition makeup application with premium products for a flawless, camera-ready finish.', price: 3499, duration: 60, image: womenHdmakeupImg },
+        { name: 'Party Glam', description: 'Bold evening makeup with contouring, dramatic eyes, and long-lasting setting.', price: 2799, duration: 50, image: womenPartyglamImg },
       ],
     },
   },
