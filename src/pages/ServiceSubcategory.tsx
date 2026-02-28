@@ -11,6 +11,7 @@ import womenManicureImg from '@/assets/service-women-manicure.png';
 import womenGelextImg from '@/assets/service-women-gelext.png';
 import womenHdmakeupImg from '@/assets/service-women-hdmakeup.png';
 import womenPartyglamImg from '@/assets/service-women-partyglam.png';
+import menFadeImg from '@/assets/service-men-fade.png';
 
 interface ServiceItem {
   name: string;
@@ -56,7 +57,7 @@ const subcategoryData: Record<string, Record<string, { title: string; services: 
       title: 'Men — Hair',
       services: [
         { name: 'Classic Cut', description: 'A sharp, tailored cut using premium tools — styled and finished to perfection.', price: 499, duration: 30, image: 'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=800&q=90' },
-        { name: 'Fade + Styling', description: 'A modern fade with seamless blending, finished with styling product of your choice.', price: 699, duration: 45, image: 'https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=800&q=90' },
+        { name: 'Fade + Styling', description: 'A modern fade with seamless blending, finished with styling product of your choice.', price: 699, duration: 45, image: menFadeImg },
       ],
     },
     beard: {
