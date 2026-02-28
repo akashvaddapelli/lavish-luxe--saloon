@@ -6,6 +6,8 @@ import FooterSection from '@/components/home/FooterSection';
 import womenHaircutImg from '@/assets/service-women-haircut.png';
 import womenHairspaImg from '@/assets/service-women-hairspa.jpg';
 import womenGoldfacialImg from '@/assets/service-women-goldfacial.png';
+import womenManicureImg from '@/assets/service-women-manicure.png';
+import womenGelextImg from '@/assets/service-women-gelext.png';
 
 interface ServiceItem {
   name: string;
@@ -34,8 +36,8 @@ const subcategoryData: Record<string, Record<string, { title: string; services: 
     nails: {
       title: 'Women — Nails',
       services: [
-        { name: 'Classic Manicure', description: 'Nail shaping, cuticle care, hand massage, and a flawless polish application.', price: 699, duration: 35, image: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=90' },
-        { name: 'Gel Extension', description: 'Long-lasting gel extensions with custom shape and color, finished with a high-gloss topcoat.', price: 1799, duration: 60, image: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=90' },
+        { name: 'Classic Manicure', description: 'Nail shaping, cuticle care, hand massage, and a flawless polish application.', price: 699, duration: 35, image: womenManicureImg },
+        { name: 'Gel Extension', description: 'Long-lasting gel extensions with custom shape and color, finished with a high-gloss topcoat.', price: 1799, duration: 60, image: womenGelextImg },
       ],
     },
     makeup: {
