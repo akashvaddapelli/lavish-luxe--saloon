@@ -29,7 +29,7 @@ export default function CategoriesSection() {
             </div>
           </SlideIn>
           <SlideIn direction="right" delay={0.1} className="w-full md:w-1/2">
-            <span className="font-body uppercase block mb-3" style={{ fontSize: 12, fontWeight: 600, letterSpacing: '0.3em', color: 'var(--clay)' }}>01</span>
+            
             <h2 className="font-headline mb-4" style={{ fontSize: 'clamp(36px, 4vw, 48px)', fontWeight: 500, color: 'var(--ink-dark)', letterSpacing: '0.04em' }}>WOMEN</h2>
             <p className="font-body mb-8" style={{ fontSize: 15, fontWeight: 400, color: 'var(--text-secondary)', lineHeight: 1.7 }}>Refined beauty rituals for the modern woman.</p>
             <Link to="/services/women" className="btn-lift inline-flex font-body uppercase rounded-full" style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.22em', padding: '14px 30px', backgroundColor: 'var(--clay)', color: 'var(--text-on-clay)' }}>Explore Services</Link>
@@ -50,7 +50,7 @@ export default function CategoriesSection() {
             </div>
           </SlideIn>
           <SlideIn direction="left" delay={0.1} className="w-full md:w-1/2">
-            <span className="font-body uppercase block mb-3" style={{ fontSize: 12, fontWeight: 600, letterSpacing: '0.3em', color: 'var(--clay)' }}>02</span>
+            
             <h2 className="font-headline mb-4" style={{ fontSize: 'clamp(36px, 4vw, 48px)', fontWeight: 500, color: 'var(--ink-dark)', letterSpacing: '0.04em' }}>MEN</h2>
             <p className="font-body mb-8" style={{ fontSize: 15, fontWeight: 400, color: 'var(--text-secondary)', lineHeight: 1.7 }}>Precision grooming crafted for gentlemen.</p>
             <Link to="/services/men" className="btn-lift inline-flex font-body uppercase rounded-full" style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.22em', padding: '14px 30px', backgroundColor: 'var(--clay)', color: 'var(--text-on-clay)' }}>Explore Services</Link>
@@ -71,7 +71,7 @@ export default function CategoriesSection() {
             </div>
           </SlideIn>
           <SlideIn direction="right" delay={0.1} className="w-full md:w-1/2">
-            <span className="font-body uppercase block mb-3" style={{ fontSize: 12, fontWeight: 600, letterSpacing: '0.3em', color: 'var(--clay)' }}>03</span>
+            
             <h2 className="font-headline mb-4" style={{ fontSize: 'clamp(36px, 4vw, 48px)', fontWeight: 500, color: 'var(--ink-dark)', letterSpacing: '0.04em' }}>KIDS</h2>
             <p className="font-body mb-8" style={{ fontSize: 15, fontWeight: 400, color: 'var(--text-secondary)', lineHeight: 1.7 }}>Gentle care for little ones in a calm setting.</p>
             <Link to="/services/kids" className="btn-lift inline-flex font-body uppercase rounded-full" style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.22em', padding: '14px 30px', backgroundColor: 'var(--clay)', color: 'var(--text-on-clay)' }}>Explore Services</Link>
