@@ -114,10 +114,43 @@
     font-weight: 500;
     background: #F2E8DC;
     color: #2F211A;
+    padding-top: 82px;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
   }
+}
+
+/* ═══ NAV LINK UNDERLINE ═══ */
+.nav-link {
+  position: relative;
+  display: inline-block;
+  transition: color 0.3s ease, font-weight 0.3s ease;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 1px;
+  background: #A47148;
+  transition: width 0.35s cubic-bezier(0.22,1,0.36,1);
+}
+.nav-link:hover::after {
+  width: 100%;
+}
+.nav-link:hover {
+  color: #A47148 !important;
+  font-weight: 600;
+}
+
+/* ═══ HEADER LOGO ═══ */
+.header-logo {
+  transition: opacity 0.3s ease;
+}
+.header-logo:hover {
+  opacity: 0.85;
 }
 
 /* ═══ TYPOGRAPHY ═══ */

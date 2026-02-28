@@ -7,6 +7,8 @@ import BackToTop from '@/components/ui/BackToTop';
 
 const Index = lazy(() => import("./pages/Index"));
 const Services = lazy(() => import("./pages/Services"));
+const ServiceCategory = lazy(() => import("./pages/ServiceCategory"));
+const ServiceSubcategory = lazy(() => import("./pages/ServiceSubcategory"));
 const Book = lazy(() => import("./pages/Book"));
 const Auth = lazy(() => import("./pages/Auth"));
 const Gallery = lazy(() => import("./pages/Gallery"));
@@ -23,12 +25,12 @@ const queryClient = new QueryClient();
 
 function LoadingFallback() {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center" style={{ backgroundColor: 'var(--bg-primary)' }}>
-      <span className="font-logo text-[22px] tracking-[4px]" style={{ color: 'var(--cream)' }}>
-        LUXE
+    <div className="min-h-screen flex flex-col items-center justify-center" style={{ backgroundColor: '#F2E8DC' }}>
+      <span className="font-headline" style={{ fontSize: 28, fontWeight: 600, letterSpacing: '0.08em', color: '#2F211A' }}>
+        LUMIÈRE
       </span>
-      <span className="font-body text-[8px] tracking-[3px] uppercase mt-1" style={{ color: 'var(--text-muted)', fontWeight: 100 }}>
-        GROOMING ATELIER
+      <span className="font-body uppercase mt-1" style={{ fontSize: 10, fontWeight: 500, letterSpacing: '0.35em', color: '#6C5A50' }}>
+        ATELIER
       </span>
     </div>
   );
@@ -58,6 +60,8 @@ const App = () => {
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/services" element={<Services />} />
+              <Route path="/services/:category" element={<ServiceCategory />} />
+              <Route path="/services/:category/:subcategory" element={<ServiceSubcategory />} />
               <Route path="/book" element={<Book />} />
               <Route path="/auth" element={<Auth />} />
               <Route path="/gallery" element={<Gallery />} />
