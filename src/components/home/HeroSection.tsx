@@ -6,7 +6,7 @@ export default function HeroSection() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section className="relative flex items-center overflow-hidden" style={{ zIndex: 1, height: 'min(90vh, 820px)' }}>
+    <section className="relative flex items-center overflow-hidden" style={{ zIndex: 1, minHeight: 'min(90vh, 820px)' }}>
       {/* Background image */}
       <div className="absolute inset-0" style={{ zIndex: 1 }}>
         <img
@@ -23,7 +23,7 @@ export default function HeroSection() {
       />
 
       {/* Hero content */}
-      <div className="max-w-[1200px] mx-auto w-full px-5 sm:px-6 md:px-20 relative" style={{ zIndex: 3 }}>
+      <div className="max-w-[1200px] mx-auto w-full px-5 sm:px-6 md:px-20 py-16 md:py-24 relative" style={{ zIndex: 3 }}>
         <div style={{ maxWidth: 680 }}>
           <motion.p
             initial={{ opacity: 0 }}
@@ -71,7 +71,7 @@ export default function HeroSection() {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.45, duration: 0.5 }}
             className="font-body"
-            style={{ fontSize: 12, color: '#6C5A50', fontWeight: 500, marginTop: 32, marginBottom: 40 }}
+            style={{ fontSize: 12, color: '#6C5A50', fontWeight: 500, marginTop: 32, marginBottom: 36 }}
           >
             4.9 ★ &nbsp;|&nbsp; 5,000+ Clients &nbsp;|&nbsp; Est. 2008
           </motion.p>
