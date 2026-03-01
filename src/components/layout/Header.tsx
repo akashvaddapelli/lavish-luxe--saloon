@@ -68,18 +68,18 @@ export default function Header() {
           borderBottom: '1px solid rgba(164,113,72,0.12)',
         }}
       >
-        <div className="h-full flex items-center justify-between px-6 lg:px-[72px]">
+        <div className="h-full flex items-center justify-between px-4 sm:px-6 lg:px-[72px]">
           {/* Logo */}
-          <Link to="/" className="header-logo flex flex-col lg:mr-[60px]">
+          <Link to="/" className="header-logo flex flex-col lg:mr-[60px] shrink-0">
             <span
-              className="font-headline leading-none text-[28px] lg:text-[36px]"
+              className="font-headline leading-none text-[24px] sm:text-[28px] lg:text-[36px]"
               style={{ fontWeight: 650, letterSpacing: '0.14em', color: 'var(--ink-dark)' }}
             >
               LUMIÈRE
             </span>
             <span
               className="font-body uppercase"
-              style={{ fontSize: 12, fontWeight: 500, letterSpacing: '0.38em', color: 'var(--clay)', marginTop: -5 }}
+              style={{ fontSize: 11, fontWeight: 500, letterSpacing: '0.38em', color: 'var(--clay)', marginTop: -4 }}
             >
               ATELIER
             </span>
@@ -111,19 +111,20 @@ export default function Header() {
           </nav>
 
           {/* Right Actions */}
-          <div className="flex items-center" style={{ gap: 24 }}>
+          <div className="flex items-center gap-3 sm:gap-4 lg:gap-6">
             <Link
               to="/book"
               className="book-btn font-body uppercase rounded-full"
               style={{
-                fontSize: 13,
+                fontSize: 11,
                 fontWeight: 600,
-                letterSpacing: '0.22em',
-                padding: '14px 28px',
+                letterSpacing: '0.18em',
+                padding: '10px 18px',
                 backgroundColor: '#A47148',
                 color: '#F2E8DC',
                 border: 'none',
                 transition: 'all 0.35s cubic-bezier(0.22,1,0.36,1)',
+                whiteSpace: 'nowrap',
               }}
             >
               Book Now
@@ -242,7 +243,7 @@ export default function Header() {
                     <Link
                       key={cat.href}
                       to={cat.href}
-                      className="font-body uppercase py-3 block flex items-center"
+                      className="font-body uppercase py-3 block flex items-center mobile-menu-link"
                       style={{ fontSize: 12, fontWeight: 500, letterSpacing: '0.18em', color: '#2F211A', minHeight: 44 }}
                     >
                       {cat.title}
@@ -255,7 +256,7 @@ export default function Header() {
                     <motion.div key={link.href} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.03 }}>
                       <Link
                         to={link.href}
-                        className="font-body uppercase py-4 block flex items-center"
+                        className="font-body uppercase py-4 block flex items-center mobile-menu-link"
                         style={{
                           fontSize: 12,
                           fontWeight: 500,

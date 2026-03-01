@@ -6,7 +6,7 @@ export default function HeroSection() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section className="relative flex items-center overflow-hidden" style={{ zIndex: 1, height: '90vh' }}>
+    <section className="relative flex items-center overflow-hidden" style={{ zIndex: 1, height: 'min(90vh, 820px)' }}>
       {/* Background image */}
       <div className="absolute inset-0" style={{ zIndex: 1 }}>
         <img
@@ -23,7 +23,7 @@ export default function HeroSection() {
       />
 
       {/* Hero content */}
-      <div className="max-w-[1200px] mx-auto w-full px-6 md:px-20 relative" style={{ zIndex: 3 }}>
+      <div className="max-w-[1200px] mx-auto w-full px-5 sm:px-6 md:px-20 relative" style={{ zIndex: 3 }}>
         <div style={{ maxWidth: 680 }}>
           <motion.p
             initial={{ opacity: 0 }}
@@ -41,8 +41,8 @@ export default function HeroSection() {
             transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="font-headline"
             style={{
-              fontSize: 'clamp(64px, 6vw, 100px)',
-              lineHeight: 1.02,
+              fontSize: 'clamp(46px, 10vw, 100px)',
+              lineHeight: 1.05,
               fontWeight: 500,
               color: '#2F211A',
               letterSpacing: '-0.01em',
@@ -80,7 +80,7 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.55, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-col sm:flex-row gap-3"
+            className="flex flex-col sm:flex-row gap-3 max-w-[400px]"
           >
             <Link
               to="/book"

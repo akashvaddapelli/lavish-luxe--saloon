@@ -401,10 +401,49 @@
 }
 @media (max-width: 960px) {
   .header-main {
-    height: 82px;
+    height: 72px;
   }
   body {
-    padding-top: 82px !important;
+    padding-top: 72px !important;
+  }
+}
+@media (min-width: 641px) and (max-width: 960px) {
+  .book-btn {
+    font-size: 12px !important;
+    padding: 12px 22px !important;
+    letter-spacing: 0.20em !important;
+  }
+}
+
+/* ═══ MOBILE MENU TAP EFFECTS ═══ */
+@media (max-width: 1023px) {
+  .mobile-menu-link {
+    transition: background-color 0.25s ease, color 0.25s ease;
+    border-radius: 8px;
+    margin: 0 -8px;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+  .mobile-menu-link:active {
+    background-color: rgba(164,113,72,0.08);
+    color: var(--clay) !important;
+  }
+}
+
+/* ═══ CATEGORY IMAGE MOBILE ═══ */
+@media (max-width: 768px) {
+  .category-image-box {
+    height: 320px;
+    border-radius: 20px;
+    padding: 6px;
+  }
+  .category-image {
+    border-radius: 16px;
+  }
+}
+@media (min-width: 769px) and (max-width: 1024px) {
+  .category-image-box {
+    height: 400px;
   }
 }
 
