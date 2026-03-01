@@ -125,24 +125,25 @@
 .nav-link {
   position: relative;
   display: inline-block;
-  transition: color 0.35s ease, font-weight 0.35s ease;
+  transition: color 0.35s cubic-bezier(0.22,1,0.36,1);
 }
 .nav-link::after {
   content: '';
   position: absolute;
-  left: 0;
+  left: 50%;
   bottom: -8px;
-  width: 0;
-  height: 1px;
-  background: #A47148;
-  transition: width 0.35s ease;
+  width: 100%;
+  height: 1.5px;
+  background: var(--clay);
+  transform: translateX(-50%) scaleX(0);
+  transform-origin: center;
+  transition: transform 0.4s cubic-bezier(0.22,1,0.36,1);
 }
 .nav-link:hover::after {
-  width: 100%;
+  transform: translateX(-50%) scaleX(1);
 }
 .nav-link:hover {
-  color: #A47148 !important;
-  font-weight: 600;
+  color: var(--clay) !important;
 }
 
 /* ═══ BOOK BUTTON ═══ */
@@ -164,10 +165,19 @@
 
 /* ═══ HEADER LOGO ═══ */
 .header-logo {
-  transition: opacity 0.3s ease;
+  transition: opacity 0.35s cubic-bezier(0.22,1,0.36,1), letter-spacing 0.35s cubic-bezier(0.22,1,0.36,1);
 }
 .header-logo:hover {
-  opacity: 0.85;
+  opacity: 0.88;
+}
+
+/* ═══ CATEGORY CARD HOVER ═══ */
+.category-card-wrapper {
+  transition: transform 0.3s cubic-bezier(0.22,1,0.36,1), box-shadow 0.3s cubic-bezier(0.22,1,0.36,1);
+}
+.category-card-wrapper:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 48px rgba(47,33,26,0.10);
 }
 
 /* ═══ TYPOGRAPHY ═══ */

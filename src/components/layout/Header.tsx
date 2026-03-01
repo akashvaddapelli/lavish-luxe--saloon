@@ -73,20 +73,20 @@ export default function Header() {
           <Link to="/" className="header-logo flex flex-col lg:mr-[60px]">
             <span
               className="font-headline leading-none text-[28px] lg:text-[36px]"
-              style={{ fontWeight: 600, letterSpacing: '0.12em', color: '#2F211A' }}
+              style={{ fontWeight: 650, letterSpacing: '0.14em', color: 'var(--ink-dark)' }}
             >
               LUMIÈRE
             </span>
             <span
               className="font-body uppercase"
-              style={{ fontSize: 12, fontWeight: 500, letterSpacing: '0.35em', color: '#A47148', marginTop: -6 }}
+              style={{ fontSize: 12, fontWeight: 500, letterSpacing: '0.38em', color: 'var(--clay)', marginTop: -5 }}
             >
               ATELIER
             </span>
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center flex-1" style={{ gap: 42 }}>
+          <nav className="hidden lg:flex items-center justify-center flex-1" style={{ gap: 48 }}>
             {navLinks.map((link) => (
               <div
                 key={link.href}
@@ -98,10 +98,10 @@ export default function Header() {
                   to={link.href}
                   className="nav-link font-body uppercase relative"
                   style={{
-                    fontSize: 14,
+                    fontSize: 13,
                     fontWeight: location.pathname.startsWith(link.href) ? 600 : 500,
-                    letterSpacing: '0.22em',
-                    color: location.pathname.startsWith(link.href) ? '#A47148' : '#2F211A',
+                    letterSpacing: '0.24em',
+                    color: location.pathname.startsWith(link.href) ? 'var(--clay)' : 'var(--ink-dark)',
                   }}
                 >
                   {link.label}

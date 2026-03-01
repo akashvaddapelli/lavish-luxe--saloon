@@ -48,11 +48,11 @@ export default function HeroSection() {
               letterSpacing: '-0.01em',
             }}
           >
-            Modern
+            Refined
             <br />
-            Grooming
+            Beauty.
             <br />
-            <span style={{ color: '#A47148' }}>Atelier</span>
+            <span className="category-heading" style={{ WebkitTextFillColor: 'transparent' }}>Elevated Craft.</span>
           </motion.h1>
 
           <motion.p
