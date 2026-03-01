@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -7,11 +7,17 @@ import FooterSection from '@/components/home/FooterSection';
 import FadeUp from '@/components/ui/FadeUp';
 import ServiceBreadcrumb from '@/components/ui/ServiceBreadcrumb';
 import { Calendar } from '@/components/ui/calendar';
-import { format, isBefore, startOfDay } from 'date-fns';
+import dayjs from 'dayjs';
 import { cn } from '@/lib/utils';
 import { Clock, CalendarDays, CheckCircle, Calendar as CalendarIcon } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import toast from 'react-hot-toast';
+
+const revealVariants = {
+  hidden: { opacity: 0, y: 24, height: 0 },
+  visible: { opacity: 1, y: 0, height: 'auto', transition: { duration: 0.45, ease: [0.16, 1, 0.3, 1] } },
+  exit: { opacity: 0, y: 12, height: 0, transition: { duration: 0.25 } },
+};
 
 export default function BookPage() {
   const [searchParams] = useSearchParams();
@@ -25,6 +31,9 @@ export default function BookPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [bookingRef, setBookingRef] = useState('');
   const [isConfirmed, setIsConfirmed] = useState(false);
+
+  const timeRef = useRef<HTMLDivElement>(null);
+  const detailsRef = useRef<HTMLDivElement>(null);
 
   // Find service from DB
   const { data: dbService } = useQuery({
@@ -41,10 +50,9 @@ export default function BookPage() {
     enabled: !!serviceName,
   });
 
-  // Fallback service info from subcategory data
+  // Fallback service info
   const serviceInfo = useMemo(() => {
     if (dbService) return { name: dbService.name, price: dbService.price, duration: dbService.duration_minutes, id: dbService.id };
-    // Fallback static lookup
     const lookup: Record<string, { price: number; duration: number }> = {
       'Classic Haircut': { price: 799, duration: 45 },
       'Premium Hair Spa': { price: 1499, duration: 60 },
@@ -86,9 +94,22 @@ export default function BookPage() {
     return slots;
   }, [serviceInfo.duration]);
 
-  const today = startOfDay(new Date());
+  const today = dayjs().startOf('day').toDate();
 
   const canConfirm = !!selectedDate && !!selectedTime && !!customerName.trim() && !!customerPhone.trim();
+
+  // Scroll into view when steps reveal
+  useEffect(() => {
+    if (selectedDate && timeRef.current) {
+      setTimeout(() => timeRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 300);
+    }
+  }, [selectedDate]);
+
+  useEffect(() => {
+    if (selectedTime && detailsRef.current) {
+      setTimeout(() => detailsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 300);
+    }
+  }, [selectedTime]);
 
   const handleSubmit = async () => {
     if (isSubmitting || !canConfirm || !selectedDate) return;
@@ -111,7 +132,7 @@ export default function BookPage() {
         user_id: userId,
         service_id: serviceInfo.id || null,
         stylist_id: null,
-        booking_date: format(selectedDate, 'yyyy-MM-dd'),
+        booking_date: dayjs(selectedDate).format('YYYY-MM-DD'),
         booking_time: time24,
         duration_minutes: serviceInfo.duration,
         amount: serviceInfo.price,
@@ -123,7 +144,7 @@ export default function BookPage() {
         payment_status: 'pay_at_salon',
       };
 
-      console.log('Booking insert payload:', insertPayload);
+      console.log('Insert payload:', insertPayload);
 
       const { data, error } = await supabase
         .from('bookings')
@@ -132,17 +153,18 @@ export default function BookPage() {
         .single();
 
       if (error) {
-        console.error('Booking insert error:', error.message, error);
+        console.log('Insert error:', error);
         toast.error(error.message || 'Failed to book. Please try again.');
       } else {
-        console.log('Booking created successfully:', data);
+        console.log('Booking created:', data);
         setBookingRef(data?.booking_ref || 'LUXE-0000');
         toast.success('Booking confirmed!');
         setIsConfirmed(true);
       }
-    } catch (err: any) {
-      console.error('Booking exception:', err);
-      toast.error(err?.message || 'Something went wrong. Please try again.');
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Something went wrong.';
+      console.log('Insert error:', err);
+      toast.error(message);
     } finally {
       setIsSubmitting(false);
     }
@@ -150,7 +172,7 @@ export default function BookPage() {
 
   // Confirmation view
   if (isConfirmed && selectedDate) {
-    const calendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(`LUMIÈRE - ${serviceInfo.name}`)}&dates=${format(selectedDate, 'yyyyMMdd')}&details=${encodeURIComponent(`Booking Ref: ${bookingRef}\nService: ${serviceInfo.name}`)}`;
+    const calendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(`LUMIÈRE - ${serviceInfo.name}`)}&dates=${dayjs(selectedDate).format('YYYYMMDD')}&details=${encodeURIComponent(`Booking Ref: ${bookingRef}\nService: ${serviceInfo.name}`)}`;
 
     return (
       <Layout>
@@ -189,7 +211,7 @@ export default function BookPage() {
                 <CalendarIcon size={16} style={{ color: 'var(--text-muted)' }} />
                 <div>
                   <span className="font-body text-sm block" style={{ color: 'var(--ink-dark)', fontWeight: 500 }}>
-                    {format(selectedDate, 'EEEE, MMMM d')} at {selectedTime}
+                    {dayjs(selectedDate).format('dddd, MMMM D')} at {selectedTime}
                   </span>
                   <span className="font-body text-xs" style={{ color: 'var(--text-secondary)' }}>
                     {serviceInfo.name}
@@ -276,7 +298,7 @@ export default function BookPage() {
         </div>
 
         <div className="max-w-[560px] mx-auto px-6 space-y-8">
-          {/* 1. Select Date */}
+          {/* Step 1: Select Date */}
           <FadeUp delay={0.05}>
             <div
               className="p-6 md:p-8"
@@ -291,8 +313,11 @@ export default function BookPage() {
               <Calendar
                 mode="single"
                 selected={selectedDate}
-                onSelect={setSelectedDate}
-                disabled={(date) => isBefore(date, today)}
+                onSelect={(d) => {
+                  setSelectedDate(d);
+                  setSelectedTime(null);
+                }}
+                disabled={(date) => dayjs(date).isBefore(dayjs().startOf('day'))}
                 className={cn("p-0 pointer-events-auto w-full")}
                 classNames={{
                   months: "flex flex-col sm:flex-row space-y-4 sm:space-x-4 sm:space-y-0",
@@ -320,142 +345,158 @@ export default function BookPage() {
             </div>
           </FadeUp>
 
-          {/* 2. Select Time */}
-          <FadeUp delay={0.1}>
-            <div
-              className="p-6 md:p-8"
-              style={{ backgroundColor: 'var(--bg-card)', borderRadius: 24, boxShadow: 'var(--shadow-card)' }}
-            >
-              <div className="flex items-center gap-2 mb-5">
-                <Clock size={18} style={{ color: 'var(--clay)' }} />
-                <h2 className="font-headline" style={{ fontSize: 20, fontWeight: 600, color: 'var(--ink-dark)', letterSpacing: '0.04em' }}>
-                  Select Time
-                </h2>
-              </div>
-              <div className="grid grid-cols-3 gap-3">
-                {timeSlots.map(time => {
-                  const isSelected = selectedTime === time;
-                  return (
-                    <button
-                      key={time}
-                      onClick={() => setSelectedTime(time)}
-                      className="font-body text-sm py-3 rounded-2xl transition-all min-h-[48px]"
-                      style={{
-                        backgroundColor: isSelected ? 'var(--clay)' : 'transparent',
-                        color: isSelected ? 'var(--text-on-clay)' : 'var(--ink-dark)',
-                        border: `1.5px solid ${isSelected ? 'var(--clay)' : 'var(--border-default)'}`,
-                        fontWeight: isSelected ? 600 : 400,
-                      }}
-                    >
-                      {time}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </FadeUp>
-
-          {/* 3. Your Details */}
-          <FadeUp delay={0.15}>
-            <div
-              className="p-6 md:p-8"
-              style={{ backgroundColor: 'var(--bg-card)', borderRadius: 24, boxShadow: 'var(--shadow-card)' }}
-            >
-              <h2 className="font-headline mb-5" style={{ fontSize: 20, fontWeight: 600, color: 'var(--ink-dark)', letterSpacing: '0.04em' }}>
-                Your Details
-              </h2>
-              <div className="space-y-4">
-                <input
-                  type="text"
-                  placeholder="Full Name"
-                  value={customerName}
-                  onChange={e => setCustomerName(e.target.value)}
-                  className="w-full font-body text-sm py-3.5 px-4 rounded-2xl outline-none transition-all"
-                  style={{
-                    backgroundColor: 'var(--bg-input)',
-                    color: 'var(--ink-dark)',
-                    border: '1.5px solid var(--border-default)',
-                  }}
-                />
-                <input
-                  type="tel"
-                  placeholder="Phone Number"
-                  value={customerPhone}
-                  onChange={e => setCustomerPhone(e.target.value)}
-                  className="w-full font-body text-sm py-3.5 px-4 rounded-2xl outline-none transition-all"
-                  style={{
-                    backgroundColor: 'var(--bg-input)',
-                    color: 'var(--ink-dark)',
-                    border: '1.5px solid var(--border-default)',
-                  }}
-                />
-                <input
-                  type="email"
-                  placeholder="Email (optional)"
-                  value={customerEmail}
-                  onChange={e => setCustomerEmail(e.target.value)}
-                  className="w-full font-body text-sm py-3.5 px-4 rounded-2xl outline-none transition-all"
-                  style={{
-                    backgroundColor: 'var(--bg-input)',
-                    color: 'var(--ink-dark)',
-                    border: '1.5px solid var(--border-default)',
-                  }}
-                />
-              </div>
-            </div>
-          </FadeUp>
-
-          {/* 4. Summary */}
-          {selectedDate && selectedTime && (
-            <FadeUp delay={0.2}>
-              <div
-                className="p-6 md:p-8"
-                style={{ backgroundColor: 'var(--bg-card)', borderRadius: 24, boxShadow: 'var(--shadow-card)' }}
+          {/* Step 2: Select Time — revealed after date */}
+          <AnimatePresence>
+            {selectedDate && (
+              <motion.div
+                ref={timeRef}
+                key="time-step"
+                variants={revealVariants}
+                initial="hidden"
+                animate="visible"
+                exit="exit"
               >
-                <h2 className="font-headline mb-5" style={{ fontSize: 20, fontWeight: 600, color: 'var(--ink-dark)', letterSpacing: '0.04em' }}>
-                  Summary
-                </h2>
-                <div className="space-y-3">
-                  <div className="flex justify-between">
-                    <span className="font-body text-sm" style={{ color: 'var(--text-secondary)' }}>Service</span>
-                    <span className="font-body text-sm" style={{ color: 'var(--ink-dark)', fontWeight: 500 }}>{serviceInfo.name}</span>
+                <div
+                  className="p-6 md:p-8"
+                  style={{ backgroundColor: 'var(--bg-card)', borderRadius: 24, boxShadow: 'var(--shadow-card)' }}
+                >
+                  <div className="flex items-center gap-2 mb-5">
+                    <Clock size={18} style={{ color: 'var(--clay)' }} />
+                    <h2 className="font-headline" style={{ fontSize: 20, fontWeight: 600, color: 'var(--ink-dark)', letterSpacing: '0.04em' }}>
+                      Select Time
+                    </h2>
                   </div>
-                  <div className="flex justify-between">
-                    <span className="font-body text-sm" style={{ color: 'var(--text-secondary)' }}>Date</span>
-                    <span className="font-body text-sm" style={{ color: 'var(--ink-dark)', fontWeight: 500 }}>{format(selectedDate, 'EEEE, MMM d')}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="font-body text-sm" style={{ color: 'var(--text-secondary)' }}>Time</span>
-                    <span className="font-body text-sm" style={{ color: 'var(--ink-dark)', fontWeight: 500 }}>{selectedTime}</span>
-                  </div>
-                  <div className="flex justify-between pt-3 border-t" style={{ borderColor: 'var(--border-default)' }}>
-                    <span className="font-headline" style={{ fontSize: 16, fontWeight: 600, color: 'var(--ink-dark)' }}>Total</span>
-                    <span className="font-headline" style={{ fontSize: 22, fontWeight: 600, color: 'var(--clay)' }}>
-                      ₹{serviceInfo.price.toLocaleString('en-IN')}
-                    </span>
+                  <div className="grid grid-cols-3 gap-3">
+                    {timeSlots.map(time => {
+                      const isSelected = selectedTime === time;
+                      return (
+                        <button
+                          key={time}
+                          onClick={() => setSelectedTime(time)}
+                          className="font-body text-sm py-3 rounded-2xl transition-all min-h-[48px]"
+                          style={{
+                            backgroundColor: isSelected ? 'var(--clay)' : 'transparent',
+                            color: isSelected ? 'var(--text-on-clay)' : 'var(--ink-dark)',
+                            border: `1.5px solid ${isSelected ? 'var(--clay)' : 'var(--border-default)'}`,
+                            fontWeight: isSelected ? 600 : 400,
+                          }}
+                        >
+                          {time}
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
-              </div>
-            </FadeUp>
-          )}
+              </motion.div>
+            )}
+          </AnimatePresence>
 
-          {/* 5. Confirm Button */}
-          <FadeUp delay={0.25}>
-            <button
-              onClick={handleSubmit}
-              disabled={!canConfirm || isSubmitting}
-              className="w-full font-body uppercase text-sm py-4 rounded-full min-h-[56px] disabled:opacity-40 transition-all hover:scale-[1.015] active:scale-[0.99]"
-              style={{
-                fontSize: 12,
-                fontWeight: 600,
-                letterSpacing: '0.22em',
-                backgroundColor: 'var(--clay)',
-                color: 'var(--text-on-clay)',
-              }}
-            >
-              {isSubmitting ? 'Processing...' : `Confirm Booking — ₹${serviceInfo.price.toLocaleString('en-IN')}`}
-            </button>
-          </FadeUp>
+          {/* Step 3: Your Details — revealed after time */}
+          <AnimatePresence>
+            {selectedDate && selectedTime && (
+              <motion.div
+                ref={detailsRef}
+                key="details-step"
+                variants={revealVariants}
+                initial="hidden"
+                animate="visible"
+                exit="exit"
+              >
+                <div
+                  className="p-6 md:p-8"
+                  style={{ backgroundColor: 'var(--bg-card)', borderRadius: 24, boxShadow: 'var(--shadow-card)' }}
+                >
+                  <h2 className="font-headline mb-5" style={{ fontSize: 20, fontWeight: 600, color: 'var(--ink-dark)', letterSpacing: '0.04em' }}>
+                    Your Details
+                  </h2>
+                  <div className="space-y-4">
+                    <input
+                      type="text"
+                      placeholder="Full Name"
+                      value={customerName}
+                      onChange={e => setCustomerName(e.target.value)}
+                      className="w-full font-body text-sm py-3.5 px-4 rounded-2xl outline-none transition-all"
+                      style={{
+                        backgroundColor: 'var(--bg-input)',
+                        color: 'var(--ink-dark)',
+                        border: '1.5px solid var(--border-default)',
+                      }}
+                    />
+                    <input
+                      type="tel"
+                      placeholder="Phone Number"
+                      value={customerPhone}
+                      onChange={e => setCustomerPhone(e.target.value)}
+                      className="w-full font-body text-sm py-3.5 px-4 rounded-2xl outline-none transition-all"
+                      style={{
+                        backgroundColor: 'var(--bg-input)',
+                        color: 'var(--ink-dark)',
+                        border: '1.5px solid var(--border-default)',
+                      }}
+                    />
+                    <input
+                      type="email"
+                      placeholder="Email (optional)"
+                      value={customerEmail}
+                      onChange={e => setCustomerEmail(e.target.value)}
+                      className="w-full font-body text-sm py-3.5 px-4 rounded-2xl outline-none transition-all"
+                      style={{
+                        backgroundColor: 'var(--bg-input)',
+                        color: 'var(--ink-dark)',
+                        border: '1.5px solid var(--border-default)',
+                      }}
+                    />
+                  </div>
+                </div>
+
+                {/* Summary */}
+                <div
+                  className="p-6 md:p-8 mt-8"
+                  style={{ backgroundColor: 'var(--bg-card)', borderRadius: 24, boxShadow: 'var(--shadow-card)' }}
+                >
+                  <h2 className="font-headline mb-5" style={{ fontSize: 20, fontWeight: 600, color: 'var(--ink-dark)', letterSpacing: '0.04em' }}>
+                    Summary
+                  </h2>
+                  <div className="space-y-3">
+                    <div className="flex justify-between">
+                      <span className="font-body text-sm" style={{ color: 'var(--text-secondary)' }}>Service</span>
+                      <span className="font-body text-sm" style={{ color: 'var(--ink-dark)', fontWeight: 500 }}>{serviceInfo.name}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="font-body text-sm" style={{ color: 'var(--text-secondary)' }}>Date</span>
+                      <span className="font-body text-sm" style={{ color: 'var(--ink-dark)', fontWeight: 500 }}>{dayjs(selectedDate).format('dddd, MMM D')}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="font-body text-sm" style={{ color: 'var(--text-secondary)' }}>Time</span>
+                      <span className="font-body text-sm" style={{ color: 'var(--ink-dark)', fontWeight: 500 }}>{selectedTime}</span>
+                    </div>
+                    <div className="flex justify-between pt-3 border-t" style={{ borderColor: 'var(--border-default)' }}>
+                      <span className="font-headline" style={{ fontSize: 16, fontWeight: 600, color: 'var(--ink-dark)' }}>Total</span>
+                      <span className="font-headline" style={{ fontSize: 22, fontWeight: 600, color: 'var(--clay)' }}>
+                        ₹{serviceInfo.price.toLocaleString('en-IN')}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Confirm Button */}
+                <button
+                  onClick={handleSubmit}
+                  disabled={!canConfirm || isSubmitting}
+                  className="w-full font-body uppercase text-sm py-4 rounded-full min-h-[56px] disabled:opacity-40 transition-all hover:scale-[1.015] active:scale-[0.99] mt-8"
+                  style={{
+                    fontSize: 12,
+                    fontWeight: 600,
+                    letterSpacing: '0.22em',
+                    backgroundColor: 'var(--clay)',
+                    color: 'var(--text-on-clay)',
+                  }}
+                >
+                  {isSubmitting ? 'Processing...' : `Confirm Booking — ₹${serviceInfo.price.toLocaleString('en-IN')}`}
+                </button>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </div>
       <FooterSection />
