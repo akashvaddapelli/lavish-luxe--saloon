@@ -95,9 +95,9 @@ export default function BookPage() {
     setIsSubmitting(true);
 
     try {
-      await new Promise(resolve => setTimeout(resolve, 1500));
+      const { data: userData } = await supabase.auth.getUser();
+      const userId = userData?.user?.id || null;
 
-      const { data: user } = await supabase.auth.getUser();
       // Convert display time to 24h for DB
       const timeParts = selectedTime!.match(/(\d+):(\d+)\s*(AM|PM)/i);
       let hour24 = parseInt(timeParts?.[1] || '0');
@@ -107,8 +107,8 @@ export default function BookPage() {
       if (period === 'AM' && hour24 === 12) hour24 = 0;
       const time24 = `${hour24.toString().padStart(2, '0')}:${mins}`;
 
-      const { data, error } = await supabase.from('bookings').insert({
-        user_id: user?.user?.id || null,
+      const insertPayload = {
+        user_id: userId,
         service_id: serviceInfo.id || null,
         stylist_id: null,
         booking_date: format(selectedDate, 'yyyy-MM-dd'),
@@ -121,17 +121,28 @@ export default function BookPage() {
         special_requests: null,
         status: 'confirmed',
         payment_status: 'pay_at_salon',
-      }).select('booking_ref').single();
+      };
+
+      console.log('Booking insert payload:', insertPayload);
+
+      const { data, error } = await supabase
+        .from('bookings')
+        .insert([insertPayload])
+        .select('booking_ref')
+        .single();
 
       if (error) {
-        toast.error('Failed to book. Please try again.');
+        console.error('Booking insert error:', error.message, error);
+        toast.error(error.message || 'Failed to book. Please try again.');
       } else {
+        console.log('Booking created successfully:', data);
         setBookingRef(data?.booking_ref || 'LUXE-0000');
         toast.success('Booking confirmed!');
         setIsConfirmed(true);
       }
-    } catch {
-      toast.error('Something went wrong. Please try again.');
+    } catch (err: any) {
+      console.error('Booking exception:', err);
+      toast.error(err?.message || 'Something went wrong. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
