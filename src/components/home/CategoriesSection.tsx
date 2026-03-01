@@ -30,9 +30,9 @@ export default function CategoriesSection() {
           </SlideIn>
           <SlideIn direction="right" delay={0.1} className="w-full md:w-1/2">
             
-            <h2 className="font-headline mb-4" style={{ fontSize: 'clamp(36px, 4vw, 48px)', fontWeight: 500, color: 'var(--ink-dark)', letterSpacing: '0.04em' }}>WOMEN</h2>
-            <p className="font-body mb-8" style={{ fontSize: 15, fontWeight: 400, color: 'var(--text-secondary)', lineHeight: 1.7 }}>Refined beauty rituals for the modern woman.</p>
-            <Link to="/services/women" className="btn-lift inline-flex font-body uppercase rounded-full" style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.22em', padding: '14px 30px', backgroundColor: 'var(--clay)', color: 'var(--text-on-clay)' }}>Explore Services</Link>
+            <h2 className="font-headline mb-4 category-heading" style={{ fontSize: 'clamp(38px, 4.2vw, 52px)', fontWeight: 550, color: 'var(--ink-dark)', letterSpacing: '0.06em' }}>WOMEN</h2>
+            <p className="font-body mb-8" style={{ fontSize: 16, fontWeight: 400, color: 'var(--text-secondary)', lineHeight: 1.8, opacity: 0.88 }}>Refined beauty rituals for the modern woman.</p>
+            <Link to="/services/women" className="btn-premium inline-flex font-body uppercase rounded-full" style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.22em', padding: '14px 30px', backgroundColor: 'var(--clay)', color: 'var(--text-on-clay)' }}>Explore Services</Link>
           </SlideIn>
         </div>
 
@@ -51,9 +51,9 @@ export default function CategoriesSection() {
           </SlideIn>
           <SlideIn direction="left" delay={0.1} className="w-full md:w-1/2">
             
-            <h2 className="font-headline mb-4" style={{ fontSize: 'clamp(36px, 4vw, 48px)', fontWeight: 500, color: 'var(--ink-dark)', letterSpacing: '0.04em' }}>MEN</h2>
-            <p className="font-body mb-8" style={{ fontSize: 15, fontWeight: 400, color: 'var(--text-secondary)', lineHeight: 1.7 }}>Precision grooming crafted for gentlemen.</p>
-            <Link to="/services/men" className="btn-lift inline-flex font-body uppercase rounded-full" style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.22em', padding: '14px 30px', backgroundColor: 'var(--clay)', color: 'var(--text-on-clay)' }}>Explore Services</Link>
+            <h2 className="font-headline mb-4 category-heading" style={{ fontSize: 'clamp(38px, 4.2vw, 52px)', fontWeight: 550, color: 'var(--ink-dark)', letterSpacing: '0.06em' }}>MEN</h2>
+            <p className="font-body mb-8" style={{ fontSize: 16, fontWeight: 400, color: 'var(--text-secondary)', lineHeight: 1.8, opacity: 0.88 }}>Precision grooming crafted for gentlemen.</p>
+            <Link to="/services/men" className="btn-premium inline-flex font-body uppercase rounded-full" style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.22em', padding: '14px 30px', backgroundColor: 'var(--clay)', color: 'var(--text-on-clay)' }}>Explore Services</Link>
           </SlideIn>
         </div>
 
@@ -72,9 +72,9 @@ export default function CategoriesSection() {
           </SlideIn>
           <SlideIn direction="right" delay={0.1} className="w-full md:w-1/2">
             
-            <h2 className="font-headline mb-4" style={{ fontSize: 'clamp(36px, 4vw, 48px)', fontWeight: 500, color: 'var(--ink-dark)', letterSpacing: '0.04em' }}>KIDS</h2>
-            <p className="font-body mb-8" style={{ fontSize: 15, fontWeight: 400, color: 'var(--text-secondary)', lineHeight: 1.7 }}>Gentle care for little ones in a calm setting.</p>
-            <Link to="/services/kids" className="btn-lift inline-flex font-body uppercase rounded-full" style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.22em', padding: '14px 30px', backgroundColor: 'var(--clay)', color: 'var(--text-on-clay)' }}>Explore Services</Link>
+            <h2 className="font-headline mb-4 category-heading" style={{ fontSize: 'clamp(38px, 4.2vw, 52px)', fontWeight: 550, color: 'var(--ink-dark)', letterSpacing: '0.06em' }}>KIDS</h2>
+            <p className="font-body mb-8" style={{ fontSize: 16, fontWeight: 400, color: 'var(--text-secondary)', lineHeight: 1.8, opacity: 0.88 }}>Gentle care for little ones in a calm setting.</p>
+            <Link to="/services/kids" className="btn-premium inline-flex font-body uppercase rounded-full" style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.22em', padding: '14px 30px', backgroundColor: 'var(--clay)', color: 'var(--text-on-clay)' }}>Explore Services</Link>
           </SlideIn>
         </div>
       </div>
