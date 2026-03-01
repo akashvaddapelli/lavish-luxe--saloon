@@ -14,9 +14,10 @@ interface ServiceCardProps {
 export default function ServiceCard({ name, price, duration, isPopular, icon, categorySlug }: ServiceCardProps) {
   return (
     <motion.div
-      whileHover={{ y: -3 }}
+      whileHover={{ y: -5, scale: 1.02 }}
       whileTap={{ scale: 0.99 }}
-      className="relative glass-card p-5 md:p-6 transition-shadow duration-300"
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      className="relative glass-card p-5 md:p-6 service-card-premium"
     >
       {isPopular && (
         <span className="absolute -top-2 right-5 font-body text-[10px] tracking-[2px] uppercase px-3 py-1 rounded-full"
@@ -40,7 +41,7 @@ export default function ServiceCard({ name, price, duration, isPopular, icon, ca
 
       <Link
         to={`/book${categorySlug ? `?service=${encodeURIComponent(name)}` : ''}`}
-        className="btn-lift inline-flex font-body text-[11px] tracking-[0.14em] uppercase px-5 py-2.5 rounded-full"
+        className="btn-premium inline-flex font-body text-[11px] tracking-[0.14em] uppercase px-5 py-2.5 rounded-full"
         style={{ backgroundColor: 'var(--clay)', color: 'var(--text-on-clay)', fontWeight: 500 }}
       >
         Book Now

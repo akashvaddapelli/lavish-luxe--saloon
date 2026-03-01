@@ -26,16 +26,14 @@ export default function GalleryPreview() {
         {galleryImages.map((img, i) => (
           <FadeUp key={i} delay={i * 0.1}>
             <div
-              className="relative overflow-hidden aspect-[4/5] group cursor-pointer"
-              style={{ borderRadius: '24px', transition: 'box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1)' }}
-              onMouseEnter={e => { e.currentTarget.style.boxShadow = '0 12px 32px -8px rgba(44,27,20,0.25)'; }}
-              onMouseLeave={e => { e.currentTarget.style.boxShadow = 'none'; }}
+              className="relative overflow-hidden aspect-[4/5] group cursor-pointer gallery-card-premium"
+              style={{ borderRadius: '24px' }}
             >
               <img
                 src={img.url}
                 alt={img.title}
                 loading="lazy"
-                className="w-full h-full object-cover transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06] group-hover:brightness-105"
+                className="w-full h-full object-cover gallery-card-image"
               />
               {/* Hover overlay */}
               <div
@@ -55,7 +53,7 @@ export default function GalleryPreview() {
               </div>
               {/* Bottom gradient + text */}
               <div
-                className="absolute inset-0 flex flex-col justify-end p-5"
+                className="absolute inset-0 flex flex-col justify-end p-5 gallery-card-caption"
                 style={{ background: 'linear-gradient(to top, rgba(44,27,20,0.55) 0%, transparent 50%)', borderRadius: '24px' }}
               >
                 <span className="font-display italic text-[18px]" style={{ color: '#FFFFFF' }}>{img.title}</span>
@@ -68,8 +66,8 @@ export default function GalleryPreview() {
       <FadeUp className="text-center mt-10">
         <Link
           to="/gallery"
-          className="btn-lift font-body text-[11px] tracking-[0.14em] uppercase px-8 py-3.5 rounded-full border inline-flex items-center gap-2 min-h-[44px]"
-          style={{ borderColor: 'var(--clay-border-strong)', color: 'var(--ink-dark)', fontWeight: 400 }}
+          className="btn-premium font-body text-[11px] tracking-[0.14em] uppercase px-8 py-3.5 rounded-full border inline-flex items-center gap-2 min-h-[44px]"
+          style={{ borderColor: 'var(--clay-border-strong)', color: 'var(--ink-dark)', fontWeight: 500 }}
         >
           View Full Gallery →
         </Link>
