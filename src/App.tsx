@@ -4,6 +4,8 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { lazy, Suspense } from 'react';
 import BackToTop from '@/components/ui/BackToTop';
+import { ThemeProvider } from '@/contexts/ThemeContext';
+import ThemeButton from '@/components/ui/ThemeButton';
 
 const Index = lazy(() => import("./pages/Index"));
 const Services = lazy(() => import("./pages/Services"));
@@ -36,48 +38,50 @@ function LoadingFallback() {
 
 const App = () => {
   return (
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <HotToaster
-          position="bottom-center"
-          toastOptions={{
-            style: {
-              backgroundColor: 'var(--bg-card)',
-              color: 'var(--cream)',
-              fontFamily: '"Jost", sans-serif',
-              fontSize: '14px',
-              fontWeight: 300,
-              border: '1px solid var(--sage-border)',
-              borderRadius: 'var(--r-full)',
-              boxShadow: 'var(--shadow-card)',
-            },
-          }}
-        />
-        <BrowserRouter>
-          <Suspense fallback={<LoadingFallback />}>
-            <Routes>
-              <Route path="/" element={<Index />} />
-              {/* /services redirects to homepage categories */}
-              <Route path="/services" element={<Index />} />
-              <Route path="/services/:category" element={<ServiceCategory />} />
-              <Route path="/services/:category/:subcategory" element={<ServiceSubcategory />} />
-              <Route path="/book" element={<Book />} />
-              <Route path="/auth" element={<Auth />} />
-              <Route path="/gallery" element={<Gallery />} />
-              <Route path="/membership" element={<Membership />} />
-              <Route path="/contact" element={<Contact />} />
-              <Route path="/about" element={<About />} />
-              <Route path="/team" element={<About />} />
-              <Route path="/profile" element={<Profile />} />
-              <Route path="/profile/:tab" element={<Profile />} />
-              <Route path="/gift-vouchers" element={<GiftVouchers />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </Suspense>
-          <BackToTop />
-        </BrowserRouter>
-      </TooltipProvider>
-    </QueryClientProvider>
+    <ThemeProvider>
+      <QueryClientProvider client={queryClient}>
+        <TooltipProvider>
+          <HotToaster
+            position="bottom-center"
+            toastOptions={{
+              style: {
+                backgroundColor: 'var(--bg-card)',
+                color: 'var(--text-primary)',
+                fontFamily: '"Jost", sans-serif',
+                fontSize: '14px',
+                fontWeight: 300,
+                border: '1px solid var(--border-default)',
+                borderRadius: 'var(--r-full)',
+                boxShadow: 'var(--shadow-card)',
+              },
+            }}
+          />
+          <BrowserRouter>
+            <Suspense fallback={<LoadingFallback />}>
+              <Routes>
+                <Route path="/" element={<Index />} />
+                <Route path="/services" element={<Index />} />
+                <Route path="/services/:category" element={<ServiceCategory />} />
+                <Route path="/services/:category/:subcategory" element={<ServiceSubcategory />} />
+                <Route path="/book" element={<Book />} />
+                <Route path="/auth" element={<Auth />} />
+                <Route path="/gallery" element={<Gallery />} />
+                <Route path="/membership" element={<Membership />} />
+                <Route path="/contact" element={<Contact />} />
+                <Route path="/about" element={<About />} />
+                <Route path="/team" element={<About />} />
+                <Route path="/profile" element={<Profile />} />
+                <Route path="/profile/:tab" element={<Profile />} />
+                <Route path="/gift-vouchers" element={<GiftVouchers />} />
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </Suspense>
+            <BackToTop />
+            <ThemeButton />
+          </BrowserRouter>
+        </TooltipProvider>
+      </QueryClientProvider>
+    </ThemeProvider>
   );
 };
 
