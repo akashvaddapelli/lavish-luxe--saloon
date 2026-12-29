@@ -19,9 +19,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        headline: ['"Cormorant Garamond"', 'serif'],
-        display: ['"Playfair Display"', 'serif'],
-        body: ['"Jost"', 'sans-serif'],
+        headline: ['var(--font-headline)', 'serif'],
+        display: ['var(--font-display)', 'serif'],
+        body: ['var(--font-body)', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",
